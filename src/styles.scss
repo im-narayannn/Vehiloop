@@ -1,0 +1,23 @@
+// Import Fuse main library
+@import url("https://fonts.googleapis.com/css?family=Montserrat:500,700");
+@import "app/core/scss/core";
+@import "~ng-pick-datetime/assets/style/picker.min.css";
+
+
+.logo {
+    width: 128px;
+    margin: 0 auto;
+}
+
+.example-loading-shade {
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0px;
+    right: 0;
+    background: rgba(0, 0, 0, 0.15);
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }

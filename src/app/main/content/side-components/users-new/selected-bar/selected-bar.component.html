@@ -1,0 +1,49 @@
+<div fxFlex fxLayout="row" fxLayoutAlign="start center" class="p-24">
+
+    <div class="close-button-wrapper" fxFlex="0 1 auto" fxFlex.gt-sm="220px" (click)="deselectAll()">
+        <button class="p-8" mat-button fxLayout="row" fxLayoutAlign="start center">
+            <mat-icon class="mr-8">arrow_back</mat-icon>
+            <span class="text-uppercase">Back</span>
+        </button>
+    </div>
+
+    <div *ngIf="!hasUploadCSV" fxFlex fxLayout="row" fxLayoutAlign="end center" fxLayoutAlign.gt-sm="space-between center">
+
+        <div>
+            <span class="selected-contacts-count">
+                <span>{{selectedUsers.length}}</span>
+                <span>selected</span>
+            </span>
+
+            <button mat-icon-button [matMenuTriggerFor]="selectMenu">
+                <mat-icon>arrow_drop_down</mat-icon>
+            </button>
+            <mat-menu #selectMenu="matMenu">
+                <button mat-menu-item (click)="selectAll()">Select all</button>
+                <button mat-menu-item (click)="deselectAll()">Deselect all</button>
+            </mat-menu>
+
+        </div>
+
+        <div class="multi-select-actions">
+            <span *ngIf="filterType=='PENDING'">
+                <button mat-fab color="accent" matTooltip="Approve User(s)" (click)="approveSelectedContacts()" aria-label="delete selected">
+                    <mat-icon >add</mat-icon>
+                </button>
+                <button mat-fab color="accent" matTooltip="Reject User(s)" (click)="rejectSelectedContacts()" aria-label="delete selected">
+                    <mat-icon>clear</mat-icon>
+                </button>
+            </span>
+            
+            <button *ngIf="filterType !='PENDING'" mat-icon-button (click)="deleteSelectedContacts()" aria-label="delete selected">
+                <mat-icon>delete</mat-icon>
+            </button>
+        </div>
+
+    </div>
+    <div *ngIf="hasUploadCSV" fxFlex fxLayout="row" fxLayout.xs="column" fxLayoutAlign="center center" fxLayoutAlign.gt-sm="space-between center">
+        <xy-file-uploader [componentName]="componentName" (fileOuput)="isFileUploaded($event)"></xy-file-uploader>
+    </div>
+
+
+</div>

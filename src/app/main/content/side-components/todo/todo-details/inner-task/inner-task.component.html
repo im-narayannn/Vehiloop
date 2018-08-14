@@ -1,0 +1,158 @@
+<form name="taskForm" [formGroup]="taskForm" class="product w-100-p" fxLayout="column" >
+
+
+                            <div  class="tab-content p-24 ">
+                                <mat-form-field class="field-width-33-Percent">
+                                    <mat-select placeholder="Select Assignee Name" [(ngModel)]="task.currentAssignee" formControlName="assineeId" required>
+                                      <mat-option *ngFor="let user of users" [value]="user.id">
+                                        {{ user.firstName }} {{user.lastName}}
+                                      </mat-option>
+                                    </mat-select>
+                                </mat-form-field>
+                                
+                                <mat-form-field class="field-width-33-Percent">
+                                    <input matInput
+                                           name="name"
+                                           formControlName="name"
+                                           [(ngModel)]="task.name"
+                                           placeholder="Task Name"
+                                           required>
+                                </mat-form-field>
+                                
+                                <mat-form-field class="field-width-33-Percent">
+                                    <input matInput placeholder=" Showing only first 50 outlets. Please search for more..." aria-label="State" [(ngModel)]="selectedOutlet" [matAutocomplete]="auto" formControlName="outletId">
+                                    <mat-autocomplete #auto="matAutocomplete" [displayWith]="displayFn" >
+                                      <mat-option *ngFor="let outlet of filteredOutlets | async" [value]="outlet" (select)="checkValue(outlet)" >
+                                        <span>{{outlet.name}}</span>
+                                      </mat-option>
+                                    </mat-autocomplete>
+                                  </mat-form-field>
+                                                              
+                                <mat-form-field class="field-width-33-Percent">
+                                    <mat-select placeholder="Priority" [(ngModel)]="task.priority"
+                                             formControlName="priority">
+                                      <mat-option *ngFor="let priority of PRIORITY.values()" [value]="priority">
+                                        {{ priority | titlecase  }}
+                                      </mat-option>
+                                    </mat-select>
+                                </mat-form-field>
+                                <mat-form-field class="field-width-33-Percent">
+                                    <mat-select placeholder="Scheduler Type" [(ngModel)]="task.schedularType" (ngModelChange)="onSchedularChange()" formControlName="schedularType" required>
+                                      <mat-option *ngFor="let sType of shedularRepetition" [value]="sType">
+                                        {{ sType | titlecase }}
+                                      </mat-option>
+                                    </mat-select>
+                                </mat-form-field>
+                                <mat-form-field class="field-width-33-Percent">
+                                    <mat-select placeholder="Task Type" [(ngModel)]="task.taskType" formControlName="taskType" required>
+                                      <mat-option *ngFor="let type of TASKTYPE.values()" [value]="type">
+                                        {{ type | titlecase  }}
+                                      </mat-option>
+                                    </mat-select>
+                                </mat-form-field>
+                                
+                                <mat-form-field class="field-width-33-Percent">
+                                  <mat-select  [(ngModel)]="task.uploadImage" [ngModelOptions]="{standalone: true}"
+                                            placeholder="Image mandatory on task completion">
+                                    <mat-option *ngFor="let taskOption of taskCompleteOptions" [value]="taskOption.key">
+                                      {{ taskOption.value }}
+                                    </mat-option>
+                                  </mat-select>
+                                </mat-form-field>
+
+                                <mat-form-field class="field-width-33-Percent">
+                                  <mat-select  [(ngModel)]="task.uploadSignature" [ngModelOptions]="{standalone: true}"
+                                            placeholder="Signature image mandatory on task completion">
+                                    <mat-option *ngFor="let taskOption of taskCompleteOptions" [value]="taskOption.key">
+                                      {{ taskOption.value }}
+                                    </mat-option>
+                                  </mat-select>
+                                </mat-form-field>
+
+                                <mat-form-field class="field-width-33-Percent" >
+                                    <input matInput
+                                           name="description"
+                                           formControlName="description"
+                                           [(ngModel)]="task.description"
+                                           placeholder="Description" >
+                                </mat-form-field>
+
+                                <mat-form-field  class="field-width-33-Percent" *ngIf="((task.id != undefined || task.id != null) && !task.taskSchedule)">
+                                    <mat-select placeholder="Status" [(ngModel)]="task.status" formControlName="status">
+                                      <mat-option *ngFor="let status of STATUSES.values()" [value]="status">
+                                        {{ status | titlecase }}
+                                      </mat-option>
+                                    </mat-select>
+                                </mat-form-field>
+
+                               
+
+                                <!-- <mat-form-field class="field-width-33-Percent">
+                                    <mat-select placeholder="Select Outlet" [(ngModel)]="task.outletId" formControlName="outletId">
+                                      <mat-option *ngFor="let outlet of outlets" [value]="outlet.id">
+                                        {{ outlet.name }}
+                                      </mat-option>
+                                    </mat-select>
+                                </mat-form-field> -->
+                                <!-- <span>
+                                <p-autoComplete [(ngModel)]="task.outletId" [styleClass]="'outlet-border-span-autocomplete'" [scrollHeight]="'100px'" [suggestions]="outlets"  field="name" [dropdown]="true" (completeMethod)="searchOutlets($event)"></p-autoComplete>
+                                </span>  -->
+
+                                
+                                
+                              
+                                <mat-card *ngIf="task.schedularType=='Repetitive'" fxLayout.xs="column">
+                                  <mat-select placeholder="Repetition Type" [(ngModel)]="task.taskSchedule.frequencyType" (ngModelChange)="initRepetetiveValues()" [ngModelOptions]="{standalone: true}" >
+                                    <mat-option *ngFor="let fType of taskFrequency" [value]="fType">
+                                      {{ fType | titlecase }}
+                                    </mat-option>
+                                  </mat-select>
+                                  <div *ngIf="task.taskSchedule.frequencyType=='DAY'" fxLayout.xs="column">
+                                      <mat-card class="dot" *ngFor="let day of days"  (click)="onDaySelection(day)" [ngClass]="{'selected-day-color':day.selected,'date-not-selected':!day.selected}">
+                                        <span class="day-text-alingment">{{day.short}}</span>
+                                      </mat-card>
+                                      <!-- <button mat-mini-fab  (click)="onDaySelection(day)" [style.background] = "day.selected? 'accent' : 'primary'" >{{day.short}}</button> -->
+                                  </div>
+                                  <mat-card *ngIf="task.taskSchedule.frequencyType=='DATE'">
+                                    <button mat-raised-button color="primary" (click)="openCalender($event)">Select Your Dates</button>
+                                    <!-- <dp-date-picker #dayPicker class="width-change-datepicker" [(ngModel)]="task.taskSchedule.frequency" [ngModelOptions]="{standalone: true}" [config]="{allowMultiSelect:true,returnedValueType:'stringArr'}" [theme]="'dp-material'"></dp-date-picker> -->
+                                    <dp-date-picker #dayPicker class="width-change-datepicker" [(ngModel)]="multiSeletedDates" [ngModelOptions]="{standalone: true}" [config]="{allowMultiSelect:true}" [theme]="'dp-material'"></dp-date-picker>
+                                  </mat-card>
+                                 
+                                </mat-card>
+                                <mat-card fxLayout="column" *ngIf="task.schedularType == 'Repetitive' || task.schedularType == 'One Time' ">
+                                 
+                                  <span *ngIf="task.taskSchedule">  
+                                    <span  *ngIf="task.taskSchedule.frequencyType">
+                                        <label class="margin-right-datepicker">
+                                          <input [owlDateTime]="dt1" [owlDateTimeTrigger]="dt1" [ngModelOptions]="{standalone: true}" [(ngModel)]="task.dueDate" (ngModelChange)="setDueDate()" placeholder="Due Time">
+                                          <span class="trigger" [owlDateTimeTrigger]="dt1">
+                                            <mat-icon>date_range</mat-icon>
+                                          </span>
+                                          <owl-date-time #dt1 [pickerType]="'timer'" ></owl-date-time>
+                                        </label>
+                                          <label *ngIf="task.taskSchedule.frequencyType!='DATE'">
+                                            <input [owlDateTimeTrigger]="dt10" [owlDateTime]="dt10"
+                                                  [selectMode]="'range'" placeholder="Date Range" [(ngModel)]="fromToDate" (ngModelChange)="setDate()" [ngModelOptions]="{standalone: true}">
+                                                  <span class="trigger" [owlDateTimeTrigger]="dt10">
+                                                    <mat-icon>date_range</mat-icon>
+                                                  </span>
+                                            <owl-date-time #dt10 [pickerType]="'calendar'" [pickerMode]="'dialog'" ></owl-date-time>
+                                          </label>
+                                      </span>
+                                    </span>
+                                  <span *ngIf="task.schedularType=='One Time'" fxLayout="row" fxLayoutAlign="space-around center" >
+                                    <span>
+                                      <span>Due Date</span>
+                                    </span>
+                                    <label>
+                                      <input [owlDateTime]="dt1" [owlDateTimeTrigger]="dt1" [ngModelOptions]="{standalone: true}" [(ngModel)]="task.dueDate" placeholder="Due Date">
+                                      <span class="trigger" [owlDateTimeTrigger]="dt1">
+                                        <mat-icon>date_range</mat-icon>
+                                      </span>
+                                      <owl-date-time #dt1 [pickerMode]="'dialog'" ></owl-date-time>
+                                    </label>
+                                  </span>
+                                </mat-card>
+                </div>
+</form>

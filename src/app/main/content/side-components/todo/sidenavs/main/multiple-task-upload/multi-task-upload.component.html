@@ -1,0 +1,83 @@
+<div fusePerfectScrollbar class="container-div-height">
+    <div class="todo-header">
+
+        <div class="actions" fxLayout="row" fxLayoutAlign="space-between center">
+
+            <button mat-button mat-raised-button color="primary"
+                aria-label="Create" fxFlex="0 1 auto" (click)="uploadMultipleTasks()" [disabled]="!multipleTaskForm.valid">
+                Upload Tasks
+            </button> 
+            <button mat-icon-button color="primary" matTooltip= "Close Dialog"
+                aria-label="Create" fxFlex="0 1 auto" (click)="closeDialog()">
+                <mat-icon>cancel</mat-icon>
+            </button>     
+        </div>
+    </div>
+    <form *ngIf="multipleTaskForm" [formGroup] = "multipleTaskForm" class="todo-content">
+        <div formArrayName="formItems" *ngFor="let item of multipleTaskForm.get('formItems').controls; let i = index;">
+            <div [formGroupName]="i" >   
+                    
+                    <mat-card fxLayout="column" fxLayoutAlign="space-between start" class="margin-seven-pixel">
+                        <div class="hundered-percent-width" fxLayout="row" fxLayoutAlign="end end"><button matTooltip="Remove This Task" mat-icon-button (click)="removeTask(i)"><mat-icon>cancel</mat-icon></button></div>
+                        <div fxLayout="row" fxLayoutAlign="space-evenly start" fxLayoutGap="5px" class="hundered-percent-width">
+                            <mat-form-field fxFlex="14">
+                                <input matInput
+                                    name="name"
+                                    formControlName="name"
+                                    placeholder="Task Name"
+                                    required>
+                            </mat-form-field>
+                            <mat-form-field fxFlex="14">
+                                <input matInput
+                                    name="description"
+                                    formControlName="description"
+                                    placeholder="Description" >
+                            </mat-form-field>
+
+                            <mat-form-field fxFlex="14">
+                                <mat-select placeholder="Priority" 
+                                        formControlName="priority">
+                                <mat-option *ngFor="let priority of PRIORITY.values()" [value]="priority" required>
+                                    {{ priority }}
+                                </mat-option>
+                                </mat-select>
+                            </mat-form-field> 
+                            
+                            <mat-form-field fxFlex="14">
+                                <mat-select placeholder="Select Assinee Name" formControlName="currentAssignee" required>
+                                <mat-option *ngFor="let user of users" [value]="user.id">
+                                    {{ user.firstName }} {{user.lastName}}
+                                </mat-option>
+                                </mat-select>
+                            </mat-form-field>
+                            
+                            <mat-form-field fxFlex="14">
+                                <mat-select placeholder="Select Outlet"  formControlName="outletId">
+                                <mat-option *ngFor="let outlet of outlets" [value]="outlet.id">
+                                    {{ outlet.name }}
+                                </mat-option>
+                                </mat-select>
+                            </mat-form-field>
+                            
+                            <mat-form-field fxFlex="14">
+                                <mat-select placeholder="Task Type"  formControlName="taskType" required>
+                                <mat-option *ngFor="let type of TASKTYPE.values()" [value]="type">
+                                    {{ type }}
+                                </mat-option>
+                                </mat-select>
+                            </mat-form-field>
+                            <label fxFlex="14">
+                                <input [min]="minDateOfTask" [owlDateTime]="dt1" [owlDateTimeTrigger]="dt1" formControlName="dueDate"  placeholder="Due Date" required>
+                                
+                                <owl-date-time #dt1 [pickerMode]="'dialog'" ></owl-date-time>
+                            </label>
+                        </div>
+                       
+                    </mat-card>
+            </div>
+        </div>
+        <div fxLayout="row" fxLayoutAlign="space-between center" class="hundered-percent-width margin-top-five-pixel">
+                <button  mat-raised-button color="primary" (click)="uploadMultipleTasks()" [disabled]="!multipleTaskForm.valid">Upload Task</button><button  mat-raised-button color="primary" (click)="addItem()">Add Another Task</button>
+        </div>   
+    </form>
+</div>

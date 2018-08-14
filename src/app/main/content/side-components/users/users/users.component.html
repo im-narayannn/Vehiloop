@@ -1,0 +1,187 @@
+<div id="products" class="page-layout carded fullwidth" fusePerfectScrollbar>
+
+    <!-- TOP BACKGROUND -->
+    <div class="top-bg mat-accent-bg"></div>
+    <!-- / TOP BACKGROUND -->
+
+    <!-- CENTER -->
+    <div class="center">
+
+        <!-- HEADER -->
+        <div class="header white-fg"
+             fxLayout="column" fxLayoutAlign="center center"
+             fxLayout.gt-xs="row" fxLayoutAlign.gt-xs="space-between center">
+
+            <!-- APP TITLE -->
+            <div class="logo my-12 m-sm-0"
+                 fxLayout="row" fxLayoutAlign="start center">
+                <mat-icon class="logo-icon mr-16" *fuseIfOnDom [@animate]="{value:'*',params:{delay:'50ms',scale:'0.2'}}">people</mat-icon>
+                <span class="logo-text h1" *fuseIfOnDom [@animate]="{value:'*',params:{delay:'100ms',x:'-25px'}}">Users</span>
+            </div>
+            <!-- / APP TITLE -->
+
+            <!-- SEARCH -->
+            <div class="search-input-wrapper mx-12 m-md-0"
+                 fxFlex="1 0 auto" fxLayout="row" fxLayoutAlign="start center">
+                <label for="search" class="mr-8">
+                    <mat-icon class="secondary-text">search</mat-icon>
+                </label>
+                <mat-form-field floatPlaceholder="never" fxFlex="1 0 auto">
+                    <input [(ngModel)]="search"  matInput placeholder="Search">
+                </mat-form-field>
+            </div>
+            <!-- / SEARCH     [routerLink]="'/xyloop/users/new'" -->
+
+            <button mat-raised-button
+                    (click)="openCreateUserDialog()"
+                    class="add-product-button mat-white-bg my-12 mt-sm-0">
+                <span>ADD NEW USER</span>
+            </button>
+
+        </div>
+        <!-- / HEADER -->
+
+        <!-- CONTENT CARD -->
+        <div class="content-card mat-white-bg">
+          <table class="table-height-width">
+            <thead class="table-head-width">
+              <th class="table-th-align" >
+                #
+              </th>
+              <th class="table-th-align">
+                Name
+              </th >
+              <th class="table-th-align">
+                Email Id
+              </th >
+              <th class="table-th-align">
+                Phone Number
+              </th >
+              <th class="table-th-align">
+                Status
+              </th>
+              <!-- <th>
+
+              </th> -->
+            </thead>
+            <tbody >
+
+              <tr *ngFor="let data of users | filter:search | paginate: {
+                                                      itemsPerPage: resultPerPage,
+                                                      currentPage: current_page,
+                                                      totalItems: total };let i=index" role="row"  [routerLink]="['/xyloop/users/'+data.id]" [ngStyle]="{'cursor':'pointer'}" >
+                <td class="table-td-align">
+                  {{i+1}}
+                </td>
+
+                <td class="table-td-align" >
+                  <span class="table-td-align" *ngIf="data.accountDetail == null">
+                    N/A
+                  </span>
+                  <span class="table-td-align" *ngIf="data.accountDetail != null"  >
+                    {{data.accountDetail.firstName}} {{data.accountDetail.lastName}}
+                  </span>
+                </td>
+
+                <td class="table-td-align">
+                  {{data.emailId}}
+                </td>
+                <td class="table-td-align">
+                  {{data.phoneNo}}
+                </td>
+
+                <td class="table-td-align" >
+                  <span class="table-td-align" *ngIf="data.accountDetail != null">
+                    <mat-icon *ngIf="data.accountDetail.status" class="active-icon mat-green-600-bg s-16">check</mat-icon>
+                    <mat-icon *ngIf="!data.accountDetail.status" class="active-icon mat-red-500-bg s-16">close</mat-icon>
+                  </span>
+                  <span class="table-td-align" *ngIf="data.accountDetail == null">
+                    N/A
+                  </span>
+                </td>
+              </tr>
+                <tr  *ngIf="users!=null  && users!=undefined" >
+                  <td colspan="5" [ngStyle]="{'text-align':'center','color':'gray'}">
+                    <span *ngIf="users.length==0">! No Data Found !</span>
+                  </td>
+                </tr>
+            </tbody>
+          </table>
+          <pagination-controls
+                      (pageChange)="pageChanged($event)">
+          </pagination-controls>
+
+            <!-- <mat-table class="products-table"
+                       #table [dataSource]="dataSource"
+                       matSort
+                       [@animateStagger]="{value:'50'}"
+                       fusePerfectScrollbar>
+                <ng-container cdkColumnDef="id">
+                    <mat-header-cell *cdkHeaderCellDef mat-sort-header>ID</mat-header-cell>
+                    <mat-cell *cdkCellDef="let user">
+                        <p class="text-truncate">{{user.id}}</p>
+                    </mat-cell>
+                </ng-container>
+                <ng-container cdkColumnDef="firstName">
+                    <mat-header-cell *cdkHeaderCellDef mat-sort-header>First Name</mat-header-cell>
+                    <mat-cell *cdkCellDef="let user">
+                        <p class="text-truncate">{{user.firstName}}</p>
+                    </mat-cell>
+                </ng-container>
+
+                <ng-container cdkColumnDef="middleName">
+                    <mat-header-cell *cdkHeaderCellDef mat-sort-header>Middle Name</mat-header-cell>
+                    <mat-cell *cdkCellDef="let user">
+                        <p class="text-truncate">{{user.middleName}}</p>
+                    </mat-cell>
+                </ng-container>
+
+                <ng-container cdkColumnDef="lastName">
+                    <mat-header-cell *cdkHeaderCellDef mat-sort-header>Last Name</mat-header-cell>
+                    <mat-cell *cdkCellDef="let user">
+                        <p class="text-truncate">{{user.lastName}}</p>
+                    </mat-cell>
+                </ng-container>
+
+                <ng-container cdkColumnDef="email">
+                    <mat-header-cell *cdkHeaderCellDef mat-sort-header>Email</mat-header-cell>
+                    <mat-cell *cdkCellDef="let user">
+                        <p class="text-truncate">{{user.email}}</p>
+                    </mat-cell>
+                </ng-container>
+
+                <ng-container cdkColumnDef="contact">
+                    <mat-header-cell *cdkHeaderCellDef mat-sort-header>Contact</mat-header-cell>
+                    <mat-cell *cdkCellDef="let user">
+                        <p class="text-truncate">{{user.contact}}</p>
+                    </mat-cell>
+                </ng-container>
+                <ng-container cdkColumnDef="active">
+                    <mat-header-cell *cdkHeaderCellDef mat-sort-header fxHide fxShow.gt-xs>Active</mat-header-cell>
+                    <mat-cell *cdkCellDef="let user" fxHide fxShow.gt-xs>
+                        <mat-icon *ngIf="user.active" class="active-icon mat-green-600-bg s-16">check</mat-icon>
+                        <mat-icon *ngIf="!user.active" class="active-icon mat-red-500-bg s-16">close</mat-icon>
+                    </mat-cell>
+                </ng-container>
+
+                <mat-header-row *cdkHeaderRowDef="displayedColumns"></mat-header-row>
+
+                <mat-row *cdkRowDef="let user; columns: displayedColumns;"
+                         class="product"
+                         matRipple [routerLink]="'/users/'+user.id"
+                        >
+                </mat-row>
+            </mat-table>
+
+            <mat-paginator #paginator
+                           [length]="dataSource.filteredData.length"
+                           [pageIndex]="0"
+                           [pageSize]="10"
+                           [pageSizeOptions]="[5, 10, 25, 100]">
+            </mat-paginator> -->
+
+        </div>
+        <!-- / CONTENT CARD -->
+    </div>
+    <!-- / CENTER -->
+</div>

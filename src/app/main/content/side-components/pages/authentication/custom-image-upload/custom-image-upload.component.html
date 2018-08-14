@@ -1,0 +1,13 @@
+        <div id="register-form" *fuseIfOnDom [@animate]="{value:'*',params:{duration:'300ms',y:'100px'}}">
+            <image-upload
+              [max]="5"
+              [url]="imageUploadURL"
+              [headers]="myHeaders"
+              [buttonCaption]="'Select Images!'"
+              [extensions]="['jpg','png','gif']"
+              (uploadFinished)="onUploadFinished($event)"
+              (uploadStateChanged)="onUploadStateChanged($event)">
+            </image-upload>
+            <!-- [beforeUpload]="onBeforeUpload" -->
+            <!-- [headers]="{Authorization: 'MyToken'}" -->
+        </div>

@@ -1,0 +1,103 @@
+@import "src/app/core/scss/fuse";
+
+.height-of-bg{
+    height: 120px !important;
+}
+
+.sort-by-align{
+    padding: 8px;
+    margin-top: 3px;
+}
+
+:host {
+    width: 100%;
+
+    .center {
+
+        .header {
+            height: 75px !important;
+            min-height: 75px !important;    
+            .search-wrapper {
+                @include mat-elevation(7);
+
+                .sidenav-toggle {
+                    margin: 0;
+                    width: 56px;
+                    height: 56px;
+                    border-radius: 0;
+                    border-right: 1px solid rgba(0, 0, 0, .12);
+                }
+
+                .search {
+                    width: 100%;
+                    height: 48px;
+                    line-height: 56px;
+                    padding: 18px;
+
+                    input {
+                        height: 48px;
+                        padding-left: 16px;
+                        color: rgba(0, 0, 0, 0.54);
+                        border: none;
+                        outline: none;
+                    }
+                }
+            }
+        }
+
+        .content-card {
+
+            @include media-breakpoint-down(lg) {
+
+                fuse-todo-list {
+                    border-right: 0;
+                }
+
+                fuse-todo-list,
+                fuse-todo-details {
+                    flex: 1 0 100%;
+                }
+
+                fuse-todo-details {
+                    display: none !important;
+                }
+
+                &.current-todo-selected {
+
+                    .toolbar {
+                        height: 42px;
+                        min-height: 42px;
+                        max-height: 42px;
+                        padding-left: 16px !important;
+
+                        .todo-selection {
+                            display: none !important;
+                        }
+                    }
+
+                    .content {
+
+                        fuse-todo-list {
+                            display: none !important;
+                        }
+
+                        fuse-todo-details {
+                            display: flex !important;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+h3{
+    font-size: 21px;
+    margin-right: 29%;
+    color: #9c9d9d;
+}
+.px-24 {
+    padding-right: 24px !important;
+    padding-left: 24px !important;
+    background: #f4f7f6;
+}

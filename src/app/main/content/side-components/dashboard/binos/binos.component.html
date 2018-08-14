@@ -1,0 +1,332 @@
+
+
+<div class="page-layout carded left-sidenav tabbed" >
+
+    <!-- TOP BACKGROUND -->
+    <div *ngIf="isUserList" class="mat-accent-bg header-color-height z-index-task-header">
+    <!-- / TOP BACKGROUND -->
+      
+
+
+    <div class="widget-group custom-changes-task-header" fxLayout="row" fxLayout.lt-lg="row"   fxFlex="100" fxLayoutWrap *fuseIfOnDom [@animateStagger]="{value:'50'}">
+
+        <!-- WIDGET 1 -->
+        <fuse-widget [@animate]="{value:'*',params:{y:'100%'}}" class="widget"  fxFlex="100"  fxFlex.gt-md="25">
+
+            <!-- Front -->
+            <div class="fuse-widget-front outerbar">
+                    <div class="h5 secondary-text font-weight-400 tasktext">Completed: <span  class="font-weight-500">{{currentDaytasks.completedTask}}</span></div>
+                <mat-progress-bar [mode]="'buffer'" [value]="getPercentageOfCompletion(currentDaytasks.completedTask,currentDaytasks.totalTask)" class="newprogressbar"></mat-progress-bar>
+                <div class="h5 secondary-text font-weight-400 tasktext">Total Tasks: <span class="font-weight-500">{{currentDaytasks.totalTask}}</span></div>
+            </div>
+
+        </fuse-widget>
+        <!-- / WIDGET 1 -->
+
+       <!-- / WIDGET 2 -->
+        <fuse-widget [@animate]="{value:'*',params:{y:'100%'}}" class="widget"  fxFlex="100"  fxFlex.gt-md="25">
+                <!-- Front -->
+                <div class="fuse-widget-front outerbar">
+                        <div class="h5 secondary-text font-weight-400 tasktext">Pending Tasks: <span class="font-weight-500">{{pendingTask.pendingTask}}</span></div>
+                    <mat-progress-bar [mode]="'buffer'"  [value]="getPercentageOfCompletion(pendingTask.pendingTask,pendingTask.totalTask)" class="newprogressbar"></mat-progress-bar>
+                    <div class="h5 secondary-text font-weight-400 tasktext">Yesterday: <span  class="font-weight-500">{{previousDaytasks.pendingTask}}</span></div>
+                </div>
+        </fuse-widget>
+        <!-- / WIDGET 2 -->
+
+        <!-- / WIDGET 3 -->
+        <fuse-widget [@animate]="{value:'*',params:{y:'100%'}}" class="widget"  fxFlex="100" fxFlex.gt-md="25">
+                <!-- Front -->
+                <div class="fuse-widget-front outerbar">
+                        <div class="h5 secondary-text font-weight-400 tasktext">Online: <span class="font-weight-500">{{userConnectivity.onlineUsers}}</span></div>
+                    <mat-progress-bar [mode]="'buffer'" [value]="getPercentageOfCompletion(userConnectivity.onlineUsers,userConnectivity.totalUsers)" class="newprogressbar"></mat-progress-bar>
+                    <div class="h5 secondary-text font-weight-400 tasktext">Offline: <span  class="font-weight-500">{{userConnectivity.offlineUsers}}</span></div>
+                </div>
+        </fuse-widget>
+        <!-- / WIDGET 3 -->
+
+         <!-- / WIDGET 4 -->
+         <fuse-widget [@animate]="{value:'*',params:{y:'100%'}}" class="widget"  fxFlex="100"  fxFlex.gt-md="25">
+                <!-- Front -->
+                <div class="fuse-widget-front outerbar">
+                        <div class="h5 secondary-text font-weight-400 tasktext">Attendance (Present): <span class="font-weight-500">{{usersAttendance.presentUsers}}</span></div>
+                    <mat-progress-bar [mode]="'buffer'" [value]="getPercentageOfCompletion(usersAttendance.presentUsers,usersAttendance.totalUsers)" class="newprogressbar"></mat-progress-bar>
+                    <div class="h5 secondary-text font-weight-400 tasktext">Absent: <span  class="font-weight-500">{{usersAttendance.absentUsers}}</span></div>
+                </div>
+        </fuse-widget>
+        <!-- / WIDGET 4 -->
+
+
+
+
+
+
+
+
+
+
+        <!-- WIDGET 2 -->
+
+
+        <!-- <fuse-widget [@animate]="{value:'*',params:{y:'100%'}}" class="widget" fxLayout="column" fxFlex="100" fxFlex.gt-xs="50" fxFlex.gt-md="25">
+
+            <div class="fuse-widget-front mat-white-bg mat-elevation-z2">
+                <div class="pl-16 pr-8 py-16 h-52" fxLayout="row" fxLayoutAlign="space-between center">
+                    <div class="h3">Pending Task</div>
+
+                    <button mat-icon-button fuseWidgetToggle class="fuse-widget-flip-button" aria-label="more" (click)="onPendingTaskCardFlip()">
+                        <mat-icon>more_vert</mat-icon>
+                    </button>
+                </div>
+
+                <div class="pt-8 pb-32" fxLayout="column" fxLayoutAlign="center center">
+                    <div class="red-fg font-size-50 line-height-72">
+                        {{pendingTask.pendingTask}}
+                    </div>
+                    <div class="h3 secondary-text font-weight-500">Total</div>
+                </div>
+
+                <div class="p-16 grey-50-bg border-top" fxLayout="row" fxLayoutAlign="start center">
+                    <span class="h4 secondary-text text-truncate">Yesterday:</span>
+                    <span class="h4 ml-8">{{previousDaytasks.pendingTask}}</span>
+                </div>
+            </div>
+  
+
+
+            <div class="fuse-widget-back p-16 pt-32 mat-white-bg mat-elevation-z2 attendance-graph-alignment">
+                <button mat-icon-button fuseWidgetToggle class="fuse-widget-flip-button"
+                        aria-label="Flip widget">
+                    <mat-icon class="s-16">close</mat-icon>
+                </button>
+
+                     
+                      <ngx-charts-line-chart
+                        [view]="view"
+                        [scheme]="colorScheme"
+                        [results]="pendingTaskMap"
+                        [gradient]="gradient"
+                        [xAxis]="showXAxis"
+                        [yAxis]="showYAxis"
+                        [legend]="showLegend"
+                        [showXAxisLabel]="showXAxisLabel"
+                        [showYAxisLabel]="showYAxisLabel"
+                        [xAxisLabel]="xAxisLabel"
+                        [yAxisLabel]="yAxisLabel"
+                        [autoScale]="autoScale"
+                        (select)="onSelect($event)"
+                        >
+                      </ngx-charts-line-chart>
+
+            </div>
+         
+
+        </fuse-widget>
+     
+        
+
+        <fuse-widget [@animate]="{value:'*',params:{y:'100%'}}" class="widget" fxLayout="column" fxFlex="100" fxFlex.gt-xs="50" fxFlex.gt-md="25">
+
+            <div class="fuse-widget-front mat-white-bg mat-elevation-z2">
+                <div class="pl-16 pr-8 py-16 h-52" fxLayout="row" fxLayoutAlign="space-between center">
+                    <div class="h3">Online</div>
+
+                    <button mat-icon-button fuseWidgetToggle class="fuse-widget-flip-button" aria-label="more">
+                        <mat-icon>more_vert</mat-icon>
+                    </button>
+                </div>
+
+                <div class="pt-8 pb-32" fxLayout="column" fxLayoutAlign="center center">
+                    <div class="orange-fg font-size-50 line-height-72">
+                        {{userConnectivity.onlineUsers}}
+                    </div>
+                    <div class="h3 secondary-text font-weight-500">Users</div>
+                </div>
+
+                <div class="p-16 grey-50-bg border-top" fxLayout="row" fxLayoutAlign="start center">
+                    <span class="h4 secondary-text text-truncate">Offline:</span>
+                    <span class="h4 ml-8">{{userConnectivity.offlineUsers}}</span>
+                </div>
+            </div>
+    
+            
+
+            <div class="fuse-widget-back p-16 pt-32 mat-white-bg mat-elevation-z2">
+                <button mat-icon-button fuseWidgetToggle class="fuse-widget-flip-button"
+                        aria-label="Flip widget">
+                    <mat-icon class="s-16">close</mat-icon>
+                </button>
+
+                <div>
+                  <div class="light-blue-fg font-size-50 line-height-72">
+                      {{totalOnlineUserPercentage}}%
+                  </div>
+                  <div class="h3 secondary-text font-weight-500">Online</div>
+                </div>
+            </div>
+       
+
+        </fuse-widget>
+
+        <fuse-widget [@animate]="{value:'*',params:{y:'100%'}}" class="widget" fxLayout="column" fxFlex="100" fxFlex.gt-xs="50" fxFlex.gt-md="25">
+
+            <div class="fuse-widget-front mat-white-bg mat-elevation-z2">
+                <div class="pl-16 pr-8 py-16 h-52" fxLayout="row" fxLayoutAlign="space-between center">
+                    <div class="h3">Attendance</div>
+
+                    <button mat-icon-button fuseWidgetToggle class="fuse-widget-flip-button" aria-label="more">
+                        <mat-icon>more_vert</mat-icon>
+                    </button>
+                </div>
+
+                <div class="pt-8 pb-32" fxLayout="column" fxLayoutAlign="center center">
+                    <div class="orange-fg font-size-50 line-height-72">
+                        {{usersAttendance.presentUsers}}
+                    </div>
+                    <div class="h3 secondary-text font-weight-500">Present</div>
+                </div>
+
+                <div class="p-16 grey-50-bg border-top" fxLayout="row" fxLayoutAlign="start center">
+                    <span class="h4 secondary-text text-truncate">Absent:</span>
+                    <span class="h4 ml-8">{{usersAttendance.absentUsers}}</span>
+                </div>
+            </div>
+      
+            
+
+            <div class="fuse-widget-back p-16 pt-32 mat-white-bg mat-elevation-z2 attendance-graph-alignment">
+                <button mat-icon-button fuseWidgetToggle class="fuse-widget-flip-button"
+                        aria-label="Flip widget">
+                    <mat-icon class="s-16">close</mat-icon>
+                </button>
+                  <ngx-charts-line-chart
+                    [view]="view"
+                    [scheme]="colorScheme"
+                    [results]="attendanceGraph"
+                    [gradient]="gradient"
+                    [xAxis]="showXAxis"
+                    [yAxis]="showYAxis"
+                    [legend]="showLegend"
+                    [showXAxisLabel]="showXAxisLabel"
+                    [showYAxisLabel]="showYAxisLabel"
+                    [xAxisLabel]="xAxisLabel"
+                    [yAxisLabel]="yAxisLabel"
+                    [autoScale]="autoScale"
+                    (select)="onSelect($event)"
+                    >
+                  </ngx-charts-line-chart>
+            </div>
+        
+
+        </fuse-widget> -->
+
+
+        </div>
+        
+
+    </div>
+    <play-bar *ngIf="!isUserList" [playBar]="timelineEvent" [aUserRouteInfo]="aUserRouteInfo" [completedTaskList]="completedTaskList"></play-bar>
+<!-- <div class="p-24 ng-tns-c23-6 outerdivsearch">
+    <mat-card class="newsearchbar">
+            <div class="" fxLayout="row">
+                 
+                    <div fxFlex="50">
+                      <mat-form-field class="calwidth">
+                        <input matInput [max]="maxDate" [matDatepicker]="picker" [(ngModel)]="selectedDate" (ngModelChange)="getUsers(null,null)" disabled>
+                        <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+                        <mat-datepicker #picker disabled="false"></mat-datepicker>
+                      </mat-form-field>
+                    </div>
+                    <div class="nwesearch" fxFlex="50">
+                      <mat-form-field class="" >
+                       <input [formControl]="searchInput" matInput  placeholder="Search Users">
+                      </mat-form-field>
+                    </div>
+                </div>
+    </mat-card>
+    </div> -->
+
+    <mat-sidenav-container class="sidenave-width-change">
+
+        <!-- SIDENAV -->
+        <mat-sidenav class="sidenav sidenav-width-change" align="start" opened="true" mode="side"
+                     fuseMatSidenavHelper="carded-left-sidenav" mat-is-locked-open="gt-md">
+
+            <!-- SIDENAV HEADER -->
+            <!-- <div class="header p-24 header-width-adjust user-sidenav-z-index" ngClass="mat-accent-bg" ngClass.gt-md="white-fg">
+                <h2>Users</h2>
+
+            </div> -->
+            <!-- / SIDENAV HEADER -->
+
+            <!-- SIDENAV CONTENT -->
+
+            <!-- <mat-card class="card-alignement">
+              <div class="user-content">
+                <div fxLayout="row" fxLayoutAlign="left left" class="user-name-alignment">
+                    <span class="username mr-12 username-class-changes" fxHide fxShow.gt-sm>Name</span>
+                </div>
+                  <span class="icon-alignement">User History</span>
+                  <div class="other-stats">
+                    <span class="nav-link-badge" class="" >
+                        Battery Level
+                    </span>
+                    <span class="nav-link-badge" class="" >
+                        Pending Task/Total Task
+                  </span>
+                </div>
+              </div>
+            </mat-card> -->
+
+            <div class="p-24 remove-top-padding height-100-percent">
+              <fuse-demo-sidenav *ngIf="isUserList"  [userActivity]="userActivity" [completedTaskList]="completedTaskList" (pageValueChanged)="paginationValueChange($event)" ></fuse-demo-sidenav>
+              <user-timeline *ngIf="!isUserList" [onTimelineChanged]="timelineEvent" [aUserRouteInfo]="aUserRouteInfo" [completedTaskList]="completedTaskList"></user-timeline>
+            </div>
+
+
+            <!-- changed for pagination -->
+            <!-- <div class="content p-24" fusePerfectScrollbar>
+
+              <fuse-demo-sidenav [userActivity]="userActivity" (pageValueChanged)="pageChanged($event)"></fuse-demo-sidenav>
+
+            </div> -->
+            <!-- / SIDENAV CONTENT -->
+
+        </mat-sidenav>
+        <!-- / SIDENAV -->
+
+        <!-- CENTER -->
+        <div class="center content-dimention-changes">
+
+            <!-- CONTENT HEADER -->
+            <!-- <div class="header header-height-changed white-fg p-24">
+
+                <div fxLayout="row" fxLayoutAlign="start center">
+
+                    <button mat-button class="mat-icon-button sidenav-toggle mr-8"
+                            fuseMatSidenavToggler="carded-left-sidenav" fxHide.gt-md>
+                        <mat-icon>menu</mat-icon>
+                    </button>
+
+
+                </div>
+
+            </div> -->
+            <!-- / CONTENT HEADER -->
+
+            <!-- CONTENT CARD -->
+            <div class="content-card mat-white-bg content-dimention-changes content-div">
+
+               <fuse-demo-content [userActivity]="userActivity" [completedTaskList]="completedTaskList" [aUserRouteInfo]="aUserRouteInfo" (onTimelineChangedValue)="onTimeLineChanged($event)"></fuse-demo-content>
+               
+               <!-- / PUT YOUR TAB CONTENT HERE -->
+                       
+            </div>
+            <!-- / CONTENT CARD -->
+
+        </div>
+        <!-- / CENTER -->
+
+    </mat-sidenav-container>
+
+</div>

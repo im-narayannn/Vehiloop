@@ -1,0 +1,62 @@
+@import "src/app/core/scss/fuse";
+
+.drop-down-height{
+    height: 421px;
+}
+
+.toolbar-header {
+    height: 41px !important;
+}
+
+.toolbar-image{
+    padding-top: 0px !important;
+    padding-bottom: 0px !important;
+}
+
+.toolbar-button{
+    height: 43px;
+    padding-top: 0px !important;
+    padding-bottom: 0px !important;
+}
+
+.width-of-prime-container{
+    width:100% !important;
+}
+
+.options-of-dropdown{
+    width: 100%;
+    align-items: center;
+    text-align: center;
+    padding: 1%;
+}
+
+.contact-form-dialog {
+
+    width: 80% !important;
+    @include media-breakpoint('xs') {
+        width: 100%;
+    }
+
+    @include media-breakpoint-up('xs') {
+        width: 400px;
+    }
+
+    .mat-dialog-container {
+        padding: 0;
+        overflow: hidden;
+
+        .mat-toolbar {
+            min-height: initial;
+        }
+
+        .toolbar-bottom {
+            height: auto;
+        }
+    }
+
+    .dialog-content-wrapper {
+        max-height: 92vh;
+        display: flex;
+        flex-direction: column;
+    }
+}

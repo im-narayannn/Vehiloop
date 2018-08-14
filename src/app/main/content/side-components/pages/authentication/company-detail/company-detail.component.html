@@ -1,0 +1,51 @@
+<div id="register" fxLayout="column" fusePerfectScrollbar>
+
+    <div id="register-form-wrapper" fxLayout="column" fxLayoutAlign="center center">
+
+        <div id="register-form" *fuseIfOnDom [@animate]="{value:'*',params:{duration:'300ms',y:'100px'}}">
+
+          <div class="logo">
+              <img src="assets/images/logos/app_logo_small.png">
+          </div>
+
+            <div class="title">Company Details</div>
+
+            <form name="companyDetailForm" [formGroup]="companyDetailForm" novalidate>
+
+                <mat-form-field>
+                    <input type="text" [(ngModel)]="companyDetail.gstin"  maxlength="100" matInput placeholder="GSTIN Number"  formControlName="gstin" required>
+                    <mat-error *ngIf="companyDetailFormErrors.gstin.required">
+                        GSTIN is required
+                    </mat-error>
+                </mat-form-field>
+
+                <mat-form-field>
+                    <input matInput [(ngModel)]="companyDetail.name" placeholder="Company Name" formControlName="name" maxlength="100" >
+                    <mat-error *ngIf="companyDetailFormErrors.name.required">
+                        Company Name is required
+                    </mat-error>
+                    <mat-error *ngIf="companyDetailFormErrors.name.maxLength">
+                        Company Name can't be more than 100 words
+                    </mat-error>
+                </mat-form-field>
+
+                <button mat-raised-button [ngClass]="{'button-theme-color':true}" class="submit-button" aria-label="Add Parent Company" (click)="openCompanySearchDialog()">
+                  Is Parent Company Exist
+                </button>
+                <button mat-raised-button [ngClass]="{'button-theme-color':companyDetailForm.valid,'button-theme-color-disabled':companyDetailForm.invalid}" class="submit-button" aria-label="CREATE AN ACCOUNT" (click)="createCompany()"
+                        [disabled]="companyDetailForm.invalid">
+                    Add Company
+                </button>
+
+
+            </form>
+
+        </div>
+        <div>
+
+
+        </div>
+
+    </div>
+
+</div>

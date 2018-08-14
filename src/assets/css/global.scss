@@ -1,0 +1,92 @@
+// .button-theme-color{
+//   background-color:#2a303d !important;
+//   color:white !important;
+// }
+// .button-theme-color-disabled{
+//   background-color: rgba(0,0,0,.12) !important;
+//   color:rgba(0, 0, 0, 0.38) !important;
+// }
+// .due-date-class-change{
+//   margin-left: 8% !important;
+//   width: 83% !important;
+// }
+// .table-height-width{
+//       width: 100%;
+// }
+// .table-head-width{
+//       width: 100%;
+// }
+// .table-td-align{
+//       text-align: center;
+// }
+// .table-th-align{
+//     padding: 0.8%;
+// }
+// input[type=number]::-webkit-inner-spin-button,
+// input[type=number]::-webkit-outer-spin-button {
+//   -webkit-appearance: none;
+//   margin: 0;
+// }
+
+
+.button-theme-color{
+  background-color:#38cbb4 !important;
+  color:white !important;
+}
+.button-theme-color-disabled{
+  background-color: rgba(0,0,0,.12) !important;
+  color:rgba(0, 0, 0, 0.38) !important;
+}
+.due-date-class-change{
+  margin-left: 8% !important;
+  width: 83% !important;
+}
+.table-height-width{
+      width: 100%;
+}
+.table-head-width{
+      width: 100%;
+}
+.table-td-align{
+      text-align: center;
+}
+.table-th-align{
+    padding: 0.8%;
+}
+input[type=number]::-webkit-inner-spin-button,
+input[type=number]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.mat-form-field-ripple {
+  background-color: #38c9b7;
+}
+.mat-raised-button.mat-accent, .mat-fab.mat-accent, .mat-mini-fab.mat-accent {
+  background-color: #38cbb4;
+}
+.mat-accent-bg {
+  background-color: #38cbb4 !important;
+  color: white !important;
+}
+.mat-accent-600-bg {
+  background-color: #38cbb4 !important;
+  color: white !important;
+}
+.mat-checkbox-indeterminate.mat-accent .mat-checkbox-background, .mat-checkbox-checked.mat-accent .mat-checkbox-background {
+    background-color: #38cbb4;
+}
+.mat-toolbar.mat-accent {
+  background: #38cbb4 ;
+}
+.selected-list .c-list .c-token{
+  background: #38cbb4 !important;
+}
+.pure-checkbox[_ngcontent-c38] input[type="checkbox"][_ngcontent-c38] + label[_ngcontent-c38]:before {
+    box-sizing: content-box;
+    content: '';
+    color: #38cbb4;
+    border: 2px solid #38cbb4 !important;
+}
+.pure-checkbox input[type="checkbox"]:checked + label:before {
+    background: #38cbb4 !important;
+}

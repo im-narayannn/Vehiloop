@@ -1,0 +1,149 @@
+<div id="products" class="page-layout carded fullwidth" fusePerfectScrollbar>
+
+    <!-- TOP BACKGROUND -->
+    <div class="top-bg mat-accent-bg"></div>
+    <!-- / TOP BACKGROUND -->
+
+    <!-- CENTER -->
+    <div class="center">
+
+        <!-- HEADER -->
+        <div class="header white-fg"
+             fxLayout="column" fxLayoutAlign="center center"
+             fxLayout.gt-xs="row" fxLayoutAlign.gt-xs="space-between center">
+
+            <!-- APP TITLE -->
+            <div class="logo my-12 m-sm-0"
+                 fxLayout="row" fxLayoutAlign="start center">
+                <mat-icon class="logo-icon mr-16" *fuseIfOnDom [@animate]="{value:'*',params:{delay:'50ms',scale:'0.2'}}">assignment_ind</mat-icon>
+                <span class="logo-text h1" *fuseIfOnDom [@animate]="{value:'*',params:{delay:'100ms',x:'-25px'}}">Tasks</span>
+            </div>
+            <!-- / APP TITLE -->
+
+            <!-- SEARCH -->
+            <div class="search-input-wrapper mx-12 m-md-0"
+                 fxFlex="1 0 auto" fxLayout="row" fxLayoutAlign="start center">
+                <label for="search" class="mr-8">
+                    <mat-icon class="secondary-text">search</mat-icon>
+                </label>
+                <mat-form-field floatPlaceholder="never" fxFlex="1 0 auto">
+                    <input [(ngModel)]="search" matInput #filter placeholder="Search">
+                </mat-form-field>
+            </div>
+            <!-- / SEARCH -->
+
+            <button mat-raised-button
+                    [routerLink]="'/xyloop/tasks/new'"
+                    class="add-product-button mat-white-bg my-12 mt-sm-0">
+                <span>ADD NEW TASK</span>
+            </button>
+
+        </div>
+        <!-- / HEADER -->
+
+        <!-- CONTENT CARD -->
+        <div class="content-card mat-white-bg">
+          <table class="table-height-width">
+            <thead class="table-head-width">
+              <th class="table-th-align" >
+                #
+              </th>
+              <th class="table-th-align">
+                Task Name
+              </th >
+              <th class="table-th-align">
+                Due Date
+                <button mat-icon-button [matMenuTriggerFor]="dueDate">
+                  <mat-icon>arrow_drop_down</mat-icon>
+                </button>
+                <mat-menu #dueDate="matMenu">
+                  <mat-form-field class="due-date-class-change">
+                    <input matInput [matDatepicker]="picker" placeholder="Choose a date" (ngModelChange)="changeFilterType('dueDate')" [(ngModel)]="searchByTaskDueDate" [ngModelOptions]="{standalone: true}">
+                    <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+                    <mat-datepicker #picker ></mat-datepicker>
+                  </mat-form-field>
+                </mat-menu>
+              </th >
+              <th class="table-th-align">
+                Task Type
+                <button mat-icon-button [matMenuTriggerFor]="type">
+                  <mat-icon>arrow_drop_down</mat-icon>
+                </button>
+                <mat-menu #type="matMenu">
+                  <button mat-menu-item (click)="allData()">All</button>
+                  <button mat-menu-item (click)="changeFilterType('visit')">Visit</button>
+                  <button mat-menu-item (click)="changeFilterType('misc')">Misc</button>
+                </mat-menu>
+              </th >
+              <th class="table-th-align">
+                Priority
+                <button mat-icon-button [matMenuTriggerFor]="priority">
+                  <mat-icon>arrow_drop_down</mat-icon>
+                </button>
+                <mat-menu #priority="matMenu">
+                  <button mat-menu-item (click)="allData()">All</button>
+                  <button mat-menu-item (click)="changeFilterType('high')">High</button>
+                  <button mat-menu-item (click)="changeFilterType('medium')">Medium</button>
+                  <button mat-menu-item (click)="changeFilterType('low')">Low</button>
+                </mat-menu>
+              </th>
+              <th class="table-th-align">
+                Status
+                <button mat-icon-button [matMenuTriggerFor]="status">
+                  <mat-icon>arrow_drop_down</mat-icon>
+                </button>
+                <mat-menu #status="matMenu">
+                  <button mat-menu-item (click)="allData()">All</button>
+                  <button mat-menu-item (click)="changeFilterType('active')">Active</button>
+                  <button mat-menu-item (click)="changeFilterType('pending')">Pending</button>
+                  <button mat-menu-item (click)="changeFilterType('completed')">Completed</button>
+                </mat-menu>
+              </th>
+              <th>
+
+              </th>
+            </thead>
+            <tbody >
+              <tr *ngIf="tasks!=undefined || tasks!=null">
+                <td colspan="7" [ngStyle]="{'text-align':'center','color':'gray'}">
+                 <span *ngIf="tasks.length==0">! No Data Found !</span>
+                </td>
+              </tr>
+              <tr *ngFor="let data of tasks | filter:search | paginate: {
+                                                      itemsPerPage: resultPerPage,
+                                                      currentPage: current_page,
+                                                      totalItems: total };let i=index" role="row">
+                <td class="table-td-align">
+                  {{pageNumber(i+1)}}
+                </td>
+                <td class="table-td-align" [routerLink]="['/xyloop/tasks/'+data.id]" [ngStyle]="{'cursor':'pointer'}">
+                  {{data.name}}
+                </td>
+                <td class="table-td-align">
+                  {{data.dueDate}}
+                </td>
+                <td class="table-td-align">
+                  {{data.type}}
+                </td>
+                <td class="table-td-align">
+                  {{data.priority}}
+                </td>
+                <td class="table-td-align">
+                  {{data.status}}
+                </td>
+                <td>
+                  <button mat-raised-button color="primary" (click)="deleteTask(data.id)" >Delete</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <pagination-controls
+                      (pageChange)="pageChanged($event)">
+          </pagination-controls>
+
+
+        </div>
+        <!-- / CONTENT CARD -->
+    </div>
+    <!-- / CENTER -->
+</div>

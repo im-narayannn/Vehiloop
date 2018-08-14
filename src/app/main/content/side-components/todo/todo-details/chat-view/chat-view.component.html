@@ -1,0 +1,58 @@
+<!-- CHAT -->
+<div class="chat" fxFlex fxLayout="column">
+
+
+
+    <!-- CHAT CONTENT -->
+    <div id="chat-content" fxFlex fusePerfectScrollbar class="chat-container-height">
+
+        <!-- CHAT MESSAGES -->
+        <div class="chat-messages" class="height-hundered-percent overflow">
+
+            <!-- MESSAGE -->
+            <div fxLayout="row" *ngFor="let message of comments" class="message-row"
+                 [ngClass]="{'user' :loggedInUser.id === message.userId}">
+                
+                <img class="avatar" [src]="getUserImage(message)">
+
+                <div class="bubble">
+                    <div class="message">{{message.userName}}</div>
+                    <div class="message">{{message.comment}}</div>
+                    <div class="time secondary-text">{{message.commentedOn | date:'medium'}}</div>
+                </div>
+
+            </div>
+            <!-- / MESSAGE -->
+
+        </div>
+        <!-- CHAT MESSAGES -->
+
+    </div>
+    <!-- / CHAT CONTENT -->
+
+    <!-- CHAT FOOTER -->
+    <div class="chat-footer" fxLayout="row" fxLayoutAlign="center center">
+
+        <!-- REPLY FORM -->
+        <form #replyForm="ngForm"
+              (ngSubmit)="reply($event)"
+              (keyup.enter)="reply($event)"
+              fxFlex class="reply-form"
+              fxLayout="row"
+              fxLayoutAlign="start center">
+
+            <mat-form-field class="" fxFlex floatPlaceholder="never">
+                <textarea matInput #replyInput placeholder="Type and hit enter to send message"
+                          [(ngModel)]="replyMessage" name="message"></textarea>
+            </mat-form-field>
+
+            <button mat-fab class="" type="submit" aria-label="Send message">
+                <mat-icon>send</mat-icon>
+            </button>
+
+        </form>
+        <!-- / REPLY FORM -->
+    </div>
+    <!-- / CHAT FOOTER-->
+</div>
+<!-- / CHAT -->

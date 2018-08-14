@@ -1,0 +1,50 @@
+<div class="sidenav-content">
+
+    <div class="card mat-white-bg">
+        <!-- SIDENAV HEADER -->
+        <div class="header p-24" fxLayout="row" fxLayoutAlign="start center">
+
+            <!-- USER -->
+            <img [src]="'assets/images/avatars/profile.jpg'" class="avatar mr-16"/>
+            <!-- <img *ngIf="user.accountDetail.imagePath" [src]="user.avatar" class="avatar mr-16" [alt]="user.name"/>
+            <img *ngIf="!user.accountDetail.imagePath" [src]="'assets/images/avatars/profile.jpg'" class="avatar mr-16" [alt]="user.accountDetail.firstName"/> -->
+            <span class="h5">{{managerName}}</span>
+            <!-- / USER -->
+
+        </div>
+        <!-- / SIDENAV HEADER -->
+
+        <!-- SIDENAV CONTENT -->
+        <div class="content py-16" fusePerfectScrollbar>
+
+            <div class="nav">
+
+                <div class="nav-item" aria-label="inbox">
+                    <a class="nav-link" matRipple (click)="changeFilter('APPROVED')" [ngStyle]="{'background-color':commonService.getActiveNavBackgroundColor('APPROVED',filterBy) }">
+                        <span class="title">Approved</span>
+                    </a>
+                </div>
+
+                <div class="nav-item" aria-label="frequently contacted" (click)="changeFilter('PENDING')">
+                    <a class="nav-link" matRipple [ngStyle]="{'background-color':commonService.getActiveNavBackgroundColor('PENDING',filterBy) }">
+                        <div class="title">Pending</div>
+                    </a>
+                </div>
+
+                <div class="nav-item" aria-label="Unassigned outlets" (click)="changeFilter('UNASSIGNED')">
+                    <a class="nav-link" matRipple [ngStyle]="{'background-color':commonService.getActiveNavBackgroundColor('UNASSIGNED',filterBy)}">
+                        <div class="title">Unassigned</div>
+                    </a>
+                </div>
+
+                <!-- <div class="nav-item" aria-label="starred" (click)="changeFilter('starred')">
+                    <a class="nav-link" matRipple [ngClass]="{'active':filterBy ==='starred'}">
+                        <div class="title">Starred Contacts</div>
+                    </a>
+                </div> -->
+            </div>
+
+        </div>
+    </div>
+</div>
+<!-- / SIDENAV CONTENT -->

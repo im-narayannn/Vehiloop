@@ -1,0 +1,139 @@
+<!-- SIDENAV HEADER -->
+<div fxLayout="column" fxLayoutAlign="space-between start"
+     class="header p-24 pb-4" ngClass="mat-accent-bg" ngClass.gt-md="white-fg">
+    <div class="logo" fxFlex fxLayout="row" fxLayoutAlign="start center">
+        <mat-icon class="logo-icon s-32" *fuseIfOnDom [@animate]="{value:'*',params:{delay:'50ms',scale:'0.2'}}">check_box</mat-icon>
+        <span class="logo-text" *fuseIfOnDom [@animate]="{value:'*',params:{delay:'100ms',x:'-25px'}}">Tasks</span>
+    </div>
+
+    <!-- <div class="account" fxLayout="column" *fuseIfOnDom [@animate]="{value:'*',params:{delay:'300ms'}}">
+        <div class="title">John Doe</div>
+        <mat-form-field floatPlaceholder="never">
+            <mat-select class="account-selection" placeholder="Todo Selection"
+                        [ngModel]="selectedAccount">
+                <mat-option *ngFor="let account of (accounts | keys)" [value]="account.key">
+                    {{account.value}}
+                </mat-option>
+            </mat-select>
+        </mat-form-field>
+    </div> -->
+
+</div>
+<!-- / SIDENAV HEADER -->
+
+<!-- SIDENAV CONTENT -->
+<div class="content" fusePerfectScrollbar *fuseIfOnDom [@animate]="{value:'*',params:{y:'50px'}}">
+    <div class="nav">  
+    <div class="p-24">
+        <button mat-raised-button fxFlex
+        class="mat-accent add-todo-button"
+        (click)="newTodo()"
+        aria-label="ADD TASK">
+            Add Task
+        </button>
+        </div>
+    <div class="p-24">
+        <button mat-raised-button fxFlex
+        class="mat-accent add-todo-button"
+        (click)="openMultiTakUploadDialog()"
+        aria-label="ADD TASK">
+        Upload Multiple Task
+        </button>
+    </div>
+    <mat-card class="filter-color">
+    <div class="filter">Filters</div>
+    <div class="nav-item all">
+        <a class="nav-link" matRipple (click)="clearAllFilter()" [ngClass]="{'active':filterBy ==='ALL'}">
+    <span class="al">All</span>
+    <mat-icon class="nav-link-icon menu">view_headline</mat-icon>
+        </a>
+    </div>
+    <div class="nav-item repeat">
+        <a class="nav-link" matRipple (click)="filterByRepetition()" [ngClass]="{'active':taskRepetition}">
+    <span class="rep">Repetitive</span>
+    <mat-icon class="nav-link-icon sche">schedule</mat-icon>
+        </a>        
+    </div>
+    <!-- <mat-card class="from-to-date-padding"> -->
+        <div class="margin-set-of-date">
+            <label class="">
+            <input class="from-to" [owlDateTimeTrigger]="dt10" [owlDateTime]="dt10"
+            [selectMode]="'range'" placeholder="From - To" [(ngModel)]="fromToDateFilter" (ngModelChange)="onDateFilterChange()" [ngModelOptions]="{standalone: true}">
+            <span class="trigger" [owlDateTimeTrigger]="dt10">
+                <mat-icon class="calendar">date_range</mat-icon>
+            </span>
+            <owl-date-time  #dt10 [pickerType]="'calendar'" [pickerMode]="'dialog'" ></owl-date-time>
+            </label>
+        </div>
+        <!-- </mat-card>
+         -->
+        <mat-form-field  class="width-of-filters margin-top-for-status">
+        <mat-select class="nav-link" placeholder="Status" [(ngModel)]="selectedStatus" (ngModelChange)="onFilterChange('STATUS')" [ngClass]="{'active':filterByStatus}">
+            <mat-option  [value]="null">All</mat-option>
+            <mat-option *ngFor="let status of statuses" [value]="status.key">
+            {{status.value}}
+            </mat-option>
+            </mat-select>
+        </mat-form-field>
+        <mat-form-field  class="width-of-filters">
+            <mat-select class="nav-link" placeholder="Priority" [(ngModel)]="selectedPriority" (ngModelChange)="onFilterChange('PRIORITY')" [ngClass]="{'active':filterByPriority}">
+                <mat-option  [value]="null">All</mat-option>
+                <mat-option *ngFor="let priority of priorities" [value]="priority.key">
+                {{priority.value}}
+                </mat-option>
+            </mat-select>
+            </mat-form-field>
+        </mat-card>
+        
+
+
+  
+    
+
+        <!-- <div class="nav-item">
+            <a class="nav-link" matRipple [routerLink]="'/apps/todo/all'" routerLinkActive="active">
+                <mat-icon class="nav-link-icon">view_headline</mat-icon>
+                <span>All</span>
+            </a>
+        </div> -->
+       
+       
+       
+        
+
+        <!-- <div class="nav-item" *ngFor="let status of statuses">
+            <a class="nav-link" matRipple (click)="taskSearch.status=status.key;onFilterChange(status)" >
+                <mat-icon class="nav-link-icon" *ngIf="filter.icon">{{filter.icon}}</mat-icon>
+                <span>{{status.value}}</span>
+            </a>
+        </div>  -->
+
+        <!-- <mat-form-field  class="nav-item width-of-filters">
+            <input matInput  [matDatepicker]="fromDate" [(ngModel)]="fromDateInput" (ngModelChange)="dateChange('FROMDATE')" placeholder="From Date">
+            <mat-datepicker-toggle matSuffix [for]="fromDate"></mat-datepicker-toggle>
+            <mat-datepicker #fromDate></mat-datepicker>
+        </mat-form-field>
+
+        <mat-form-field class="nav-item width-of-filters">
+            <input matInput [min]="fromDateInput" [(ngModel)]="toDateInput" (ngModelChange)="dateChange('TODATE')" [matDatepicker]="toDate" placeholder="To Date">
+            <mat-datepicker-toggle matSuffix [for]="toDate"></mat-datepicker-toggle>
+            <mat-datepicker #toDate></mat-datepicker>
+        </mat-form-field> -->
+        
+
+
+        
+
+        <!-- <div class="nav-subheader">TAGS</div>
+
+        <div class="nav-item" *ngFor="let tag of tags">
+            <a class="nav-link" matRipple [routerLink]="'/apps/todo/tag/' + tag.handle" routerLinkActive="active">
+                <mat-icon class="nav-link-icon" [ngStyle]="{'color':tag.color}">label</mat-icon>
+                <span>{{tag.title}}</span>
+            </a>
+        </div> -->
+
+    </div>
+
+</div>
+<!-- / SIDENAV CONTENT -->

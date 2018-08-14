@@ -1,0 +1,66 @@
+.map {
+    position: absolute;
+    height: 100%;
+    float: left;
+    width: 100%;
+}
+
+.outlet-alignement{
+    float: right;
+    margin: -9% 3% 0% 0%;
+    width: 40px;
+}
+
+
+.leaflet-right .leaflet-routing-container.leaflet-routing-container-hide {
+    display: none !important;
+}
+
+.leaflet-touch .leaflet-control-layers, .leaflet-touch .leaflet-bar {
+    display: none !important;
+}
+// .set-z-index{
+    
+// }
+
+.add{
+    z-index: 999999;
+    margin: 1% 0% 3% 1%;
+}
+.remove{
+    z-index: 999999;
+    margin: -2% 0% 0% 1%;
+}
+// ::ng-deep .mat-white-bg .mat-icon, .mat-white-bg .icon {
+//     color: rgb(255, 255, 255) !important;
+// }
+.outlet{
+    margin: 1% 1% 1% 1%;
+    z-index: 999999;
+    width: 100%;
+}
+.in-out{
+    width: 50%;
+}
+
+// .leaflet-control-container .leaflet-routing-container-hide {
+//     display: none;
+// }
+
+// .my-div-icon
+// {
+//   background: black;
+//   background-image:url(/assets/images/start-icon.png)  !important;
+//   // background-color: green;
+//   // border: 0px transparent;
+//   // color:green;
+//   // // margin-left: -10px;
+//   // // margin-top: -34px;
+//   // background-image:url(/assets/images/start-icon.png)  !important;
+//   // width:220px !important;
+//   // height:34px !important;
+// }
+
+
+
+

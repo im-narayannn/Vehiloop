@@ -1,0 +1,53 @@
+<div id="register" fxLayout="column" fusePerfectScrollbar>
+
+    <div id="register-form-wrapper" fxLayout="column" fxLayoutAlign="center center">
+
+        <div id="register-form" *fuseIfOnDom [@animate]="{value:'*',params:{duration:'300ms',y:'100px'}}" [ngStyle]="{'min-height': '538px'}">
+
+          <!-- <div class="logo">
+              <img src="assets/images/logos/app_logo_small.png">
+          </div> -->
+          <div>
+            <span [ngStyle]="{'margin-left': '99%'}"><button (click)="close()"><i class="material-icons">close</i></button></span>
+          </div>
+            <div class="title">Search Company</div>
+            <form name="companySearchForm" [formGroup]="companySearchForm" novalidate>
+                <mat-form-field>
+                    <input type="text" [(ngModel)]="companyName"  maxlength="100" matInput placeholder="Company Name"  formControlName="companyName" required>
+                    <mat-error *ngIf="companySearchFormErrors.companyName.required">
+                        Company Name is required
+                    </mat-error>
+                </mat-form-field>
+
+                    <button mat-raised-button [ngClass]="{'button-theme-color':companySearchForm.valid,'button-theme-color-disabled':companySearchForm.invalid}" class="submit-button" aria-label="search" (click)="search()"
+                            [disabled]="companySearchForm.invalid">
+                        Search
+                    </button>
+
+            </form>
+            <div *ngIf="companies">
+
+                <mat-list role="list">
+                    <mat-card class="card-changes">
+                      <div><h3>Relacted Companies</h3></div>
+                      <mat-list-item role="listitem" *ngFor="let company of companies">
+                          <mat-card class="content-mat-card">
+                              <span class="company-name-class">{{company.name}}</span>
+                              <span class="ok-button-class">
+                                <button mat-raised-button aria-label="search" class="ok-button-margin" (click)="selectedCompany(company)" [ngClass]="{'button-theme-color':true}">Ok</button>
+                              </span>
+                          </mat-card>
+                      </mat-list-item>
+                    </mat-card>
+                </mat-list>
+            </div>
+            <div class="close-button-top-margin">
+              <button class=" submit-button" mat-raised-button  aria-label="search" (click)="close()" [ngClass]="{'button-theme-color':true}">close</button>
+            </div>
+
+
+        </div>
+
+    </div>
+
+</div>

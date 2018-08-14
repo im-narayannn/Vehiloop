@@ -1,0 +1,53 @@
+<div id="register" fxLayout="column" fusePerfectScrollbar>
+
+    <div id="register-form-wrapper" fxLayout="column" fxLayoutAlign="center center">
+
+        <div id="register-form" class="form-container-height" *fuseIfOnDom [@animate]="{value:'*',params:{duration:'300ms',y:'100px'}}" [ngStyle]="{'min-height': '538px'}">
+
+          <!-- <div class="logo">
+              <img src="assets/images/logos/app_logo_small.png">
+          </div> -->
+          <div>
+            <span [ngStyle]="{'margin-left': '99%'}"><button (click)="cancel()"><i class="material-icons">close</i></button></span>
+          </div>
+            <div class="title">{{module.name}}</div>
+            <form name="planForm" [formGroup]="planForm" novalidate>
+              <mat-form-field class="example-full-width">
+                <input matInput type="number" matInput [(ngModel)]="moduleSubscription.totalUsers" placeholder="Total Number of Users" formControlName="totalUsers" max="10000" >
+                <mat-error *ngIf="planFormErrors.totalUsers.required">
+                   Total Number of Users can't be blank
+                </mat-error>
+                <mat-error *ngIf="planFormErrors.totalUsers.max">
+                   Total Number of Users can't be more than 10000
+                </mat-error>
+              </mat-form-field>
+              <mat-form-field >
+                <input matInput  matInput type="number"  matInput [(ngModel)]="moduleSubscription.validity" placeholder="Validity Days" formControlName="validity" max="1000">
+                <mat-error *ngIf="planFormErrors.validity.required">
+                    Number of Users can't be blank
+                </mat-error>
+                <mat-error *ngIf="planFormErrors.validity.max">
+                    Number of Users can't be more than 1000
+                </mat-error>
+              </mat-form-field>
+              <mat-form-field>
+                 <input [min]="minDate" matInput [matDatepicker]="dp3" [(ngModel)]="moduleSubscription.startDate" placeholder="Start Date" disabled [ngModelOptions]="{standalone: true}">
+                 <mat-datepicker-toggle matSuffix [for]="dp3"></mat-datepicker-toggle>
+                 <mat-datepicker #dp3 disabled="false"></mat-datepicker>
+              </mat-form-field>
+              <button mat-raised-button [ngClass]="{'button-theme-color':planForm.valid,'button-theme-color-disabled':planForm.invalid}" class="submit-button" aria-label="add" (click)="addModule()"
+                        [disabled]="planForm.invalid">
+                      Add
+              </button>
+            </form>
+
+            <div class="close-button-top-margin">
+              <button class=" submit-button" mat-raised-button  aria-label="search" (click)="cancel()" [ngClass]="{'button-theme-color':true}">close</button>
+            </div>
+
+
+        </div>
+
+    </div>
+
+</div>

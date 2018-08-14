@@ -1,0 +1,29 @@
+<div id="map" class="map">
+    <span class=" in-out" fxLayout="column" >
+        <button mat-mini-fab class="add" (click)= "setZoom('add')">
+            <mat-icon aria-label="add">add</mat-icon>
+        </button>
+        <br>
+        <button mat-mini-fab class="remove" (click)= "setZoom('remove')">
+                <mat-icon aria-label="remove">remove</mat-icon>
+        </button>
+    </span>
+    <div *ngIf="showExtraIcons" class="btn-group outlet-alignement"   fxLayout="row" fxLayoutAlign="end center"> <!-- Use 401 to be between map and controls -->
+        <!-- <div *ngIf="isOutletDataAvilable">
+            <mat-radio-group (change)="onShowOutlets($event)">
+                <mat-radio-button value="user">User Outlet</mat-radio-button>
+                <mat-radio-button value="manager">All Outlets</mat-radio-button>
+                <mat-radio-button value="none">None</mat-radio-button>
+            </mat-radio-group>
+        </div>    -->
+        <button mat-mini-fab [matMenuTriggerFor]="menu" class="outlet">
+            <mat-icon>store</mat-icon>
+        </button>
+        <mat-menu #menu="matMenu">
+            <button mat-menu-item  (click)="onShowOutlets('none')">None</button>
+            <button mat-menu-item (click)="onShowOutlets('user')">User Outlet</button>
+            <button mat-menu-item (click)="onShowOutlets('manager')">All Outlet</button>
+        </mat-menu>
+    </div>
+
+</div>

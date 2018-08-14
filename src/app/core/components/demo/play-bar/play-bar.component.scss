@@ -1,0 +1,129 @@
+.container-div{
+    padding: 2%;
+    float: left;
+    width: 100%;
+}
+
+.float-left{
+    float: left;
+}
+
+.inner-container{
+    width: 100%;
+    float: left;
+}
+
+.slider-span{
+    margin-left: 1%;
+    width: 51%;
+    margin-top: -6px;
+}
+
+.play-header{
+    float: left;
+    margin: 11px 1% 0% 2%;
+    /* margin-left: 15px; */
+    /* margin-right: 17px; */
+    font-weight: bold;
+}
+
+.margin-left-1-percent{
+    margin-left: 1%;
+}
+
+.slider-width{
+    width: 98%;
+    float: left;
+    margin-left: 5px;
+}
+.hr-classes{
+    border-top: 7px solid gray;
+}
+
+/deep/ .mat-slider-horizontal {
+     height: 0px  !important;
+    min-width: 128px  !important;
+}
+
+/deep/ .mat-slider-horizontal .mat-slider-track-wrapper{
+    width: 100% !important;
+    display: none !important;
+
+}
+
+/deep/ .mat-slider-horizontal .mat-slider-track-wrapper {
+    height: 11px !important;
+    width: 100% !important;
+    /* display: none; */
+}
+
+/deep/ .mat-slider-horizontal .mat-slider-ticks-container {
+    height: 11px !important;
+    width: 100% !important;
+}
+
+
+/deep/ .mat-slider-horizontal .mat-slider-wrapper {
+    height: 2px !important;
+    top: 23px !important;
+    left: 8px !important;
+    right: 8px !important;
+    margin-top: 2px !important;
+}
+
+.common-time-class{
+    float: left;
+    margin-top: 11px;
+}
+
+
+.span-width{
+    width: 95%;
+    margin-left: 3%;
+    float: left;
+}
+
+.tooltip-backgroud-color-grey{
+    background-color: gray;
+}
+
+.tooltip-backgroud-color-red{
+    background-color: red;
+}
+
+.tooltip-backgroud-color-blue{
+    background-color: blue;
+}
+
+.user-events-above-event-bar{
+    overflow-y: -webkit-paged-x;
+    max-height: 45px;
+}
+
+.event-width{
+    float: left;
+}
+
+.width-full-container{
+    width: 100%;
+}
+.event-description-span{
+    border-left: 1px solid black;
+}
+
+.playhead-class{
+    margin-left: 1%;
+    margin-top: 12px;
+    width: 12%;
+}
+
+.play-button-margin{
+    margin-left: 12px;
+}
+
+.playhead-header{
+    font-weight: bold;
+}
+.button-icon-color{
+    color: white;
+}

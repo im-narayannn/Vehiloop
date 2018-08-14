@@ -1,0 +1,124 @@
+
+.field-width-33-Percent{
+  width: 40%;
+  margin: -1% 4% 0% 5%;
+}
+.field-width-66-Percent{
+  width: 66%;
+}
+.margin-right-datepicker{
+    margin-right: 5%;
+}
+.dot {
+    height: 42px;
+    width: 44px;
+    border-radius: 50%;
+    display: inline-block;
+    padding: 12px;
+    font-size: 20px;
+    margin-left: 8px;
+    cursor: pointer;
+    border: 1px solid#30A6DE;
+}
+
+.height-Of-input{
+    height: 26px !important;
+    margin: 0 !important;
+    outline: medium none !important;
+    padding: .25em !important;
+    font-weight: normal;
+    border: 1px solid gainsboro !important;
+}
+.mat-card {
+    transition: box-shadow 280ms cubic-bezier(.4,0,.2,1) !important;
+    display: block !important;
+    position: relative !important;
+    padding: 6px !important;
+    border-radius: 2px !important;
+}
+
+.outlet-border-span-autocomplete{
+    border: 1px solid gainsboro !important;
+    border-radius: 5%  !important;
+}
+
+.selected-day-color{
+    background-color: #30A6DE;
+        color: white;
+  }
+.date-not-selected
+{
+    background-color: white;
+        color: gray;
+}
+.day-text-alingment{
+    text-align: center;
+    margin-left: 8px;
+  }
+#product {
+
+
+    .width-change-middlename{
+      width:34%;
+    }
+    .width-change-lastName{
+      width:32%
+    }
+
+
+
+    .header {
+
+        .product-image {
+            overflow: hidden;
+            width: 56px;
+            height: 56px;
+            border: 3px solid rgba(0, 0, 0, 0.12);
+
+            img {
+                height: 100%;
+                width: auto;
+                max-width: none;
+            }
+        }
+
+        .subtitle {
+            margin: 6px 0 0 0;
+        }
+    }
+
+    .content {
+
+        .mat-tab-group,
+        .mat-tab-body-wrapper,
+        .tab-content{
+            flex: 1 1 auto;
+            max-width: 100%;
+        }
+
+        .mat-tab-body-content {
+            display: flex;
+        }
+
+        .mat-tab-label {
+            height: 64px;
+        }
+
+        .product-image {
+            overflow: hidden;
+            width: 128px;
+            height: 128px;
+            margin-right: 16px;
+            margin-bottom: 16px;
+            border: 3px solid rgba(0, 0, 0, 0.12);
+
+            img {
+                height: 100%;
+                width: auto;
+                max-width: none;
+            }
+        }
+
+    }
+
+}

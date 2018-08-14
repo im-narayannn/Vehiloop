@@ -1,0 +1,19 @@
+<div id="register" fxLayout="column" fusePerfectScrollbar>
+
+    <div id="register-form-wrapper" fxLayout="column" fxLayoutAlign="center center">
+
+        <div id="register-form" class="company-screen-min-height" *fuseIfOnDom [@animate]="{value:'*',params:{duration:'300ms',y:'100px'}}">
+
+          <div class="logo">
+              <img src="assets/images/logos/app_logo_small.png">
+          </div>
+            <div class="title">Add Company Details</div>
+            <button mat-raised-button [ngClass]="['button-theme-color']" class="submit-button" aria-label="Add Company" (click)="addCompany()">
+              Add Company
+            </button>
+            <button mat-raised-button [ngClass]="['button-theme-color']" class="submit-button" aria-label="Skip" (click)="skipCompany()">
+              Skip
+            </button>
+        </div>
+    </div>
+</div>

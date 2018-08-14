@@ -1,0 +1,27 @@
+<mat-progress-bar *ngIf="progress" [mode]="determinate" [value]="progress" [color]="'warn'" ></mat-progress-bar>
+
+<div>
+    <div><h2>File Upload</h2></div>
+    <input  type="file" (change)="onFileSelected($event)" #fileInput style="display:none">
+    <button mat-icon-button color="primary" (click)="fileInput.click()" ><mat-icon>add_a_photo</mat-icon></button>
+    <button mat-raised-button color="primary" (click)="onUpload()" [disabled]="selectedFile == null || selectedFile == undefined">Upload</button>
+</div>
+<!-- <div>
+    <input type="file"
+        ngFileSelect
+        [options]="options"
+        (onUpload)="handleUpload($event)"
+        (beforeUpload)="beforeUpload($event)">
+    
+    <div ngFileDrop
+        [options]="options"
+        (onUpload)="handleUpload($event)"
+        [ngClass]="{'file-over': hasBaseDropZoneOver}"
+        (onFileOver)="fileOverBase($event)"
+        (beforeUpload)="beforeUpload($event)">
+    </div>
+    
+    <div>
+    Response: {{ uploadFile | json }}
+    </div>
+</div> -->

@@ -1,0 +1,72 @@
+<div *ngFor="let user of users"  fxLayout="column" fxLayoutAlign="space-between stretch" (click)="toggle(user)">
+        <div fxLayout="row" fxLayoutAlign="space-between center" class="top-in-out-div">
+          <span>
+              <span class="in-time-header header-text-alignment">
+                <!-- <i class="fa fa-sign-in" aria-hidden="true"></i>  -->
+                In:
+              </span>
+              <span class="in-time-data">{{user.firstAttendanceIn  }}</span>
+          </span>
+          <span>
+              <span class="out-time-header header-text-alignment">
+                <!-- <i class="fa fa-sign-out" aria-hidden="true"></i>  -->
+              Out:
+              </span>
+              <span class="out-time-data">{{user.lastAttendanceOut }}</span>
+          </span>
+        </div>
+        <mat-card class="card-alignement">
+          <div div fxLayout="column" fxLayoutAlign="space-around stretch" >  
+            <div class="user-content">
+              <div fxLayout="row" fxLayoutAlign="left left" [matTooltip]="fullName(user.firstName,user.lastName)" [matTooltipPosition]="'above'" class="user-name-alignment">
+                  <img class="avatar" [src]="getUserImage(user)">
+                  <span fxLayout="column" fxLayoutAlign="space-between stretch"  class="username mr-12 username-class-changes" fxHide fxShow.gt-sm>
+                    <span class="username-font-size">{{user.firstName}} {{user.lastName}}</span>
+                    <span class="last-seen-font-size">Last Seen: {{getLastTimestamp(user)}}</span>
+                    </span>
+                    
+              </div>
+              <div class="rytsydicons">
+                <div class="other-stats newstatus">
+                  {{user.phoneNo}}
+                </div>
+              </div>
+              <!-- <div class="current-status" [matTooltip]="getUserEvent(user)" [matTooltipPosition]="'right'">{{getUserEvent(user)}}</div> -->
+                      
+            </div>
+           
+            <div class="other-user-detail "  fxLayout="row">
+              <div class="left" fxLayout="row" fxLayoutAlign="space-between center" >
+                <span class="nav-link-badge"  matTooltip="Completed Task / Total Task" [matTooltipPosition]="'right'" class="badge-style" [style.color]="'#4993fe'">
+                  {{user.completedTask}}/{{user.totalTask}}
+                </span>
+                <span>
+                    <span class="header-text-alignment total-hours-header"><i class="fa fa-clock-o" aria-hidden="true"></i></span>
+                    <span class="timespent">{{user.workTimeDuration}} </span>
+                </span>
+              </div>
+              <div class="right" fxLayout="row" fxLayoutAlign="end center" >
+                <span class="float-left-class">
+                  <span class="float-left-class" [matTooltip]="'User Battery : '+((user.batteryLevel != null) ? user.batteryLevel:'Not available')">
+                    <i [ngClass]="getIconClass(user)" [style.margin-top]="'6px'" [style.color]="getIconColor(user)"  aria-hidden="true"></i>
+                  </span>
+                </span>
+                <span class="total-hours-data" >
+                    <button (click)="showUserLastLocation($event,user)">
+                      <mat-icon *ngIf="isUserOnline(user)" matTooltip="Online" [matTooltipPosition]="'above'" [ngStyle]="{'color':'green','cursor': 'pointer'}" >location_on</mat-icon>
+                      <mat-icon *ngIf="!isUserOnline(user)" matTooltip="Offline" [matTooltipPosition]="'above'" [ngStyle]="{'color':'red','cursor': 'pointer'}"  >location_off</mat-icon>
+                    </button>
+                </span>
+              </div>
+            </div>
+          </div> 
+            <!-- <mat-progress-bar
+            [color]="user.batteryLevel != null?(user.batteryLevel>50?'primary':'warn'): 0"
+            [mode]="'buffer'"
+            [value]="user.batteryLevel != null?user.batteryLevel: 0"
+            [bufferValue]="0"
+            [matTooltip]="'User Battery : '+((user.batteryLevel != null) ? user.batteryLevel:'Not available')">
+            </mat-progress-bar> -->
+        </mat-card>
+        <!-- <hr> -->
+</div>

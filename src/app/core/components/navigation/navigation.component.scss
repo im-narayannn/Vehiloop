@@ -1,0 +1,38 @@
+@import 'src/app/core/scss/fuse';
+
+#main-navigation {
+    margin: 0;
+    padding: 0;
+}
+
+.mat-fuse-dark-700-bg .mat-icon, .mat-fuse-dark-700-bg .icon {
+    color: #7d8fa6 !important;
+}
+
+.mat-fuse-dark-700-bg {
+    /* background-color: #2D323E !important; */
+    color: #6f6f6f !important;
+    width: 250px;
+    height: 1020px;
+    background-color: #F4F7F6 !important;
+    // box-shadow: 1px 0 0 0 #dfe2e5;
+}
+.nav .nav-item .nav-link.active {
+    background: none;
+}
+.nav .nav-item .nav-link.active, .nav .nav-item .nav-link.active .nav-link-icon {
+    color: black;
+}
+.nav .nav-item .nav-link.active .nav-link-icon{
+    color: #38cab5 !important;
+}
+.nav > .nav-group > .group-items > .nav-collapse.open {
+    background: #efefef87;
+}
+.nav .nav-item .nav-link:hover {
+    background-color: rgb(56, 201, 183);
+    color: white;
+}
+.nav .nav-item .nav-link:hover .nav-link-icon {
+    color: white;
+}

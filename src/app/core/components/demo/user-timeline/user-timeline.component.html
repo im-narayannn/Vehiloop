@@ -1,0 +1,37 @@
+<div class="demo-sidenav padding-main-container">
+
+    <div *ngIf="isOutletDataAvilable">
+        <mat-radio-group (change)="onShowOutlets($event)">
+            <mat-radio-button value="user">User Outlet</mat-radio-button>
+            <mat-radio-button value="manager">All Outlets</mat-radio-button>
+            <mat-radio-button value="none">None</mat-radio-button>
+        </mat-radio-group>
+        <!-- <br/> -->
+        <!-- <span>Total Outlets {{totalOutletAvailable}}</span><br />
+        <span>Available Outlet with Location {{totalOutletAvailableWithLocation}}</span> -->
+    </div>  
+  <div class="mycarddiv" *ngIf="users">
+      <user-card-component [users]="users" [isToggleActive]="false" ></user-card-component> 
+  </div>
+  
+<mat-card class="timelinecard">
+
+    <div class="outertimeline" *ngIf="listOfUserEvent.length > 0">
+      <div class="timeline" *ngFor="let user of listOfUserEvent" [attr.id]="'user'+user.userEvent.viewId">
+        <div  class="container left">
+          <div class="content" [ngStyle]="{'background': commonService.eventColor(user.userEvent),'color':'white'}">
+            <h2>{{user.userEvent.description}}</h2>
+            
+            <span *ngIf="user.dueDate">
+                <p>Due Date : {{user.dueDate | date : 'shortTime'}}</p>
+                <p>Completed: {{user.completedOn | date : 'shortTime'}}</p>
+            </span>
+            <p *ngIf="user.recordedOn">
+              {{user.recordedOn | date : 'shortTime'}}
+            </p>
+            
+          </div>
+        </div>
+      </div>
+    </div>
+</mat-card>

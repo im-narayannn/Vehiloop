@@ -1,0 +1,100 @@
+<div id="orders" fxLayout="row" class="page-layout carded fullwidth height-of-page">
+
+    <!-- TOP BACKGROUND -->
+    <div class="top-bg mat-accent-bg"></div>
+    <!-- / TOP BACKGROUND -->
+
+    <!-- CENTER -->
+    <div class="center">
+
+        <!-- HEADER -->
+        <div class="header white-fg min-max-height"
+             fxLayout="column" fxLayoutAlign="center center"
+             fxLayout.gt-xs="row" fxLayoutAlign.gt-xs="space-between center">
+
+            <!-- APP TITLE -->
+            <div class="logo"
+                 fxLayout="row" fxLayoutAlign="start center">
+                <mat-icon class="logo-icon mr-16" *fuseIfOnDom [@animate]="{value:'*',params:{delay:'50ms',scale:'0.2'}}">shopping_basket</mat-icon>
+                <span class="logo-text h1" *fuseIfOnDom [@animate]="{value:'*',params:{delay:'100ms',x:'-25px'}}">Items</span>
+            </div>
+            <!-- / APP TITLE -->
+
+        </div>
+        <!-- / HEADER -->
+
+        <!-- CONTENT CARD -->
+        <div class="content-card mat-white-bg">
+            <mat-table  #table [dataSource]="dataSource" class="item-table" matSort>
+
+                    <!-- Position Column -->
+                    <ng-container  cdkColumnDef="id">
+                      <mat-header-cell  *matHeaderCellDef> #. </mat-header-cell>
+                      <mat-cell mat-cell *matCellDef="let element"> {{element.id}} </mat-cell>
+                    </ng-container>
+                
+                    <!-- Name Column -->
+                    <ng-container cdkColumnDef="image">
+                      <mat-header-cell  *matHeaderCellDef> Image </mat-header-cell>
+                      <mat-cell *matCellDef="let element">
+                            <span *ngIf="element.item">
+                                <span *ngIf="element.item.itemImageList">
+                                    <span *ngIf="element.item.itemImageList.length > 0">
+                                        <img class="avatar-changes" [src]="downloadImagePath+element.item.itemImageList[0].imagePath | secure" alt="Product Image">    
+                                    </span>
+                                    <span *ngIf="element.item.itemImageList.length == 0">
+                                            <img class="product-image" [src]="'assets/images/ecommerce/product-image-placeholder.png'">    
+                                    </span>    
+                                </span>
+                            </span>
+                                <!-- <img class="product-image"
+                                     *ngIf="product.images[0]" [alt]="product.name"
+                                     [src]="product.images[0].url"/> -->
+                                <img *ngIf="!element.item.itemImageList" class="product-image" [src]="'assets/images/ecommerce/product-image-placeholder.png'">
+                          <!-- <img class="product-image" [src]="'assets/images/ecommerce/product-image-placeholder.png'">  -->
+                      </mat-cell>
+                    </ng-container>
+                
+                    <!-- Weight Column -->
+                    <ng-container cdkColumnDef="name">
+                      <mat-header-cell  *matHeaderCellDef mat-sort-header> Name </mat-header-cell>
+                      <mat-cell *matCellDef="let element"> {{element.item.name}} </mat-cell>
+                    </ng-container>
+                
+                    <!-- Symbol Column -->
+                    <ng-container cdkColumnDef="price">
+                      <mat-header-cell  *matHeaderCellDef mat-sort-header> Price </mat-header-cell>
+                      <mat-cell *matCellDef="let element"> {{element.item.unitPrice}} </mat-cell>
+                    </ng-container>
+
+                    <ng-container cdkColumnDef="quantity">
+                        <mat-header-cell  *matHeaderCellDef mat-sort-header> Quantity </mat-header-cell>
+                        <mat-cell *matCellDef="let element"> {{element.itemQuantity}} </mat-cell>
+                      </ng-container>
+                
+                    <mat-header-row *cdkHeaderRowDef="displayedColumns"></mat-header-row>
+
+                    <mat-row *cdkRowDef="let order; columns: displayedColumns;"
+                         class="order"
+                         matRipple>
+                    </mat-row>
+                  </mat-table>
+
+            <mat-paginator 
+                #paginator
+                [length]="orderDetailList.length"
+                [pageSize]="10"
+                [pageSizeOptions]="[5, 10, 25, 100]"
+                [showFirstLastButtons]="true"
+            >
+            </mat-paginator>
+            <div fxLayout="row" fxLayoutAlign="center space-between" class="background-color-of-approve-bar">
+                <button mat-button color="primary" [disabled] = "isRejectedOrArrpoved" (click)="approveOrRejectOrder('APPROVED')">Approve</button>
+                <button mat-button color="primary" [disabled] = "isRejectedOrArrpoved" (click)="approveOrRejectOrder('ONHOLD')">On Hold</button>
+                <button mat-button color="primary" [disabled] = "isRejectedOrArrpoved" (click)="approveOrRejectOrder('REJECTED')">Reject</button>
+            </div>
+        </div>
+        <!-- / CONTENT CARD -->
+    </div>
+    <!-- / CENTER -->
+</div>

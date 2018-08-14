@@ -1,0 +1,59 @@
+<div id="register" fxLayout="column" fusePerfectScrollbar>
+
+    <div id="register-form-wrapper" fxLayout="column" fxLayoutAlign="center center">
+
+        <div id="register-form" *fuseIfOnDom [@animate]="{value:'*',params:{duration:'300ms',y:'100px'}}">
+
+          <div class="logo">
+              <img src="assets/images/logos/app_logo_small.png">
+          </div>
+
+            <div class="title">Account Details</div>
+
+            <form name="accountForm" [formGroup]="accountForm" novalidate>
+
+                <mat-form-field>
+                    <input type="text" [(ngModel)]="account.firstName"  maxlength="100" matInput placeholder="First Name"  formControlName="firstName" required>
+                    <mat-error *ngIf="accountFormErrors.firstName.required">
+                        First Name is required
+                    </mat-error>
+                </mat-form-field>
+
+                <mat-form-field>
+                    <input matInput [(ngModel)]="account.middleName" placeholder="Middle Name" formControlName="middleName" maxlength="100" >
+                    <mat-error *ngIf="accountFormErrors.middleName.maxLength">
+                        Middle can't be more than 100 words
+                    </mat-error>
+                </mat-form-field>
+
+                <mat-form-field>
+                    <input matInput [(ngModel)]="account.lastName" type="text" maxlength="100" placeholder="Last Name" formControlName="lastName" required>
+                    <mat-error *ngIf="accountFormErrors.lastName.required">
+                        Middle Name is required
+                    </mat-error>
+                    <mat-error *ngIf="accountFormErrors.lastName.maxLength">
+                        Middle can't be more than 100 words
+                    </mat-error>
+                </mat-form-field>
+
+                <button mat-raised-button [ngClass]="{'button-theme-color':accountForm.valid,'button-theme-color-disabled':accountForm.invalid}" class="submit-button" aria-label="CREATE AN ACCOUNT" (click)="saveAccount()"
+                        [disabled]="accountForm.invalid">
+                    Save Account
+                </button>
+
+            </form>
+
+            <div class="register" fxLayout="column" fxLayoutAlign="center center">
+                <span class="text">Already have an account?</span>
+                <a class="link" [routerLink]="'/pages/auth/login'">Login</a>
+            </div>
+
+        </div>
+        <div>
+
+
+        </div>
+
+    </div>
+
+</div>

@@ -1,0 +1,60 @@
+<div id="register" fxLayout="column" fusePerfectScrollbar>
+
+    <div id="register-form-wrapper" fxLayout="column" fxLayoutAlign="center center">
+
+
+        <div id="register-form" *fuseIfOnDom [@animate]="{value:'*',params:{duration:'300ms',y:'100px'}}">
+
+          <div class="logo">
+              <img src="assets/images/logos/app_logo_small.png">
+          </div>
+
+            <div class="title">Verify Your OTP</div>
+
+            <div>
+              <span class="text-center del" [ngClass]="{'resend-otp':resendOTP===true,'resent-otp-disabled':resendOTP===false}" (click)="onResendOTP()">
+                <span *ngIf="!resendOTP">Resend OTP in {{counter0}} Seconds</span>
+                <span *ngIf="resendOTP">Resend OTP Seconds</span>
+              </span>
+            </div>
+            <form name="registerForm" [formGroup]="otpForm" novalidate>
+
+                <mat-form-field>
+                    <input matInput type="number" placeholder="OTP" [(ngModel)]="otpModel.otp" appOnlyNumber="true" lengthOfString="4" formControlName="otp" max="9999" min="1000">
+                    <mat-error *ngIf="otpFormErrors.otp.required">
+                        OTP is required
+                    </mat-error>
+                    <mat-error *ngIf="otpFormErrors.otp.max">
+                      OTP can't be more than 4 numbers
+                    </mat-error>
+                </mat-form-field>
+                <!-- <mat-form-field>
+                    <input matInput type="number" placeholder="Mobile Number" [(ngModel)]="otpModel.phoneNo" appOnlyNumber="true" lengthOfString="10" formControlName="phoneNo">
+                    <mat-error *ngIf="otpFormErrors.phoneNo.required">
+                        Mobile Number is required
+                    </mat-error>
+                    <mat-error *ngIf="otpFormErrors.phoneNo.max">
+                      Mobile Number should be 10 numbers
+                    </mat-error>
+                    <mat-error *ngIf="otpFormErrors.phoneNo.min">
+                      Mobile Number should be 10 numbers
+                    </mat-error>
+                </mat-form-field> -->
+
+                <button mat-raised-button [ngClass]="{'button-theme-color':otpForm.valid,'button-theme-color-disabled':otpForm.invalid}" class="submit-button" aria-label="Continue"
+                        [disabled]="otpForm.invalid" (click)="onSendOtp()">
+                    Continue
+                </button>
+
+            </form>
+
+            <div class="register" fxLayout="column" fxLayoutAlign="center center">
+                <span class="text">Already have an account?</span>
+                <a class="link" [routerLink]="'/pages/auth/login'">Login</a>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

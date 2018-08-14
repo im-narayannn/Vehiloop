@@ -1,0 +1,91 @@
+#product {
+
+    .width-change-firstname{
+      width: 33%;
+    }
+    .width-change-datepicker{
+      width: 80%;
+    }
+    .width-change-middlename{
+      width:34%;
+    }
+    .width-change-lastName{
+      width:32%
+    }
+    .day-text-alingment{
+      text-align: center;
+      margin-left: 8px;
+    }
+    .selected-day-color{
+      background-color: red;
+          color: white;
+    }
+    .date-not-selected{
+      background-color: darkgray;
+          color: black;
+    }
+    .dot {
+      height: 55px;
+      width: 55px;
+      border-radius: 50%;
+      display: inline-block;
+      padding: 12px;
+      font-size: 20px;
+      margin-left: 41px;
+      cursor: pointer;
+    }
+    .header {
+
+        .product-image {
+            overflow: hidden;
+            width: 56px;
+            height: 56px;
+            border: 3px solid rgba(0, 0, 0, 0.12);
+
+            img {
+                height: 100%;
+                width: auto;
+                max-width: none;
+            }
+        }
+
+        .subtitle {
+            margin: 6px 0 0 0;
+        }
+    }
+
+    .content {
+
+        .mat-tab-group,
+        .mat-tab-body-wrapper,
+        .tab-content{
+            flex: 1 1 auto;
+            max-width: 100%;
+        }
+
+        .mat-tab-body-content {
+            display: flex;
+        }
+
+        .mat-tab-label {
+            height: 64px;
+        }
+
+        .product-image {
+            overflow: hidden;
+            width: 128px;
+            height: 128px;
+            margin-right: 16px;
+            margin-bottom: 16px;
+            border: 3px solid rgba(0, 0, 0, 0.12);
+
+            img {
+                height: 100%;
+                width: auto;
+                max-width: none;
+            }
+        }
+
+    }
+
+}

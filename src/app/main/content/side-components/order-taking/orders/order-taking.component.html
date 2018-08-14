@@ -1,0 +1,196 @@
+
+<div id="orders" class="page-layout carded fullwidth" fusePerfectScrollbar>
+
+    <!-- TOP BACKGROUND -->
+    <div class="top-bg mat-accent-bg"></div>
+    <!-- / TOP BACKGROUND -->
+
+    <!-- CENTER -->
+    <div class="center">
+
+        <!-- HEADER -->
+        <div class="header white-fg"
+             fxLayout="column" fxLayoutAlign="center center"
+             fxLayout.gt-xs="row" fxLayoutAlign.gt-xs="space-between center">
+
+            <!-- APP TITLE -->
+            <div class="custom-logo"
+                 fxLayout="row" fxLayoutAlign="start center">
+                <mat-icon class="logo-icon mr-16" *fuseIfOnDom [@animate]="{value:'*',params:{delay:'50ms',scale:'0.2'}}">shopping_basket</mat-icon>
+                <span class="logo-text h1" *fuseIfOnDom [@animate]="{value:'*',params:{delay:'100ms',x:'-25px'}}">Orders</span>
+            </div>
+            <!-- / APP TITLE -->
+
+            <!-- SEARCH -->
+            <div class="search-input-wrapper ml-8 m-sm-0"
+                 fxFlex="1 0 auto" fxLayout="row" fxLayoutAlign="start center">
+                <label for="search" class="mr-8">
+                    <mat-icon class="secondary-text">search</mat-icon>
+                </label>
+                <mat-form-field floatPlaceholder="never" fxFlex="1 0 auto">
+                    <input id="search" matInput #filter placeholder="Search">
+                </mat-form-field>
+            </div>
+            <!-- / SEARCH -->
+        </div>
+        <!-- / HEADER -->
+
+        <!-- CONTENT CARD -->
+        <div class="content-card mat-white-bg">
+            
+            <mat-table class="orders-table"
+                       #table [dataSource]="dataSource"
+                       matSort
+                       [@animateStagger]="{value:'50'}"
+                       fusePerfectScrollbar>
+
+                <!-- ID Column -->
+                <ng-container cdkColumnDef="orderNo">
+                    <mat-header-cell *cdkHeaderCellDef>#.</mat-header-cell>
+                    <mat-cell *cdkCellDef="let order">
+                        <p class="text-truncate">{{order.orderNumber}}</p>
+                    </mat-cell>
+                </ng-container>
+
+                <!-- Reference Column -->
+                <ng-container cdkColumnDef="outletName">
+                    <mat-header-cell *cdkHeaderCellDef  fxHide fxShow.gt-sm>Outlet Name</mat-header-cell>
+                    <mat-cell *cdkCellDef="let order" fxHide fxShow.gt-sm>
+                        <p class="text-truncate">{{order.outletName}}</p>
+                    </mat-cell>
+                </ng-container>
+
+                <!-- Name Column -->
+                <ng-container cdkColumnDef="contactPerson">
+                    <mat-header-cell *cdkHeaderCellDef >Contact Person</mat-header-cell>
+                    <mat-cell *cdkCellDef="let order">
+                        <p class="text-truncate" *ngIf="order.contactPerson">
+                            <span *ngIf ="order.contactPerson == ''">--</span>
+                            <span *ngIf ="order.contactPerson != ''">{{order.contactPerson}}</span>
+                        </p>
+                        <p>
+                            --
+                        </p>
+                    </mat-cell>
+                </ng-container>
+
+                <!-- Total Price Column -->
+                <ng-container cdkColumnDef="orderDate">
+                    <mat-header-cell *cdkHeaderCellDef  fxHide fxShow.gt-md>Order Date</mat-header-cell>
+                    <mat-cell *cdkCellDef="let order" fxHide fxShow.gt-md>
+                        <p class="total-price text-truncate">
+                            {{order.orderDate | date:medium}}
+                        </p>
+                    </mat-cell>
+                </ng-container>
+
+                <!-- Total Price Column -->
+                <!-- <ng-container cdkColumnDef="dueDate">
+                        <mat-header-cell *cdkHeaderCellDef mat-sort-header fxHide fxShow.gt-md>Order Date</mat-header-cell>
+                        <mat-cell *cdkCellDef="let order" fxHide fxShow.gt-md>
+                            <p class="total-price text-truncate">
+                                {{order.total | currency:'USD':'symbol'}}
+                            </p>
+                        </mat-cell>
+                    </ng-container> -->
+
+                <!-- Payment Column -->
+                <ng-container cdkColumnDef="amount">
+                    <mat-header-cell *cdkHeaderCellDef  fxHide fxShow.gt-sm>Total Amount</mat-header-cell>
+                    <mat-cell *cdkCellDef="let order" fxHide fxShow.gt-sm>
+                        
+                        <p class="total-price text-truncate">
+                                {{order.totalAmount | currency:"₹":0}}
+                        </p>
+                    </mat-cell>
+
+                </ng-container>
+
+                <ng-container cdkColumnDef="assinee">
+                        <mat-header-cell *cdkHeaderCellDef  fxHide fxShow.gt-sm>Assinee</mat-header-cell>
+                        <mat-cell *cdkCellDef="let order" fxHide fxShow.gt-sm>
+                            <p class="total-price text-truncate" *ngIf= "order.agentName == null">
+                                    --
+                            </p>
+
+                            <p class="total-price text-truncate" *ngIf= "order.agentName != null">
+                                <span *ngIf = "order.agentName == ''">--</span>
+                                <span *ngIf = "order.agentName != ''">{{order.agentName}}</span>
+                                    
+                            </p>
+                        </mat-cell>
+                </ng-container>
+
+                <!-- Status Column -->
+                <ng-container cdkColumnDef="status">
+                    <mat-header-cell *cdkHeaderCellDef>Status</mat-header-cell>
+                    <mat-cell *cdkCellDef="let order">
+                        <p class="status text-truncate h6 p-4">
+                            {{order.status}}
+                        </p>
+                    </mat-cell>
+                </ng-container>
+
+                <!-- Date Column -->
+                <ng-container cdkColumnDef="operations">
+                    <!-- <mat-header-cell *cdkHeaderCellDef>Operations</mat-header-cell> -->
+                    <mat-header-cell *cdkHeaderCellDef></mat-header-cell>
+                    <mat-cell *cdkCellDef="let order">
+                        <div fxFlex="row" fxLayoutAlign="end center"  >
+
+                            <button mat-icon-button [matMenuTriggerFor]="moreMenu" aria-label="More"
+                                    (click)="$event.stopPropagation();">
+                                <mat-icon>more_vert</mat-icon>
+                            </button>
+            
+                            <mat-menu #moreMenu="matMenu" >
+                                <button mat-menu-item aria-label="view" (click)="openHistoryDialog(order)">
+                                    <mat-icon>history</mat-icon>
+                                        <span>History</span>
+                                </button>  
+                                <span *ngIf = "order.status == 'ONHOLD' || order.status == 'SUBMITTED'">
+                                <button mat-menu-item aria-label="view" (click)="openDialog(order)">
+                                    <mat-icon>shopping_cart</mat-icon>
+                                    <span>View Products</span>
+                                </button>
+                                <button mat-menu-item aria-label="approve" (click)="approveOrRejectOrder('APPROVED',order)">
+                                    <mat-icon>check_box</mat-icon>
+                                    <span>Approve Order</span>
+                                </button>
+                                <button mat-menu-item aria-label="approve" (click)="approveOrRejectOrder('ONHOLD',order)">
+                                        <mat-icon>pan_tool</mat-icon>
+                                        <span>OnHold Order</span>
+                                    </button>
+                                <button mat-menu-item aria-label="reject" (click)="approveOrRejectOrder('REJECTED',order)">
+                                        <mat-icon>cancel</mat-icon>
+                                        <span>Reject Order</span>
+                                </button>
+                                </span>  
+                            </mat-menu>
+                        </div>
+            
+                    </mat-cell>
+                </ng-container>
+
+                <mat-header-row *cdkHeaderRowDef="displayedColumns"></mat-header-row>
+
+                <mat-row *cdkRowDef="let order; columns: displayedColumns;"
+                         class="order"
+                         matRipple
+                         (click)="openDialog(order)">
+                </mat-row>
+            </mat-table>
+
+            <mat-paginator #paginator
+                           [length]="orderList.totalElements"
+                           [pageSize]="orderList.size"
+                           [pageSizeOptions]="[5, 10, 25, 100]"
+                           (page)="pageChanged($event)"
+                           [showFirstLastButtons]="true">
+            </mat-paginator>
+
+        </div>
+        <!-- / CONTENT CARD -->
+    </div>
+    <!-- / CENTER -->
+</div>

@@ -1,0 +1,148 @@
+<div id="product" class="page-layout carded fullwidth" fusePerfectScrollbar>
+
+    <!-- TOP BACKGROUND -->
+    <div class="top-bg mat-accent-bg"></div>
+    <!-- / TOP BACKGROUND -->
+
+    <!-- CENTER -->
+    <div class="center">
+
+        <!-- HEADER -->
+        <div class="header white-fg" fxLayout="row" fxLayoutAlign="space-between center">
+
+            <!-- APP TITLE -->
+            <div fxLayout="row" fxLayoutAlign="start center">
+
+                <button class="mr-0 mr-sm-16" mat-icon-button [routerLink]="'/xyloop/otak/products'">
+                    <mat-icon>arrow_back</mat-icon>
+                </button>
+
+                <div fxLayout="column" fxLayoutAlign="start start"
+                     *fuseIfOnDom [@animate]="{value:'*',params:{delay:'100ms',x:'-25px'}}">
+                    <div class="h2" *ngIf="pageType ==='edit'">
+                        {{product.name}}
+                    </div>
+                    <div class="h2" *ngIf="pageType ==='new'">
+                        New Product
+                    </div>
+                    <div class="subtitle secondary-text">
+                        <span>Product Detail</span>
+                    </div>
+                </div>
+            </div>
+            <!-- / APP TITLE -->
+
+            <button mat-raised-button
+                    class="save-product-button mat-white-bg mt-16 mt-sm-0"
+                    [disabled]="productForm.invalid"
+                    *ngIf="pageType ==='new'" (click)="addOrUpdateProduct()">
+                <span>ADD</span>
+            </button>
+
+            <button mat-raised-button
+                    class="save-product-button mat-white-bg mt-16 mt-sm-0"
+                    [disabled]="productForm.invalid || productForm.pristine"
+                    *ngIf="pageType ==='edit'" (click)="addOrUpdateProduct()">
+                <span>SAVE</span>
+            </button>
+        </div>
+        <!-- / HEADER -->
+
+        <!-- CONTENT CARD -->
+        <div class="content-card mat-white-bg">
+
+            <!-- CONTENT -->
+            <div class="content">
+
+                <form name="productForm" [formGroup]="productForm" class="product w-100-p" fxLayout="column" fxFlex>
+
+                    <mat-tab-group [selectedIndex] = "selectedTab">
+
+                        <mat-tab label="Basic Info">
+                            <div class="tab-content p-24" fusePerfectScrollbar>
+
+                                <mat-form-field class="w-100-p">
+                                    <input matInput
+                                           name="name"
+                                           formControlName="name"
+                                           placeholder="Product Name"
+                                           [(ngModel)] = "product.name"
+                                           required>
+                                </mat-form-field>
+
+                                <mat-form-field class="w-100-p">
+                                    <input matInput
+                                              name="description"
+                                              formControlName="description"
+                                              placeholder="Product Description"
+                                              [(ngModel)] = "product.itemDetail.shortDescription">
+                                </mat-form-field>
+                                <mat-form-field class="w-100-p">
+                                    <input matInput
+                                           name="unitPrice"
+                                           formControlName="unitPrice"
+                                           placeholder="Unit Price"
+                                           [(ngModel)] = "product.unitPrice"  
+                                           required>
+                                </mat-form-field>
+                                <mat-form-field class="w-100-p" *ngIf="product.id">
+                                    <input matInput
+                                           name="unitInOrder"
+                                           formControlName="unitInOrder"
+                                           placeholder="Unit in Order"
+                                           [(ngModel)] = "product.unitInOrder"
+                                           required>
+                                </mat-form-field>
+                                <mat-form-field class="w-100-p">
+                                    <input matInput
+                                           name="unitInStock"
+                                           formControlName="unitInStock"
+                                           [(ngModel)] = "product.unitInStock" 
+                                           placeholder="Unit in Stock"
+                                           required>
+                                </mat-form-field>
+
+                                <h3 class="mb-0">Categories</h3>
+                                <angular2-multiselect [data]="categories" [(ngModel)]="selectedCategories" [settings]="categoryDropdownSettings" formControlName="categories" >
+                                </angular2-multiselect>
+
+                                <h3 class="mb-0">Agent List</h3>
+                                <angular2-multiselect [data]="users" [(ngModel)]="selectedUsers" [settings]="userDropdownSettings" formControlName="agentListIds" >
+                                </angular2-multiselect>
+
+                            </div>
+                        </mat-tab>
+
+                        <mat-tab label="Product Images" [disabled]="product.id == null">
+                            <div fxLayout="column" fxLayoutAlign="space-evenly start" class="tab-content p-24">
+                                <div *ngIf="product.itemImageList != null" fxLayout="row" fxLayoutAlign="end end">
+                                    <div *ngIf="product.itemImageList.length == 0">
+                                        <img class="media" [src]="dummyImagePath" alt="Product Image">        
+                                    </div>
+                                    <div *ngFor="let image of product.itemImageList" fxLayout="column" fxLayoutAlign="end end">
+                                        <button mat-icon-button color="primary" (click)="deleteImage(image)">
+                                            <mat-icon aria-label="delete image">cancel</mat-icon>
+                                        </button>
+                                        <div class="product-image">
+                                            <img class="media" [src]="getImagePath(image.imagePath) | secure" alt="Product Image">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="full-container-width">
+                                    <xy-angular-image-upload [imageUrlEndPoint]="imagePathEndPoints" [itemId]="product.id" (onFileUploaded)="onFileUploaded($event)"></xy-angular-image-upload>
+                                </div>
+                            </div>    
+                        </mat-tab>
+
+                    </mat-tab-group>
+                </form>
+
+            </div>
+            <!-- / CONTENT -->
+
+        </div>
+        <!-- / CONTENT CARD -->
+
+    </div>
+    <!-- / CENTER -->
+</div>

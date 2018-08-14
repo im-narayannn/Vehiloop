@@ -1,0 +1,47 @@
+<div class="container-div">
+    <div class="inner-container">
+        <span class="float-left">
+            <button mat-mini-fab>
+                <mat-icon aria-label="Back" (click) = "onBack()" class="button-icon-color">arrow_back</mat-icon>
+            </button>
+        </span>
+        <span class="playhead-class float-left">
+            <span class="playhead-header">
+                Date :
+            </span>
+            <span >
+                {{currentPlayheadTime | date : 'dd/MM/yyyy'}}
+            </span>
+        </span>
+        <span class="float-left">
+            <button mat-mini-fab (click)="onPlayOrPause()" class="play-button-margin">
+                <mat-icon aria-label="play Icon" *ngIf="!isPlaying" class="button-icon-color">play_arrow</mat-icon>
+                <mat-icon aria-label="play Icon" *ngIf="isPlaying" class="button-icon-color">pause</mat-icon>
+            </button>
+        </span>
+        <span class="play-header">
+            Playhead Time
+        </span>
+        <span class="common-time-class" >{{currentPlayheadTime | date : 'shortTime'}}</span>
+        <span class="slider-span float-left">
+            <!-- <span class="width-full-container float-left user-events-above-event-bar" #eventsScroller>
+                <mat-chip-list fxLayout="row" fxLayoutAlign="space-between stretch">
+                    <mat-chip class="float-left" *ngFor="let marker of listOfUserEvent" [ngStyle]="{'background-color':eventColor(marker.userEvent),'color':'white','cursor':'pointer'}" (click)="moveSliderToMarker(marker)">
+                            {{marker.userEvent.description}} | {{marker.recordedOn | date : 'shortTime' }}
+                    </mat-chip>
+                </mat-chip-list>
+            </span> -->
+            <mat-slider class="slider-width" [min]="minSlider"  [max]="maxSlider" [step]="tiklength" [value]="slideValue" (change)="onSliderChange($event)"></mat-slider> 
+            <span class="span-width">    
+                <span class="event-width"  *ngFor="let val of showingUserEvents" [ngStyle]= "{'width':val.widthPercentage+'%'}" [pTooltip]="getTooltip(val.marker)" tooltipPosition="top">
+                    <!-- <span class="width-full-container float-left">
+                        <i class="fa fa-sign-in" aria-hidden="true"></i>
+                    </span> -->
+                    <hr class="hr-classes width-full-container float-left" [ngStyle]= "{'border-top':'7px solid '+val.color}" >
+                    <!-- <span class="event-description-span width-full-container float-left" *ngIf="val.marker.userEvent">{{val.marker.userEvent.description}}</span> -->
+                </span>
+            </span>
+        </span>
+        <span class="common-time-class margin-left-1-percent">{{endDate | date : 'shortTime'}}</span>
+    </div>
+</div>

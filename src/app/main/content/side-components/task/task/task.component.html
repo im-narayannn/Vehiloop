@@ -1,0 +1,198 @@
+<div id="product" class="page-layout carded fullwidth" fusePerfectScrollbar>
+
+    <!-- TOP BACKGROUND -->
+    <div class="top-bg mat-accent-bg"></div>
+    <!-- / TOP BACKGROUND -->
+
+    <!-- CENTER -->
+    <div class="center">
+
+        <!-- HEADER -->
+        <div class="header white-fg" fxLayout="row" fxLayoutAlign="space-between center">
+
+            <!-- APP TITLE -->
+            <div fxLayout="row" fxLayoutAlign="start center">
+
+                <button class="mr-0 mr-sm-16" mat-icon-button [routerLink]="'/xyloop/tasks'">
+                    <mat-icon>arrow_back</mat-icon>
+                </button>
+
+                <div class="product-image mr-8 mr-sm-16" *fuseIfOnDom [@animate]="{value:'*',params:{delay:'50ms',scale:'0.2'}}">
+                    <img  [src]="'assets/images/ecommerce/product-image-placeholder.png'">
+                </div>
+
+                <div fxLayout="column" fxLayoutAlign="start start"
+                     *fuseIfOnDom [@animate]="{value:'*',params:{delay:'100ms',x:'-25px'}}">
+                    <div class="h2" *ngIf="pageType ==='edit'">
+                         Edit {{task.name}}
+                    </div>
+                    <div class="h2" *ngIf="pageType ==='new'">
+                        New Task
+                    </div>
+                    <div class="subtitle secondary-text">
+                        <span>Task Detail</span>
+                    </div>
+                </div>
+            </div>
+            <!-- / APP TITLE -->
+            <span *ngIf="task.taskSchedule!=null && task.taskSchedule!=undefined">
+              <button mat-raised-button
+                      class="save-product-button mat-white-bg mt-16 mt-sm-0"
+                      [disabled]="taskForm.invalid || ( task.taskSchedule.frequencyType=='DAY' && (selectedDays=='undefined' || selectedDays.length==0))"
+                      *ngIf="pageType ==='new'" (click)="addTask()">
+                  <span>ADD</span>
+              </button>
+            </span>
+            <button mat-raised-button
+                    class="save-product-button mat-white-bg mt-16 mt-sm-0"
+                    [disabled]="taskForm.invalid || taskForm.pristine"
+                    *ngIf="pageType ==='edit'" (click)="updateTask()">
+                <span>SAVE</span>
+            </button>
+        </div>
+        <!-- / HEADER -->
+
+        <!-- CONTENT CARD -->
+        <div class="content-card mat-white-bg">
+
+            <!-- CONTENT -->
+            <div class="content">
+
+                <form name="taskForm" [formGroup]="taskForm" class="product w-100-p" fxLayout="column" fxFlex>
+
+                    <mat-tab-group>
+
+                        <mat-tab label="Task Info">
+
+                            <div class="tab-content p-24" fusePerfectScrollbar>
+                              <mat-card>
+                                <mat-form-field class="w-33-p width-change-firstname">
+                                    <input matInput
+                                           name="name"
+                                           formControlName="name"
+                                           [(ngModel)]="task.name"
+                                           placeholder="Task Name"
+                                           required>
+                                </mat-form-field>
+                                <mat-form-field class="w-34-p width-change-middlename" >
+                                    <input matInput
+                                           name="description"
+                                           formControlName="description"
+                                           [(ngModel)]="task.description"
+                                           placeholder="Description" >
+                                </mat-form-field>
+
+                                <mat-form-field class="w-33-p width-change-lastName">
+                                    <mat-select placeholder="Priority" [(ngModel)]="task.priority"
+                                             formControlName="priority">
+                                      <mat-option *ngFor="let priority of PRIORITY.values()" [value]="priority">
+                                        {{ priority }}
+                                      </mat-option>
+                                    </mat-select>
+                                </mat-form-field>
+
+
+                                <mat-form-field class="w-33-p width-change-firstname" *ngIf="pageType=='edit'">
+                                    <mat-select placeholder="Status" [(ngModel)]="task.status" formControlName="status">
+                                      <mat-option *ngFor="let status of STATUSES.values()" [value]="status">
+                                        {{ status }}
+                                      </mat-option>
+                                    </mat-select>
+                                </mat-form-field>
+
+                                <mat-form-field class="w-34-p width-change-firstname">
+                                    <mat-select placeholder="Select Assinee Name" [(ngModel)]="task.currentAssignee" formControlName="assineeId" required>
+                                      <mat-option *ngFor="let user of users" [value]="user.id">
+                                        {{ user.firstName }} {{user.lastName}}
+                                      </mat-option>
+                                    </mat-select>
+                                </mat-form-field>
+
+                                <mat-form-field class="w-34-p width-change-firstname">
+                                    <mat-select placeholder="Select Outlet" [(ngModel)]="task.outletId" formControlName="outletId" required>
+                                      <mat-option *ngFor="let outlet of outlets" [value]="outlet.id">
+                                        {{ outlet.name }}
+                                      </mat-option>
+                                    </mat-select>
+                                </mat-form-field>
+
+                                <mat-form-field class="w-33-p  width-change-lastName">
+                                    <mat-select placeholder="Task Type" [(ngModel)]="task.taskType" formControlName="taskType" required>
+                                      <mat-option *ngFor="let type of TASKTYPE.values()" [value]="type">
+                                        {{ type }}
+                                      </mat-option>
+                                    </mat-select>
+                                </mat-form-field>
+
+                                <br/>
+
+                                <mat-form-field class="w-33-p  width-change-lastName" *ngIf="this.task.id==undefined || this.task.id == null">
+                                    <mat-select placeholder="Shedular" [(ngModel)]="shedular" formControlName="shedulerType" required>
+                                      <mat-option *ngFor="let sType of shedularRepetition" [value]="sType.id">
+                                        {{ sType.id }}
+                                      </mat-option>
+                                    </mat-select>
+                                </mat-form-field>
+                                <mat-card *ngIf="shedular=='Repetitive'">
+                                  <mat-select placeholder="Shedular Type" [(ngModel)]="task.taskSchedule.frequencyType" [ngModelOptions]="{standalone: true}" >
+                                    <mat-option *ngFor="let fType of FREQUENCY.values()" [value]="fType">
+                                      {{ fType }}
+                                    </mat-option>
+                                  </mat-select>
+                                  <div *ngIf="task.taskSchedule.frequencyType=='DAY'">
+                                      <mat-card class="dot" *ngFor="let day of days"  (click)="onDaySelection(day)" [ngClass]="{'selected-day-color':day.selected,'date-not-selected':!day.selected}">
+                                        <span class="day-text-alingment">{{day.short}}</span>
+                                      </mat-card>
+                                      <!-- <button mat-mini-fab  (click)="onDaySelection(day)" [style.background] = "day.selected? 'accent' : 'primary'" >{{day.short}}</button> -->
+                                  </div>
+                                  <mat-card *ngIf="task.taskSchedule.frequencyType=='DATE'">
+                                    <br/><br/>
+                                    <button mat-raised-button color="primary" (click)="openCalender()">Select Your Dates</button>
+                                    <dp-date-picker #dayPicker class="width-change-datepicker" [(ngModel)]="task.taskSchedule.frequency" [ngModelOptions]="{standalone: true}" [config]="{allowMultiSelect:true}" [theme]="dp-material"></dp-date-picker>
+
+                                  </mat-card>
+                                  <mat-card *ngIf="task.taskSchedule.frequencyType=='ALL'">
+
+                                    <mat-form-field class="example-full-width">
+                                      <input matInput   [min]="currentDate" [(ngModel)]="task.taskSchedule.startDate" disabled  [ngModelOptions]="{standalone: true}"  placeholder="From date" [matDatepicker]="fromDateAll" required>
+                                      <mat-datepicker-toggle matSuffix [for]="fromDateAll"></mat-datepicker-toggle>
+                                      <mat-datepicker #fromDateAll disabled="false" ></mat-datepicker>
+                                    </mat-form-field>
+
+                                    <mat-form-field class="example-full-width">
+                                      <input matInput   [min]="task.taskSchedule.startDate"  [(ngModel)]="task.taskSchedule.endDate" disabled  [ngModelOptions]="{standalone: true}"  placeholder="To date" [matDatepicker]="toDateAll">
+                                      <mat-datepicker-toggle matSuffix [for]="toDateAll"></mat-datepicker-toggle>
+                                      <mat-datepicker #toDateAll disabled="false" ></mat-datepicker>
+                                    </mat-form-field>
+
+                                  </mat-card>
+                                </mat-card>
+                                <mat-card *ngIf="shedular=='One Time'">
+                                  <mat-form-field class="example-full-width">
+                                    <input matInput  [min]="currentDate"  [(ngModel)]="task.dueDate" disabled [ngModelOptions]="{standalone: true}"  placeholder="Due date" [matDatepicker]="dueDate" required>
+                                    <mat-datepicker-toggle matSuffix [for]="dueDate"></mat-datepicker-toggle>
+                                    <mat-datepicker #dueDate disabled="false" ></mat-datepicker>
+                                  </mat-form-field>
+                                </mat-card>
+
+
+                              </mat-card>
+                            </div>
+
+                        </mat-tab>
+
+                        <mat-tab label="Other Stats">
+                        </mat-tab>
+
+                    </mat-tab-group>
+                </form>
+
+            </div>
+            <!-- / CONTENT -->
+
+        </div>
+        <!-- / CONTENT CARD -->
+
+    </div>
+    <!-- / CENTER -->
+</div>

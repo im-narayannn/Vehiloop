@@ -1,0 +1,132 @@
+.width-of-filters{
+    width: 100%;
+    padding: 0% 12% 0% 9%;
+}
+
+
+.full-width-dialog .mat-dialog-container {
+    max-width: 90vw !important;
+    height: 80%;
+  }
+
+.from-to-date-padding{
+    padding: 1% 0% 2% 8%;
+    width: 91%;
+    margin-left: 4%;
+}
+.margin-top-for-status{
+    margin-top: 1%;
+    // margin-bottom: 2%;
+}
+:host {
+    display: flex;
+    flex: 1 0 auto;
+    flex-direction: column;
+    height: 100%;
+
+    .header {
+        height: 111px !important;
+    min-height: 111px !important;
+    max-height: 111px !important;
+        .logo {
+
+            .logo-icon {
+                margin: 0 16px 0 0;
+            }
+
+            .logo-text {
+                font-size: 24px;
+                line-height: 24px;
+            }
+        }
+
+        .account {
+            width: 100%;
+            .account-selection {
+            }
+        }
+    }
+
+    .content {
+
+        .add-todo-button {
+        }
+    }
+}
+.p-24 {
+    padding: 8% 5% 0% 5% !important;
+}
+.all{
+    margin-top: 1%;
+    border-radius: 4px;
+    margin-bottom: 3%;
+    margin-left: 3%;
+    font-size: 14px;
+    margin-right: 3%;
+    border: 1px solid #f4f7f6;
+}
+
+.filter{
+    font-size: 14px;
+    padding-top: 8px;
+    text-align: center;
+    //border-bottom: 1px solid #979797;
+    padding-bottom: 6px;
+    background: #f4f7f6;
+ }
+.repeat{
+    margin: 3% 2% 3% 2%;
+    // padding-left: 3px;
+    border: 1px solid #f4f7f6;
+}
+
+.margin-set-of-date{
+    margin: 17px -1px 44px;
+}
+
+
+.calendar{
+    background-repeat: no-repeat;
+    fill: currentColor;
+    height: 24px;
+    width: 24px;
+    float: left;
+    margin: 0px 0px 0px 81px;
+
+}.from-to{
+    margin: 2% 0% 2% 10%;
+    width: 66px;
+    float: left;
+}
+// .filter{
+//     background: white;
+//     padding: 12px 0px 12px 88px;
+//     margin: 12px 12px 0px 14px;
+// }
+.filter-color{
+    background: rgb(255, 255, 255);
+    margin: 18px 12px 0px 14px;
+    padding: 0px;
+    height: 341px;
+    border-radius: 4px;
+}
+.mat-input-wrapper {
+    font-size: 14px !important;
+}
+span.al {
+    margin-left: -9px;
+    color: #0000008a;
+    font-size: 15px;
+
+}
+span.rep{
+    margin-left: -9px;
+    color: #0000008a;
+    font-size: 15px;
+}
+.menu{
+    margin-left: 88%;
+}
+.sche{
+    margin-left: 87px;
+}

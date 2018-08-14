@@ -1,0 +1,32 @@
+<form name="accountForm" [formGroup]="accountForm" novalidate>
+
+                <mat-form-field class="form-field-width">
+                    <input type="text" [(ngModel)]="account.firstName"  maxlength="100" matInput placeholder="First Name"  formControlName="firstName" required>
+                    <mat-error *ngIf="accountFormErrors.firstName.required">
+                        First Name is required
+                    </mat-error>
+                </mat-form-field>
+
+                <mat-form-field class="form-field-width">
+                    <input matInput [(ngModel)]="account.middleName" placeholder="Middle Name" formControlName="middleName" maxlength="100" >
+                    <mat-error *ngIf="accountFormErrors.middleName.maxLength">
+                        Middle can't be more than 100 words
+                    </mat-error>
+                </mat-form-field>
+
+                <mat-form-field class="form-field-width">
+                    <input matInput [(ngModel)]="account.lastName" type="text" maxlength="100" placeholder="Last Name" formControlName="lastName" required>
+                    <mat-error *ngIf="accountFormErrors.lastName.required">
+                        Middle Name is required
+                    </mat-error>
+                    <mat-error *ngIf="accountFormErrors.lastName.maxLength">
+                        Middle can't be more than 100 words
+                    </mat-error>
+                </mat-form-field>
+
+                <!-- <button mat-raised-button [ngClass]="{'button-theme-color':accountForm.valid,'button-theme-color-disabled':accountForm.invalid}" class="submit-button" aria-label="CREATE AN ACCOUNT" (click)="saveAccount()"
+                        [disabled]="accountForm.invalid">
+                    Save Account
+                </button> -->
+
+            </form>

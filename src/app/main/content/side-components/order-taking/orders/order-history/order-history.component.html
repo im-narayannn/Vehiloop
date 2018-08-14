@@ -1,0 +1,25 @@
+<div >
+    
+    <mat-card fxLayout="column" fxLayoutAlign="start end" class="overflow-auto">
+            <button mat-icon-button color="accent" (click)="closeDialog()">
+                    <mat-icon aria-label="Close dialog">cancel</mat-icon>
+                </button>
+        <div fxLayout="column" fxLayoutAlign="center center">
+            <h2>Order History</h2>
+            <div>
+                <mat-vertical-stepper  #stepper >
+                <mat-step *ngFor=" let orderHistory of data">
+                    <form >
+                    <ng-template matStepLabel> 
+                        <span *ngIf= "orderHistory.status == 'SUBMITTED'">Created By</span>
+                        <span *ngIf= "orderHistory.status != 'SUBMITTED'">Updated By</span>
+                         - {{orderHistory.userName}}, 
+                        Status - {{orderHistory.createdOn | date: 'medium'}}, 
+                        Status - {{orderHistory.status}}</ng-template>
+                    </form>
+                </mat-step>
+                </mat-vertical-stepper>
+            </div>
+        </div>
+    </mat-card>
+</div>

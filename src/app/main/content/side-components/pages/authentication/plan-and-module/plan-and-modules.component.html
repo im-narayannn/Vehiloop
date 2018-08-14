@@ -1,0 +1,57 @@
+<div id="register" fxLayout="column" fusePerfectScrollbar>
+
+    <div id="register-form-wrapper" fxLayout="column" fxLayoutAlign="center center">
+
+        <div id="register-form" class="height-of-container" *fuseIfOnDom [@animate]="{value:'*',params:{duration:'300ms',y:'100px'}}">
+          <div class="title page-title">Add Modules to Your Plan</div>
+          <mat-card class="container-card">
+            <div class="title title-bottom-margin">Available Modules</div>
+
+            <div class="module-content-div">
+              <mat-list role="list">
+                <mat-list-item *ngFor="let module of modules ; last as last">
+                  <mat-card class="card-border-changes">
+                        <span class='left-span-class'>{{module.name}}</span>
+                        <span class="right-span-class">
+                          <button mat-icon-button (click)="openDialog(module)" >
+                            <mat-icon>add_circle</mat-icon>
+                          </button>
+                        </span>
+                  </mat-card>
+                </mat-list-item>
+
+              </mat-list>
+            </div>
+          </mat-card>
+          <div class="selected-module-class">
+
+            <mat-card class="mat-card-height">
+              <div  class="title title-bottom-margin">Your Modules</div>
+              <mat-list class="chip-list">
+                  <mat-list-item class="header-of-table">
+                    <span class="selected-module-span-name">Module Name</span>
+                    <span class="selected-module-span">Users</span>
+                    <span class="selected-module-span">Days</span>
+                    <span class="icon-style" ></span>
+                  </mat-list-item>
+                  <mat-list-item *ngFor="let module of selectedModules; let i=index " class="cursor-on-hover" (click)="openDialog(module)" [class.odd]="i%2==1" [class.even]="i%2==0">
+                      <span class="selected-module-span-name">{{module.moduleName}}</span>
+                      <span class="selected-module-span">{{module.totalUsers}}</span>
+                      <span class="selected-module-span">{{module.validity}}</span>
+                      <mat-icon class="icon-style" (click)="remove(module)" >cancel</mat-icon>
+                      <!-- <i class="fas fa-cart-plus"></i> -->
+                  </mat-list-item>
+              </mat-list>
+
+              <h2 *ngIf="selectedModules.length==0" class="color-of-no-module-selected">!! No Module Selected !!</h2>
+          </mat-card>
+        </div>
+        <button mat-raised-button [ngClass]="{'button-theme-color':true}" class="submit-button continue-button-class" aria-label="add" (click)="createPlan()"
+                  >
+                Continue
+        </button>
+        </div>
+
+    </div>
+
+</div>

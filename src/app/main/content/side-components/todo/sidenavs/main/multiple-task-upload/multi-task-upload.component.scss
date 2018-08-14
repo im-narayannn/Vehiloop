@@ -1,0 +1,20 @@
+.container-div-height{
+    height: 100%;
+}
+.flex-container{
+    display: flex;
+    flex-flow: row wrap;
+    justify-content: space-around;
+}
+.hundered-percent-width{
+    width: 100%;
+}
+.margin-top-five-pixel{
+    margin-top: 5px;
+}
+.margin-seven-pixel{
+    margin: 7px;
+}
+.full-width-dialog .mat-dialog-container {
+    max-width: 90vw !important;
+  }

@@ -1,0 +1,26 @@
+<mat-progress-bar *ngIf="progress" [mode]="'determinate'" [value]="progress" [color]="'warn'" ></mat-progress-bar>
+<div fxLayout="row" fxLayoutAlign="center center">
+
+    <!-- <button mat-fab matTooltip="Download Sample File" (click)="downloadTempExcelFile()"><mat-icon>file_download</mat-icon></button> -->
+    <a [attr.href] ="downloadFileURL" mat-fab matTooltip="Download Sample File" download><mat-icon>file_download</mat-icon></a>
+    <h3>File Upload</h3>
+
+    <div fxLayout="row">
+
+        <div fxLayout="row" fxLayout.xs="column" fxLayoutAlign.xs="start start">
+            <div class="form-group">
+                <label for="file">Choose File</label>
+                <input type="file" mat-raised-button
+                    id="file" name="file" accept=".csv"  [disabled]="fileUploading"
+                    (change)="handleFileInput($event.target.files)">
+            </div>
+            
+            <button mat-fab [disabled]="!fileToUpload || fileUploading" (click)="uploadFileToActivity()"><mat-icon>file_upload</mat-icon></button>
+        </div>
+        <div *ngIf="fileUploading">
+            <h3>File uploading please wait...</h3>
+        </div>
+
+    </div>
+
+</div>

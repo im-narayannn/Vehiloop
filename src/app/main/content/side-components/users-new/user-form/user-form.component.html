@@ -1,0 +1,196 @@
+<div class="dialog-content-wrapper">
+    <mat-toolbar matDialogTitle class="mat-accent m-0">
+        <mat-toolbar-row fxLayout="row" class="toolbar-header" fxLayoutAlign="space-between center">
+            <span class="title dialog-title">{{dialogTitle}}</span>
+            <button mat-button class="mat-icon-button"
+                    (click)="dialogRef.close()"
+                    aria-label="Close dialog">
+                <mat-icon>close</mat-icon>
+            </button>
+        </mat-toolbar-row>
+
+        <mat-toolbar-row class="toolbar-bottom py-8 py-sm-16 toolbar-image" fxLayout="column" fxLayoutAlign="center center">
+            <img [src]="commonService.getUserImage(editUserVar)" class=" avatar contact-avatar huge"
+                 />
+                 <!-- [alt]="contact.name" -->
+            <!-- <div class="contact-name">{{contact.name}}</div> -->
+        </mat-toolbar-row>
+        <mat-toolbar-row fxLayout="row" fxLayoutAlign="space-between center" class="toolbar-button">
+            <div *ngIf="selectedTabIndex == 0">
+                <button *ngIf="editUserVar.id==null"  mat-raised-button color="primary" (click)="registerUser()" [disabled]="!isRegisterFormValid">Next</button>
+                <button *ngIf="editUserVar.id!=null" mat-raised-button color="primary" (click)="updateRegisterUser()" [disabled]="!isRegisterFormValid">Save</button>
+            </div>
+            <div *ngIf="selectedTabIndex == 1">
+                    <button *ngIf="editUserVar.id==null" mat-raised-button color="primary" (click)="addAccountDetails()" [disabled]="!isAccountDetailsValid">Save</button>
+                    <button *ngIf="editUserVar.id!=null" mat-raised-button color="primary" (click)="updateAccountDetails()" [disabled]="!isAccountDetailsValid">Update</button>
+            </div>
+            <div *ngIf="selectedTabIndex == 2 ">
+                <button mat-raised-button color="primary" (click)="userOutletMapping()">
+                    <span *ngIf="editUserVar.id==null">Save</span>
+                    <span *ngIf="editUserVar.id!=null">Update</span>
+                </button>
+            </div>
+
+        </mat-toolbar-row>
+    </mat-toolbar>
+    
+    <div mat-dialog-content class="p-24 m-0" fusePerfectScrollbar>
+      <mat-horizontal-stepper #stepper="matHorizontalStepper" (selectionChange)="check($event)">
+        <mat-step  [completed]="firstForm">
+          <ng-template matStepLabel >Basic Details</ng-template>
+          <register-dialog (isRegisterFormValid)="isRegisterFormValid=$event;registerationCheck($event)"></register-dialog>
+          
+        </mat-step>
+
+        <mat-step  [completed]="secondForm">
+          <ng-template matStepLabel>Driver Profile</ng-template>
+          <account-form (isAccountDetailsValid)="isAccountDetailsValid=$event;accountDetailsCheck($event)"></account-form>
+         
+          <!-- <button mat-button matStepperNext>Next</button> -->
+        </mat-step>
+        <!-- <mat-step>
+            <ng-template matStepLabel >All Outlets</ng-template>
+            <div class= "drop-down-height">
+                <h2>Select Outlets</h2>
+                <angular2-multiselect [data]="dropdownOutlets" [(ngModel)]="selectedDropdownOutlets" [settings]="dropdownSettings" [ngModelOptions]="{standalone: true}" >
+                </angular2-multiselect>
+                <!-- <p-multiSelect [options]="dropdownOutlets" [(ngModel)]="selectedDropdownOutlets" optionLabel="itemName"></p-multiSelect> 
+            </div>
+        </mat-step> -->
+        
+        <!-- <mat-step  [completed]="secondForm">
+
+
+            <ng-template matStepLabel>Assign Outlet</ng-template>
+            <div class="options-of-dropdown">
+                <mat-radio-group (change)="onSelectedOutletListChange($event)" [(ngModel)] = "sourceHeader">
+                    <mat-radio-button [value]="unassignedOutlets">{{unassignedOutlets}}</mat-radio-button>
+                    <mat-radio-button [value]="approvedOutlets">{{approvedOutlets}}</mat-radio-button>
+                </mat-radio-group>
+            </div>
+            <p-pickList [source]="sourceOutlets" filterBy="itemName" [styleClass]="'width-of-prime-container'" [sourceStyle]="{'width':'100%'}" [targetStyle]="{'width':'100%'}" [target]="selectedDropdownOutlets" dragdrop="true" [sourceHeader]="sourceHeader" targetHeader="Assigned Outlet List">
+                <ng-template let-outlet pTemplate="item">
+                    <div class="ui-helper-clearfix">
+                        <div style="font-size:14px;float:left;margin:15px 5px 0 0">{{outlet.itemName}} </div>
+                    </div>
+                </ng-template>
+            </p-pickList>
+           
+         
+          </mat-step> -->
+        <!-- <mat-step [completed]="!isEdit">
+          <ng-template matStepLabel>Other Stats</ng-template>
+          You are now done.
+          <button mat-button matStepperPrevious>Back</button>
+          <button mat-button (click)="stepper.reset()">Reset</button>
+        </mat-step> -->
+      </mat-horizontal-stepper>
+
+        <!-- <form [formGroup]="contactForm">
+
+            <div class="mb-24" fxLayout="row" fxLayoutAlign="start start">
+                <mat-icon class="mr-12 mt-12">account_circle</mat-icon>
+                <mat-form-field fxFlex>
+                    <input name="name" formControlName="name" placeholder="Name" matInput required>
+                </mat-form-field>
+            </div>
+
+            <div class="mb-24" fxLayout="row" fxLayoutAlign="start start">
+                <mat-icon class="mr-12 mt-12"></mat-icon>
+                <mat-form-field fxFlex>
+                    <input name="lastName" formControlName="lastName" placeholder="Lastname" matInput>
+                </mat-form-field>
+            </div>
+
+            <div class="mb-24" fxLayout="row" fxLayoutAlign="start start">
+                <mat-icon class="mr-12 mt-12">star</mat-icon>
+                <mat-form-field fxFlex>
+                    <input name="nickname" formControlName="nickname" matInput placeholder="Nickname">
+                </mat-form-field>
+            </div>
+
+            <div class="mb-24" fxLayout="row" fxLayoutAlign="start start">
+                <mat-icon class="mr-12 mt-12">phone</mat-icon>
+                <mat-form-field fxFlex>
+                    <input formControlName="phone" matInput placeholder="Phone number">
+                </mat-form-field>
+            </div>
+
+            <div class="mb-24" fxLayout="row" fxLayoutAlign="start start">
+                <mat-icon class="mr-12 mt-12">email</mat-icon>
+                <mat-form-field fxFlex>
+                    <input name="email" formControlName="email" matInput type="email" placeholder="Email">
+                </mat-form-field>
+            </div>
+
+            <div class="mb-24" fxLayout="row" fxLayoutAlign="start start">
+                <mat-icon class="mr-12 mt-12">domain</mat-icon>
+                <mat-form-field fxFlex>
+                    <input name="company" formControlName="company" matInput placeholder="Company">
+                </mat-form-field>
+            </div>
+
+            <div class="mb-24" fxLayout="row" fxLayoutAlign="start start">
+                <mat-icon class="mr-12 mt-12">work</mat-icon>
+                <mat-form-field fxFlex>
+                    <input name="jobTitle" formControlName="jobTitle" matInput placeholder="Job title">
+                </mat-form-field>
+            </div>
+
+            <div class="mb-24" fxLayout="row" fxLayoutAlign="start start">
+                <mat-form-field class="mr-24" fxFlex>
+                    <input matInput [matDatepicker]="birthdayDatePicker" placeholder="Birthday">
+                    <mat-datepicker-toggle matSuffix [for]="birthdayDatePicker"></mat-datepicker-toggle>
+                    <mat-datepicker #birthdayDatePicker></mat-datepicker>
+                </mat-form-field>
+            </div>
+
+            <div class="mb-24" fxLayout="row" fxLayoutAlign="start start">
+                <mat-icon class="mr-12 mt-12">home</mat-icon>
+                <mat-form-field fxFlex>
+                    <input name="address" formControlName="address" matInput placeholder="Address">
+                </mat-form-field>
+            </div>
+
+            <div fxLayout="row" class="textarea-wrapper" fxLayoutAlign="start start">
+                <mat-icon class="mr-12 mt-12">note</mat-icon>
+                <mat-form-field fxFlex>
+                    <textarea name="notes" formControlName="notes" placeholder="Notes" matInput type="text" max-rows="4"></textarea>
+                </mat-form-field>
+            </div>
+
+        </form> -->
+
+    </div>
+
+    <!-- <div mat-dialog-actions class="m-0 p-16" fxLayout="row" fxLayoutAlign="space-between center">
+
+        <button *ngIf="action !=='edit'"
+                mat-raised-button
+                (click)="dialogRef.close(contactForm)"
+                class="save-button mat-accent"
+                [disabled]="contactForm.invalid"
+                aria-label="SAVE">
+            SAVE
+        </button>
+
+        <button *ngIf="action ==='edit'"
+                mat-raised-button
+                (click)="dialogRef.close(['save',contactForm])"
+                class="save-button mat-accent"
+                [disabled]="contactForm.invalid"
+                aria-label="SAVE">
+            SAVE
+        </button>
+
+        <button *ngIf="action ==='edit'"
+                mat-button
+                class="mat-icon-button"
+                (click)="dialogRef.close(['delete',contactForm])"
+                aria-label="Delete"
+                matTooltip="Delete">
+            <mat-icon>delete</mat-icon>
+        </button>
+
+    </div> -->
+</div>

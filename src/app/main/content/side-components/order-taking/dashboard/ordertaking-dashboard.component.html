@@ -1,0 +1,377 @@
+<div id="e-commerce-dashboard" class="page-layout simple fullwidth">
+
+    <!-- CONTENT -->
+    <div class="content p-24 w-100-p">
+
+        <!-- WIDGET GROUP -->
+        <div class="widget-group" fxLayout="row" fxFlex="100" fxLayoutWrap fxLayoutAlign="start start" *fuseIfOnDom [@animateStagger]="{value:'50'}">
+
+            <!-- WIDGET 1 -->
+            <fuse-widget [@animate]="{value:'*',params:{y:'100%'}}" class="widget" fxLayout="column" fxFlex="100" fxFlex.gt-xs="50" fxFlex.gt-md="25">
+
+                <!-- Front -->
+                <div class="fuse-widget-front mat-white-bg mat-elevation-z2">
+                    <div class="pl-16 pr-8 py-16 h-52" fxLayout="row" fxLayoutAlign="space-between center">
+                        <mat-form-field>
+                            <mat-select class="simplified font-size-16" [(ngModel)]="selectedDayForApprovedOutlet" (ngModelChange)="onChangeFirstCardData()"
+                                        aria-label="Change range">
+                                <mat-option *ngFor="let day of days"
+                                            [value]="day">
+                                    {{day}}
+                                </mat-option>
+                            </mat-select>
+                        </mat-form-field>
+                        <button mat-icon-button fuseWidgetToggle aria-label="more">
+                            <mat-icon>more_vert</mat-icon>
+                        </button>
+                    </div>
+
+                    <div class="pt-8 pb-32" fxLayout="column" fxLayoutAlign="center center">
+                        <div class="light-blue-fg font-size-72 line-height-72">
+                            {{approvedOutletDataApproved}}
+                        </div>
+                        <div class="h3 secondary-text font-weight-500">Approved Orders</div>
+                    </div>
+
+                    <div class="p-16 grey-50-bg border-top" fxLayout="row" fxLayoutAlign="start center">
+                        <span class="h4 secondary-text text-truncate">Total Orders:</span>
+                        <span class="h4 ml-8">{{approvedOutletDataTotal}}</span>
+                    </div>
+                </div>
+                <!-- / Front -->
+
+                <!-- Back -->
+                <div class="fuse-widget-back p-16 pt-32 mat-white-bg mat-elevation-z2">
+                    <button mat-icon-button fuseWidgetToggle class="fuse-widget-flip-button"
+                            aria-label="Flip widget">
+                        <mat-icon class="s-16">close</mat-icon>
+                    </button>
+
+                    <div>
+                        232
+                    </div>
+                </div>
+                <!-- / Back -->
+
+            </fuse-widget>
+            <!-- / WIDGET 1 -->
+
+            <!-- WIDGET 2 -->
+            <fuse-widget [@animate]="{value:'*',params:{y:'100%'}}" class="widget" fxLayout="column" fxFlex="100" fxFlex.gt-xs="50" fxFlex.gt-md="25">
+
+                <!-- Front -->
+                <div class="fuse-widget-front mat-white-bg mat-elevation-z2">
+                    <div class="pl-16 pr-8 py-16 h-52" fxLayout="row" fxLayoutAlign="space-between center">
+                        <mat-form-field>
+                            <mat-select class="simplified font-size-16" [(ngModel)]="selectedDayForApprovedOutletValue" (ngModelChange)="onChangeSecondCardData()"
+                                        aria-label="Change range">
+                                <mat-option *ngFor="let day of days"
+                                            [value]="day">
+                                    {{day}}
+                                </mat-option>
+                            </mat-select>
+                        </mat-form-field>
+                        <button mat-icon-button fuseWidgetToggle class="fuse-widget-flip-button" aria-label="more">
+                            <mat-icon>more_vert</mat-icon>
+                        </button>
+                    </div>
+
+                    <div class="pt-8 pb-32" fxLayout="column" fxLayoutAlign="center center">
+                        <div class="red-fg font-size-72 line-height-72">
+                            {{approvedOrderValue}}
+                        </div>
+                        <div class="h3 secondary-text font-weight-500">Approved Order Value</div>
+                    </div>
+
+                    <div class="p-16 grey-50-bg border-top" fxLayout="row" fxLayoutAlign="start center">
+                        <span class="h4 secondary-text text-truncate">Total Order Value:</span>
+                        <span class="h4 ml-8">{{totalOrderValue}}</span>
+                    </div>
+                </div>
+                <!-- / Front -->
+
+                <!-- Back -->
+                <div class="fuse-widget-back p-16 pt-32 mat-white-bg mat-elevation-z2">
+                    <button mat-icon-button fuseWidgetToggle class="fuse-widget-flip-button"
+                            aria-label="Flip widget">
+                        <mat-icon class="s-16">close</mat-icon>
+                    </button>
+
+                    <div>
+                        88
+                    </div>
+                </div>
+                <!-- / Back -->
+
+            </fuse-widget>
+            <!-- / WIDGET 2 -->
+
+            <!-- WIDGET 3 -->
+            <fuse-widget [@animate]="{value:'*',params:{y:'100%'}}" class="widget" fxLayout="column" fxFlex="100" fxFlex.gt-xs="50" fxFlex.gt-md="25">
+
+                <!-- Front -->
+                <div class="fuse-widget-front mat-white-bg mat-elevation-z2">
+                    <div class="pl-16 pr-8 py-16 h-52" fxLayout="row" fxLayoutAlign="space-between center">
+                        <mat-form-field>
+                            <mat-select class="simplified font-size-16" [(ngModel)]="selectedTypeForStatusValue" (ngModelChange)="onChangeThirdCard()"
+                                        aria-label="Change range">
+                                <mat-option *ngFor="let status of statusType"
+                                            [value]="status">
+                                    {{status}}
+                                </mat-option>
+                            </mat-select>
+                        </mat-form-field>
+                        <button mat-icon-button fuseWidgetToggle class="fuse-widget-flip-button" aria-label="more">
+                            <mat-icon>more_vert</mat-icon>
+                        </button>
+                    </div>
+
+                    <div class="pt-8 pb-32" fxLayout="column" fxLayoutAlign="center center">
+                        <div class="orange-fg font-size-72 line-height-72">
+                            {{statusCountToday}}
+                        </div>
+                        <div class="h3 secondary-text font-weight-500">Order</div>
+                    </div>
+
+                    <div class="p-16 grey-50-bg border-top" fxLayout="row" fxLayoutAlign="start center">
+                        <span class="h4 secondary-text text-truncate">Yesterday:</span>
+                        <span class="h4 ml-8">{{statusCountYesterDay}}</span>
+                    </div>
+                </div>
+                <!-- / Front -->
+
+                <!-- Back -->
+                <div class="fuse-widget-back p-16 pt-32 mat-white-bg mat-elevation-z2">
+                    <button mat-icon-button fuseWidgetToggle class="fuse-widget-flip-button"
+                            aria-label="Flip widget">
+                        <mat-icon class="s-16">close</mat-icon>
+                    </button>
+
+                    <div>
+                        343
+                    </div>
+                </div>
+                <!-- / Back -->
+
+            </fuse-widget>
+            <!-- / WIDGET 3 -->
+
+            <!-- WIDGET 4 -->
+            <fuse-widget [@animate]="{value:'*',params:{y:'100%'}}" class="widget" fxLayout="column" fxFlex="100" fxFlex.gt-xs="50" fxFlex.gt-md="25">
+
+                <!-- Front -->
+                <div class="fuse-widget-front mat-white-bg mat-elevation-z2">
+                    <div class="pl-16 pr-8 py-16 h-52" fxLayout="row" fxLayoutAlign="space-between center">
+                        <mat-form-field>
+                            <mat-select class="simplified font-size-16" [(ngModel)]="selectedDayForAverageOrderValue" (ngModelChange)="onChangeFourthCardData()"
+                                        aria-label="Change range">
+                                <mat-option *ngFor="let day of days"
+                                            [value]="day">
+                                    {{day}}
+                                </mat-option>
+                            </mat-select>
+                        </mat-form-field>
+
+                        <button mat-icon-button fuseWidgetToggle class="fuse-widget-flip-button" aria-label="more">
+                            <mat-icon>more_vert</mat-icon>
+                        </button>
+                    </div>
+
+                    <div class="pt-8 pb-32" fxLayout="column" fxLayoutAlign="center center">
+                        <div class="blue-grey-fg font-size-72 line-height-72">{{approvedOrderValueAverage}}
+                        </div>
+                        <div class="h3 secondary-text font-weight-500">Approved Value Avg.</div>
+                    </div>
+
+                    <div class="p-16 grey-50-bg border-top" fxLayout="row" fxLayoutAlign="start center">
+                        <span class="h4 secondary-text text-truncate">Total Value Avg:</span>
+                        <span class="h4 ml-8">{{totalOrderValueAverage}}</span>
+                    </div>
+                </div>
+                <!-- / Front -->
+
+                <!-- Back -->
+                <div class="fuse-widget-back p-16 pt-32 mat-white-bg mat-elevation-z2">
+                    <button mat-icon-button fuseWidgetToggle class="fuse-widget-flip-button"
+                            aria-label="Flip widget">
+                        <mat-icon class="s-16">close</mat-icon>
+                    </button>
+
+                    <div>
+                        23
+                    </div>
+                </div>
+                <!-- / Back -->
+
+            </fuse-widget>
+            <!-- / WIDGET 4 -->
+
+
+            <!-- WIDGET 5 -->
+            <fuse-widget [@animate]="{value:'*',params:{y:'100%'}}" class="widget" fxLayout="row" fxFlex="100">
+
+                <!-- Front -->
+                <div class="fuse-widget-front mat-white-bg mat-elevation-z2">
+
+                    <div class="px-16 border-bottom" fxLayout="row" fxLayoutAlign="space-between center" fxLayoutWrap >
+
+                        <div fxFlex class="py-8 h3">Approved Outlet {{selectedChartType}}</div>
+                        <mat-form-field>
+                            <mat-select class="simplified font-size-16" [(ngModel)]="selectedChartType" (ngModelChange)="onChangeChartType()"
+                                        aria-label="Change range">
+                                <mat-option *ngFor="let type of chartType"
+                                            [value]="type">
+                                    {{type}}
+                                </mat-option>
+                            </mat-select>
+                        </mat-form-field>
+
+                        <div fxFlex="0 1 auto" class="py-8" fxLayout="row">
+                            <button mat-button class="px-16"
+                                    *ngFor="let range of weekType"
+                                    (click)="changeChartDataType(range)"
+                                    [disabled]="range == selectedTimePeriodForChart">
+                                {{range}}
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="h-420">
+                        <ngx-charts-bar-vertical
+                            [scheme]="widget5.scheme"
+                            [results]="barChartData"
+                            [gradient]="widget5.gradient"
+                            [xAxis]="widget5.xAxis"
+                            [yAxis]="widget5.yAxis"
+                            [legend]="widget5.legend"
+                            [showXAxisLabel]="widget5.showXAxisLabel"
+                            [showYAxisLabel]="widget5.showYAxisLabel"
+                            [xAxisLabel]="widget5.xAxisLabel"
+                            [yAxisLabel]="widget5.yAxisLabel"
+                            (select)="widget5.onSelect($event)">
+                        </ngx-charts-bar-vertical>
+                    </div>
+                </div>
+                <!-- / Front -->
+
+            </fuse-widget>
+            <!-- / WIDGET 5 -->
+
+            <!-- WIDGET 6 -->
+            <fuse-widget [@animate]="{value:'*',params:{y:'100%'}}" class="widget" fxLayout="column" fxFlex="100" fxFlex.gt-sm="50">
+
+                <!-- Front -->
+                <div class="fuse-widget-front mat-white-bg mat-elevation-z2">
+
+                    <div class="px-16 border-bottom" fxLayout="row" fxLayoutAlign="space-between center">
+                        <div class="h3">Top 5 Products By</div>
+
+                        <mat-form-field>
+                            <mat-select class="simplified" [(ngModel)]="selectedProductType" aria-label="Change range" (ngModelChange)="onChangePieChart()">
+                                <mat-option *ngFor="let type of pieChartType" [value]="type">
+                                    {{type}}
+                                </mat-option>
+                            </mat-select>
+                        </mat-form-field>
+                        
+                        <mat-form-field>
+                            <mat-select class="simplified" [(ngModel)]="selectedProductQuantity" aria-label="Change range" (ngModelChange)="onChangePieChart()">
+                                <mat-option *ngFor="let productType of pieChartProductQuantity" [value]="productType">
+                                    {{productType}}
+                                </mat-option>
+                            </mat-select>
+                        </mat-form-field>
+
+                        <mat-form-field>
+                            <mat-select class="simplified" [(ngModel)]="selectedWeekOfProductSale" aria-label="Change range" (ngModelChange)="onChangePieChartWeek()">
+                                <mat-option *ngFor="let week of weekType" [value]="week">
+                                    {{week}}
+                                </mat-option>
+                            </mat-select>
+                        </mat-form-field>
+
+                        
+                    </div>
+                    <div class="h-400" *ngIf="pieChartData.length == 0" fxLayout="row" fxLayoutAlign="center center"><span><h2>No Data Found</h2></span></div>
+                    <div class="h-400" *ngIf="pieChartData.length != 0">
+                        <ngx-charts-pie-chart
+                            *fuseIfOnDom
+                            [scheme]="widget6.scheme"
+                            [results]="pieChartData"
+                            [legend]="widget6.showLegend"
+                            [explodeSlices]="widget6.explodeSlices"
+                            [labels]="widget6.labels"
+                            [doughnut]="widget6.doughnut"
+                            [gradient]="widget6.gradient"
+                            (select)="widget6.onSelect($event)">
+                        </ngx-charts-pie-chart>
+                    </div>
+
+                    <div class="py-8 mh-16 border-top" fxLayout="row" fxLayoutAlign="start center" fxLayoutWrap>
+                        <div class="py-8 border-right" fxLayout="column" fxLayoutAlign="center center" fxFlex="100" fxFlex.gt-sm="50">
+                            <span class="mat-display-1 mb-0" *ngIf="topFiveSum == null">0</span>
+                            <span class="mat-display-1 mb-0" *ngIf="topFiveSum != null">{{topFiveSum}}</span>
+                            <span class="h4">Top {{selectedProductType}} {{selectedProductQuantity}}</span>
+                        </div>
+
+                        <div class="py-8" fxLayout="column" fxLayoutAlign="center center" fxFlex="100" fxFlex.gt-sm="50">
+                            <span class="mat-display-1 mb-0" *ngIf="totalSum == null">0</span>
+                            <span class="mat-display-1 mb-0" *ngIf="totalSum != null">{{totalSum}}</span>
+                            <span class="h4">Total {{selectedProductType}} {{selectedProductQuantity}}</span>
+                        </div>
+                    </div>
+
+                </div>
+                <!-- / Front -->
+
+            </fuse-widget>
+            <!-- / WIDGET 6 -->
+
+            <!-- WIDGET 7 -->
+            <fuse-widget [@animate]="{value:'*',params:{y:'100%'}}" class="widget" fxLayout="column" fxFlex="100" fxFlex.gt-sm="50">
+
+                <!-- Front -->
+                <div class="fuse-widget-front mat-white-bg mat-elevation-z2">
+
+                    <div class="px-16 border-bottom" fxLayout="row" fxLayoutAlign="space-between center">
+                        <div class="h3">Recent Orders</div>
+                        <mat-form-field>
+                            <mat-select class="simplified" [(ngModel)]="selectedOrderListDay" (ngModelChange)="onOrderListChange()" aria-label="Change range">
+                                    <mat-option *ngFor="let day of days"
+                                                [value]="day">
+                                        {{day}}
+                                    </mat-option>
+                            </mat-select>
+                        </mat-form-field>
+                    </div>
+                    <div class="px-16 border-bottom" fxLayout="row" fxLayoutAlign="center center" *ngIf="orders.length == 0">
+                        <span>No Recent orders Found</span>
+                    </div>
+
+                    
+                    <div class="p-16" fxLayout="row" fxLayoutAlign="space-between center" *ngFor="let order of orders">
+                        <div>
+                            <div class="h3">{{order.outletName}}</div>
+                            <div>
+                                <span *ngIf="order.totalAmount">Order Amount {{order.totalAmount | currency:"₹":0}}</span>
+                            </div>
+                        </div>
+
+                        <button mat-icon-button aria-label="More information">
+                            <mat-icon>more_vert</mat-icon>
+                        </button>
+                    </div> 
+
+                </div>
+                <!-- / Front -->
+
+            </fuse-widget>
+            <!-- / WIDGET 7 -->
+
+        </div>
+        <!-- / WIDGET GROUP -->
+
+    </div>
+    <!-- / CONTENT -->
+
+</div>

@@ -1,0 +1,622 @@
+<div id="e-commerce-dashboard" class="page-layout simple fullwidth">
+
+    <!-- CONTENT -->
+    <div class="content p-24 w-100-p">
+
+        <!-- WIDGET GROUP -->
+        <div class="widget-group" fxLayout="row" fxFlex="100" fxLayoutWrap fxLayoutAlign="start start" *fuseIfOnDom [@animateStagger]="{value:'50'}">
+
+                                              <!-- WIDGET 7 -->
+        <fuse-widget [@animate]="{value:'*',params:{y:'100%'}}" class="widget" fxLayout="row" fxFlex="100">
+
+            <!-- Front -->
+            <div class="fuse-widget-front mat-white-bg mat-elevation-z2">
+                <mat-card>
+                    <mat-form-field >
+                        <input matInput [min]="minDate" [max]="maxDate" [matDatepicker]="fromDatePicker" [(ngModel)]="fromDate" placeholder="From Date">
+                        <mat-datepicker-toggle matSuffix [for]="fromDatePicker"></mat-datepicker-toggle>
+                        <mat-datepicker #fromDatePicker></mat-datepicker>
+                    </mat-form-field>
+                    &nbsp;&nbsp;&nbsp;&nbsp;
+                    <mat-form-field>
+                        <input matInput [min]="fromDate" [max]="maxDate" [matDatepicker]="toDatePicker" [(ngModel)]="toDate" placeholder="To Date">
+                        <mat-datepicker-toggle matSuffix [for]="toDatePicker"></mat-datepicker-toggle>
+                        <mat-datepicker #toDatePicker></mat-datepicker>
+                    </mat-form-field>
+                    &nbsp;&nbsp;&nbsp;&nbsp;
+                    <button mat-raised-button color="primary" (click)="search()" >Search</button>
+                    <button mat-raised-button color="primary" (click)="reset()" >Reset</button>
+                 </mat-card>
+            </div>
+            <!-- / Front -->                        
+        </fuse-widget>
+
+            <!-- WIDGET 1 -->
+            <fuse-widget [@animate]="{value:'*',params:{y:'100%'}}" class="widget" fxLayout="column" fxFlex="100" fxFlex.gt-xs="50" fxFlex.gt-md="25">
+
+                <!-- Front -->
+                <div class="fuse-widget-front mat-white-bg mat-elevation-z2">
+                    <div class="pl-16 pr-8 py-16 h-52" fxLayout="row" fxLayoutAlign="space-between center">
+                        <div class="h3">Attendance Of Users</div>
+                        <!-- <mat-form-field>
+                             <mat-select class="simplified font-size-16" [(ngModel)]="widgets.widget1.currentRange"
+                                        aria-label="Change range">
+                                <mat-option *ngFor="let range of widgets.widget1.ranges | keys"
+                                            [value]="range.key">
+                                    45
+                                </mat-option>
+                            </mat-select> 
+                        </mat-form-field> -->
+                        <button mat-icon-button fuseWidgetToggle aria-label="more">
+                            <mat-icon>more_vert</mat-icon>
+                        </button>
+                    </div>
+
+                    <div class="pt-8 pb-32" fxLayout="column" fxLayoutAlign="center center" [ngStyle]="{'cursor':'pointer'}">
+                        <div *ngIf ="basicData.checkedInUsersCount" class="light-blue-fg font-size-50 line-height-72"> 
+                            {{basicData.checkedInUsersCount}}
+                        </div>
+                        <div *ngIf ="!basicData.checkedInUsersCount" class="light-blue-fg font-size-50 line-height-72"> 
+                                --
+                        </div>
+                        <div class="h3 secondary-text font-weight-500">Average Of Attendance.</div>
+                    </div>
+
+                    <div class="p-16 grey-50-bg border-top" fxLayout="row" fxLayoutAlign="start center">
+                        <span class="h4 secondary-text text-truncate">Total Users:</span>
+                        <span class="h4 ml-8">{{basicData.totalUsersCount}}</span>
+                    </div>
+                </div>
+                <!-- / Front -->
+
+                <!-- Back -->
+                <div class="fuse-widget-back p-16 pt-32 mat-white-bg mat-elevation-z2">
+                    <button mat-icon-button fuseWidgetToggle class="fuse-widget-flip-button"
+                            aria-label="Flip widget">
+                        <mat-icon class="s-16">close</mat-icon>
+                    </button>
+
+                    <div>
+                        43
+                    </div>
+                </div>
+                <!-- / Back -->
+
+            </fuse-widget>
+            <!-- / WIDGET 1 -->
+
+            <!-- WIDGET 2 -->
+            <fuse-widget [@animate]="{value:'*',params:{y:'100%'}}" class="widget" fxLayout="column" fxFlex="100" fxFlex.gt-xs="50" fxFlex.gt-md="25">
+
+                <!-- Front -->
+                <div class="fuse-widget-front mat-white-bg mat-elevation-z2">
+                    <div class="pl-16 pr-8 py-16 h-52" fxLayout="row" fxLayoutAlign="space-between center">
+                        <div class="h3">Kilometers Travelled</div>
+
+                        <button mat-icon-button fuseWidgetToggle class="fuse-widget-flip-button" aria-label="more">
+                            <mat-icon>more_vert</mat-icon>
+                        </button>
+                    </div>
+
+                    <div class="pt-8 pb-32" fxLayout="column" fxLayoutAlign="center center" [ngStyle]="{'cursor':'pointer'}" (click)="averageKmTravelledBubble()">
+                        <div *ngIf ="basicData.metersTravelled" class="red-fg font-size-50 line-height-72">
+                            {{convertMetersToKM(basicData.metersTravelled)}}
+                        </div>
+                        <div *ngIf ="!basicData.metersTravelled" class="light-blue-fg font-size-50 line-height-72"> 
+                               --
+                        </div>
+                        <div class="h3 secondary-text font-weight-500">Average Of Travelled</div>
+                    </div>
+
+                    <div class="p-16 grey-50-bg border-top" fxLayout="row" fxLayoutAlign="start center">
+                        <span class="h4 secondary-text text-truncate">Previous Week:</span>
+                        <span class="h4 ml-8" *ngIf="previousWeekData.metersTravelled">{{convertMetersToKM(previousWeekData.metersTravelled)}}</span>
+                        <span class="h4 ml-8" *ngIf="!previousWeekData.metersTravelled">--</span>
+                    </div>
+                </div>
+                <!-- / Front -->
+
+                <!-- Back -->
+                <div class="fuse-widget-back p-16 pt-32 mat-white-bg mat-elevation-z2">
+                    <button mat-icon-button fuseWidgetToggle class="fuse-widget-flip-button"
+                            aria-label="Flip widget">
+                        <mat-icon class="s-16">close</mat-icon>
+                    </button>
+
+                    <div>
+                        KKK
+                    </div>
+                </div>
+                <!-- / Back -->
+
+            </fuse-widget>
+            <!-- / WIDGET 2 -->
+
+            <!-- WIDGET 3 -->
+            <fuse-widget [@animate]="{value:'*',params:{y:'100%'}}" class="widget" fxLayout="column" fxFlex="100" fxFlex.gt-xs="50" fxFlex.gt-md="25">
+
+                <!-- Front -->
+                <div class="fuse-widget-front mat-white-bg mat-elevation-z2">
+                    <div class="pl-16 pr-8 py-16 h-52" fxLayout="row" fxLayoutAlign="space-between center">
+                        <div class="h3">Moving Hours</div>
+
+                        <button mat-icon-button fuseWidgetToggle class="fuse-widget-flip-button" aria-label="more">
+                            <mat-icon>more_vert</mat-icon>
+                        </button>
+                    </div>
+
+                    <div class="pt-8 pb-32" fxLayout="column" fxLayoutAlign="center center" [ngStyle]="{'cursor':'pointer'}" (click)="avgMovingHrsBubble()">
+                        <div *ngIf ="basicData.movingHours" class="orange-fg font-size-50 line-height-72">
+                            {{basicData.movingHours}}
+                        </div>
+                        <div *ngIf ="!basicData.movingHours" class="red-fg font-size-50 line-height-72">
+                            --
+                        </div>
+                        <div class="h3 secondary-text font-weight-500">Average Moving Hrs.</div>
+                    </div>
+
+                    <div class="p-16 grey-50-bg border-top" fxLayout="row" fxLayoutAlign="start center">
+                        <span class="h4 secondary-text text-truncate">Previous Week Average:</span>
+                        <span class="h4 ml-8" *ngIf="previousWeekData.movingHours">{{previousWeekData.movingHours}}</span>
+                        <span class="h4 ml-8" *ngIf="!previousWeekData.movingHours">--</span>
+                    </div>
+                </div>
+                <!-- / Front -->
+
+                <!-- Back -->
+                <div class="fuse-widget-back p-16 pt-32 mat-white-bg mat-elevation-z2">
+                    <button mat-icon-button fuseWidgetToggle class="fuse-widget-flip-button"
+                            aria-label="Flip widget">
+                        <mat-icon class="s-16">close</mat-icon>
+                    </button>
+
+                    <div>
+                        23
+                    </div>
+                </div>
+                <!-- / Back -->
+
+            </fuse-widget>
+            <!-- / WIDGET 3 -->
+
+            <!-- WIDGET 4 -->
+            <fuse-widget [@animate]="{value:'*',params:{y:'100%'}}" class="widget" fxLayout="column" fxFlex="100" fxFlex.gt-xs="50" fxFlex.gt-md="25">
+
+                <!-- Front -->
+                <div class="fuse-widget-front mat-white-bg mat-elevation-z2">
+                    <div class="pl-16 pr-8 py-16 h-52" fxLayout="row" fxLayoutAlign="space-between center">
+                        <div class="h3">Stationary Hours</div>
+
+                        <button mat-icon-button fuseWidgetToggle class="fuse-widget-flip-button" aria-label="more">
+                            <mat-icon>more_vert</mat-icon>
+                        </button>
+                    </div>
+
+                    <div class="pt-8 pb-32" fxLayout="column" fxLayoutAlign="center center" [ngStyle]="{'cursor':'pointer'}" (click)="avgStationaryHrsBubble()">
+                        <div *ngIf ="basicData.stationaryHours" class="blue-grey-fg font-size-50 line-height-72">
+                            {{basicData.stationaryHours}}
+                        </div>
+                        <div *ngIf ="!basicData.stationaryHours" class="red-fg font-size-50 line-height-72">
+                                --
+                        </div>
+                        <div class="h3 secondary-text font-weight-500">Avg. Stationary Hrs</div>
+                    </div>
+
+                    <div class="p-16 grey-50-bg border-top" fxLayout="row" fxLayoutAlign="start center">
+                        <span class="h4 secondary-text text-truncate">Previous Week:</span>
+                        <span class="h4 ml-8"  *ngIf="!previousWeekData.stationaryHours">--</span>
+                        <span class="h4 ml-8" *ngIf="previousWeekData.movingHours">{{previousWeekData.movingHours}}</span>
+                    </div>
+                </div>
+                <!-- / Front -->
+
+                <!-- Back -->
+                <div class="fuse-widget-back p-16 pt-32 mat-white-bg mat-elevation-z2">
+                    <button mat-icon-button fuseWidgetToggle class="fuse-widget-flip-button"
+                            aria-label="Flip widget">
+                        <mat-icon class="s-16">close</mat-icon>
+                    </button>
+
+                    <div>
+                       23
+                    </div>
+                </div>
+                <!-- / Back -->
+
+            </fuse-widget>
+            <!-- / WIDGET 4 -->
+
+            <!-- WIDGET 5 -->
+            <fuse-widget [@animate]="{value:'*',params:{y:'100%'}}" class="widget" fxLayout="column" fxFlex="100" fxFlex.gt-xs="50" fxFlex.gt-md="25">
+
+                <!-- Front -->
+                <div class="fuse-widget-front mat-white-bg mat-elevation-z2">
+                    <div class="pl-16 pr-8 py-16 h-52" fxLayout="row" fxLayoutAlign="space-between center">
+                        <div class="h3">Number Of Stops</div>
+            
+                            <button mat-icon-button fuseWidgetToggle class="fuse-widget-flip-button" aria-label="more">
+                                <mat-icon>more_vert</mat-icon>
+                            </button>
+                        </div>
+            
+                        <div class="pt-8 pb-32" fxLayout="column" fxLayoutAlign="center center" [ngStyle]="{'cursor':'pointer'}" (click)="avgTotalStopsBubble()">
+                            <div *ngIf ="basicData.totalStops" class="blue-grey-fg font-size-50 line-height-72">
+                                {{convertFlotToFixedPrecision(basicData.totalStops)}}
+                            </div>
+                            <div *ngIf ="!basicData.totalStops" class="red-fg font-size-50 line-height-72">
+                                  --
+                            </div>
+                            <div class="h3 secondary-text font-weight-500">No of Stops</div>
+                        </div>
+            
+                        <div class="p-16 grey-50-bg border-top" fxLayout="row" fxLayoutAlign="start center">
+                            <span class="h4 secondary-text text-truncate">Previous Week:</span>
+                            <span class="h4 ml-8" *ngIf="!previousWeekData.totalStops">--</span>
+                            <span class="h4 ml-8" *ngIf="previousWeekData.totalStops">{{convertFlotToFixedPrecision(previousWeekData.totalStops)}}</span>
+                        </div>
+                </div>
+                            <!-- / Front -->
+            
+                            <!-- Back -->
+                <div class="fuse-widget-back p-16 pt-32 mat-white-bg mat-elevation-z2">
+                    <button mat-icon-button fuseWidgetToggle class="fuse-widget-flip-button"
+                        aria-label="Flip widget">
+                        <mat-icon class="s-16">close</mat-icon>
+                    </button>
+                    <div>
+                        23
+                    </div>
+                </div>
+                        <!-- / Back -->
+            
+            </fuse-widget>
+
+                        <!-- WIDGET 5 -->
+                        <fuse-widget [@animate]="{value:'*',params:{y:'100%'}}" class="widget" fxLayout="column" fxFlex="100" fxFlex.gt-xs="50" fxFlex.gt-md="25">
+
+                                <!-- Front -->
+                                <div class="fuse-widget-front mat-white-bg mat-elevation-z2">
+                                    <div class="pl-16 pr-8 py-16 h-52" fxLayout="row" fxLayoutAlign="space-between center">
+                                        <div class="h3">Average Stopping Time Individual</div>
+                            
+                                            <button mat-icon-button fuseWidgetToggle class="fuse-widget-flip-button" aria-label="more">
+                                                <mat-icon>more_vert</mat-icon>
+                                            </button>
+                                        </div>
+                            
+                                        <div class="pt-8 pb-32" fxLayout="column" fxLayoutAlign="center center" [ngStyle]="{'cursor':'pointer'}" (click)="avgStoppingTimeBubble()">
+                                            <div *ngIf ="basicData.avgStoppingTime" class="blue-grey-fg font-size-50 line-height-72">
+                                                {{basicData.avgStoppingTime}}
+                                            </div>
+                                            <div *ngIf ="!basicData.avgStoppingTime" class="red-fg font-size-50 line-height-72">
+                                                    --
+                                            </div>
+                                            <div class="h3 secondary-text font-weight-500">Average stops of Individual</div>
+                                        </div>
+                            
+                                        <div class="p-16 grey-50-bg border-top" fxLayout="row" fxLayoutAlign="start center">
+                                            <span class="h4 secondary-text text-truncate">Previous Week:</span>
+                                            <span class="h4 ml-8" *ngIf="!previousWeekData.avgStoppingTime">--</span>
+                                            <span class="h4 ml-8" *ngIf="previousWeekData.avgStoppingTime">{{previousWeekData.avgStoppingTime}}</span>
+                                        </div>
+                                </div>
+                                            <!-- / Front -->
+                            
+                                            <!-- Back -->
+                                <div class="fuse-widget-back p-16 pt-32 mat-white-bg mat-elevation-z2">
+                                    <button mat-icon-button fuseWidgetToggle class="fuse-widget-flip-button"
+                                        aria-label="Flip widget">
+                                        <mat-icon class="s-16">close</mat-icon>
+                                    </button>
+                                    <div>
+                                        23
+                                    </div>
+                                </div>
+                                        <!-- / Back -->
+                            
+                            </fuse-widget>
+
+                        <!-- WIDGET 6 -->
+                        <fuse-widget [@animate]="{value:'*',params:{y:'100%'}}" class="widget" fxLayout="column" fxFlex="100" fxFlex.gt-xs="50" fxFlex.gt-md="25">
+
+                                <!-- Front -->
+                                <div class="fuse-widget-front mat-white-bg mat-elevation-z2">
+                                    <div class="pl-16 pr-8 py-16 h-52" fxLayout="row" fxLayoutAlign="space-between center">
+                                        <div class="h3">Average Outlet Covered</div>
+                            
+                                            <button mat-icon-button fuseWidgetToggle class="fuse-widget-flip-button" aria-label="more">
+                                                <mat-icon>more_vert</mat-icon>
+                                            </button>
+                                        </div>
+                            
+                                        <div class="pt-8 pb-32" fxLayout="column" fxLayoutAlign="center center" [ngStyle]="{'cursor':'pointer'}" (click)="avgOutletCoveredBubble()" >
+                                            <div *ngIf ="basicData.outletsCovered" class="blue-grey-fg font-size-50 line-height-72">
+                                                {{basicData.outletsCovered}} / {{basicData.assignedOutlets}}
+                                            </div>
+                                            <div *ngIf ="!basicData.outletsCovered" class="red-fg font-size-50 line-height-72">
+                                                    --
+                                            </div>
+                                            <div class="h3 secondary-text font-weight-500">Outlet Covered</div>
+                                        </div>
+                            
+                                        <div class="p-16 grey-50-bg border-top" fxLayout="row" fxLayoutAlign="start center">
+                                            <span class="h4 secondary-text text-truncate">Previous Week:</span>
+                                            <span class="h4 ml-8" *ngIf="!previousWeekData.outletsCovered">--</span>
+                                            <span class="h4 ml-8" *ngIf="previousWeekData.outletsCovered">{{previousWeekData.outletsCovered}} / {{previousWeekData.assignedOutlets}} </span>
+                                        </div>
+                                </div>
+                                            <!-- / Front -->
+                            
+                                            <!-- Back -->
+                                <div class="fuse-widget-back p-16 pt-32 mat-white-bg mat-elevation-z2">
+                                    <button mat-icon-button fuseWidgetToggle class="fuse-widget-flip-button"
+                                        aria-label="Flip widget">
+                                        <mat-icon class="s-16">close</mat-icon>
+                                    </button>
+                                    <div>
+                                        23
+                                    </div>
+                                </div>
+                                        <!-- / Back -->
+                            
+                            </fuse-widget>                            
+
+
+            <!-- WIDGET 8 -->
+            <fuse-widget [@animate]="{value:'*',params:{y:'100%'}}" class="widget" fxLayout="row" fxFlex="100">
+
+                <!-- Front -->
+                <div class="fuse-widget-front mat-white-bg mat-elevation-z2">
+
+                    <div class="px-16 border-bottom" fxLayout="row" fxLayoutAlign="space-between center" fxLayoutWrap>
+
+                        <div fxFlex class="py-8 h3">{{bubbleChartTitle}}</div>
+
+                        <div fxFlex="0 1 auto" class="py-8" fxLayout="column">
+                                <button mat-raised-button (click)="getUserList('gt')" [color]="gtSelected" >Above Average</button>
+                                <button mat-raised-button (click)="getUserList('ls')" [color]="lsSelected" >below Average</button>
+                            <!-- <mat-form-field >
+                                <input [formControl]="changeAverage" matInput placeholder="Change Average" >
+                            </mat-form-field> -->
+                            <!-- <button mat-button class="px-16"
+                                    *ngFor="let range of widgets.widget5.ranges | keys"
+                                    (click)="widget5.currentRange = range.key"
+                                    [disabled]="widget5.currentRange == range.key">
+                                {{range.value}}
+                            </button> -->
+                        </div>
+                    </div>
+
+                    <div class="h-420" *ngIf="isbarChartHasData">
+
+                        <canvas baseChart
+                            class="chart"
+                            [datasets]="barChartData"
+                            [colors]="color"
+                            [labels]="barChartLabels"
+                            [options]="options"
+                            [chartType]="'bar'">
+                        </canvas>
+                        <!-- <canvas baseChart
+                        class="chart"
+                        [datasets]="datasets"
+                        [colors]="color"
+                        [labels]="labels"
+                        [options]="options"
+                        [chartType]="'bar'"
+                        (chartClick)="chartClicked($event)">
+                    </canvas> -->
+                        <!-- <ngx-charts-bubble-chart 
+                            [results]= "graphResult"  
+                            [xAxis]="showXAxis" 
+                            [legend]="showLegend" 
+                            [legendTitle]="legendTitle"
+                            [yAxis]="showYAxis" 
+                            [scheme]="colorScheme" 
+                            [minRadius]="minimumRadius" 
+                            [maxRadius]="maxRadius"
+                            (select) = "onBubbleClick($event);scroll()">
+                        </ngx-charts-bubble-chart>         -->
+                        <!-- <ngx-charts-bar-vertical-stacked
+                            *fuseIfOnDom
+                            [scheme]="widget5.scheme"
+                            [results]="this.widgets.widget5.mainChart[this.widget5.currentRange]"
+                            [gradient]="widget5.gradient"
+                            [xAxis]="widget5.xAxis"
+                            [yAxis]="widget5.yAxis"
+                            [legend]="widget5.legend"
+                            [showXAxisLabel]="widget5.showXAxisLabel"
+                            [showYAxisLabel]="widget5.showYAxisLabel"
+                            [xAxisLabel]="widget5.xAxisLabel"
+                            [yAxisLabel]="widget5.yAxisLabel"
+                            (select)="widget5.onSelect($event)">
+                        </ngx-charts-bar-vertical-stacked> -->
+                    </div>
+                </div>
+                <!-- / Front -->
+
+            </fuse-widget>
+            <!-- / WIDGET 7 -->
+
+
+            <!-- WIDGET 6 -->
+            <!-- <fuse-widget [@animate]="{value:'*',params:{y:'100%'}}" class="widget" fxLayout="column" fxFlex="100" fxFlex.gt-sm="50">
+
+                 
+                <div class="fuse-widget-front mat-white-bg mat-elevation-z2">
+
+                    <div class="px-16 border-bottom" fxLayout="row" fxLayoutAlign="space-between center">
+                        <div class="h3">{{widgets.widget6.title}}</div>
+                        <mat-form-field>
+                            <mat-select class="simplified" [(ngModel)]="widget6.currentRange" aria-label="Change range">
+                                <mat-option *ngFor="let range of widgets.widget6.ranges | keys"
+                                            [value]="range.key">
+                                    {{range.value}}
+                                </mat-option>
+                            </mat-select>
+                        </mat-form-field>
+                    </div>
+
+                    <div class="h-400">
+                        <ngx-charts-pie-chart
+                            *fuseIfOnDom
+                            [scheme]="widget6.scheme"
+                            [results]="widgets.widget6.mainChart[widget6.currentRange]"
+                            [legend]="widget6.showLegend"
+                            [explodeSlices]="widget6.explodeSlices"
+                            [labels]="widget6.labels"
+                            [doughnut]="widget6.doughnut"
+                            [gradient]="widget6.gradient"
+                            (select)="widget6.onSelect($event)">
+                        </ngx-charts-pie-chart>
+                    </div>
+
+                    <div class="py-8 mh-16 border-top" fxLayout="row" fxLayoutAlign="start center" fxLayoutWrap>
+                        <div class="py-8 border-right" fxLayout="column" fxLayoutAlign="center center" fxFlex="100" fxFlex.gt-sm="50">
+                            <span class="mat-display-1 mb-0">{{widgets.widget6.footerLeft.count[widget6.currentRange]}}</span>
+                            <span class="h4">{{widgets.widget6.footerLeft.title}}</span>
+                        </div>
+
+                        <div class="py-8" fxLayout="column" fxLayoutAlign="center center" fxFlex="100" fxFlex.gt-sm="50">
+                            <span class="mat-display-1 mb-0">{{widgets.widget6.footerRight.count[widget6.currentRange]}}</span>
+                            <span class="h4">{{widgets.widget6.footerRight.title}}</span>
+                        </div>
+                    </div>
+
+                </div>
+
+            </fuse-widget> -->
+            <!-- / WIDGET 6 -->
+
+            <!-- WIDGET 7 -->
+        
+            <fuse-widget #dataTable [@animate]="{value:'*',params:{y:'100%'}}" class="widget w-100-p max-width-of-outer-chart-component" fxLayout.xs="column"  fxLayout="row" fxFlex="100" fxFlex.gt-sm="50" *ngIf="isbarChartHasData">
+
+                <!-- Front -->
+                <div class="fuse-widget-front mat-white-bg mat-elevation-z2 with-of-chart-and-table-container" [ngStyle.xs]="{'width.%': 100}">
+
+                <mat-table class="products-table"
+                #table [dataSource]="dataSource"
+                matSort
+                [@animateStagger]="{value:'50'}"
+                fusePerfectScrollbar>
+
+                <!-- ID Column -->
+                <ng-container cdkColumnDef="id">
+                    <mat-header-cell *cdkHeaderCellDef>ID</mat-header-cell>
+                    <mat-cell *cdkCellDef="let data">
+                        <p class="text-truncate">{{data.id}}</p>
+                    </mat-cell>
+                </ng-container>
+
+                <!-- Image Column -->
+                <ng-container cdkColumnDef="image">
+                    <mat-header-cell *cdkHeaderCellDef></mat-header-cell>
+                    <mat-cell *cdkCellDef="let data">
+                        <img class="avatar" [src]="'assets/images/avatars/profile.jpg'">
+                    </mat-cell>
+                </ng-container>
+
+                <!-- Name Column -->
+                <ng-container cdkColumnDef="name">
+                    <mat-header-cell *cdkHeaderCellDef >Name</mat-header-cell>
+                    <mat-cell *cdkCellDef="let data">
+                        <p class="text-truncate">{{data.name}}</p>
+                    </mat-cell>
+                </ng-container>
+
+                <!-- Category Column -->
+                <ng-container cdkColumnDef="data">
+                    <mat-header-cell *cdkHeaderCellDef fxHide  fxShow.gt-md>
+                        <!-- <span *ngIf="data">
+                                <span *ngIf="bubbleChartTitle == 'Average Stationary Hrs.'">Stationary Hrs</span>
+                                <span *ngIf="bubbleChartTitle == 'Average Kilometers Travelled'">Distance Travelled</span>
+                                <span *ngIf="bubbleChartTitle == ''">Assigned Outlet</span>
+                                <span *ngIf="bubbleChartTitle == 'Outlet Covered'">Covered Outlet</span>
+                                <span *ngIf="bubbleChartTitle == 'Average Total Stops'">Total Stops</span>
+                        </span> -->
+                        {{bubbleChartTitle}}
+                    </mat-header-cell>
+                    
+                    <mat-cell *cdkCellDef="let data" fxHide fxShow.gt-md>
+                        <p class="category text-truncate" *ngIf="data.stationaryHours">
+                            {{data.stationaryHours}}
+                        </p>
+                        <p class="category text-truncate" *ngIf="data.avgDistanceTravelled">
+                            {{data.avgDistanceTravelled}}
+                        </p>
+                        <p class="category text-truncate" *ngIf="data.assignedOutlets">
+                                {{data.coveredOutlets}} / {{data.assignedOutlets}}
+                        </p>
+                        <p class="category text-truncate" *ngIf="data.totalStops">
+                                {{data.totalStops}}
+                        </p>
+                        <p class="category text-truncate" *ngIf="data.avgTime">
+                                {{data.avgTime}}
+                        </p>
+                    </mat-cell>
+                    
+                </ng-container>
+                <mat-header-row *cdkHeaderRowDef="displayedColumns"></mat-header-row>
+
+                <mat-row *cdkRowDef="let data; columns: displayedColumns;"
+                        class="product"
+                        matRipple
+                    >
+                </mat-row>
+                <!--     [routerLink]="'/apps/e-commerce/products/'+product.id+'/'+product.handle"-->
+            </mat-table>
+
+            <!-- <mat-paginator #paginator
+                            [length]="dataSource.filteredData.length"
+                            [pageIndex]="0"
+                            [pageSize]="10"
+                            [pageSizeOptions]="[5, 10, 25, 100]">
+            </mat-paginator> -->
+
+
+                </div>
+                <div [ngStyle.xs]="{'width.%': 100}" class="with-of-chart-and-table-container">
+                    <!-- <ngx-charts-line-chart
+                    [scheme]="lineChartColorScheme"
+                    [results]="multi"
+                    [gradient]="lineChartgradient"
+                    [xAxis]="lineChartshowXAxis"
+                    [yAxis]="lineChartshowYAxis"
+                    [legend]="lineChartshowLegend"
+                    [showXAxisLabel]="lineChartshowXAxisLabel"
+                    [showYAxisLabel]="lineChartyAxisLabel"
+                    [xAxisLabel]="lineChartxAxisLabel"
+                    [yAxisLabel]="lineChartshowYAxisLabel"
+                    [autoScale]="lineChartautoScale"
+                    (select)="onSelect($event)">
+                  </ngx-charts-line-chart> -->
+
+                  <!-- <canvas baseChart
+                  [datasets]="barChartData"
+                  [labels]="barChartLabels"
+                  [options]="barChartOptions"
+                  [legend]="barChartLegend"
+                  [chartType]="barChartType"
+                  (chartClick)="chartClicked($event)"></canvas> -->
+                    <!-- <canvas baseChart
+                        class="chart"
+                        [datasets]="barChartData"
+                        [colors]="color"
+                        [labels]="barChartLabels"
+                        [options]="options"
+                        [chartType]="'bar'">
+                    </canvas> -->
+                </div>
+                <!-- / Front -->
+
+            </fuse-widget>
+            <!-- / WIDGET 7 -->
+
+        </div>
+        <!-- / WIDGET GROUP -->
+
+    </div>
+    <!-- / CONTENT -->
+
+</div>
