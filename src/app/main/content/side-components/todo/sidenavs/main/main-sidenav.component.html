@@ -3,7 +3,7 @@
      class="header p-24 pb-4" ngClass="mat-accent-bg" ngClass.gt-md="white-fg">
     <div class="logo" fxFlex fxLayout="row" fxLayoutAlign="start center">
         <mat-icon class="logo-icon s-32" *fuseIfOnDom [@animate]="{value:'*',params:{delay:'50ms',scale:'0.2'}}">check_box</mat-icon>
-        <span class="logo-text" *fuseIfOnDom [@animate]="{value:'*',params:{delay:'100ms',x:'-25px'}}">Tasks</span>
+        <span class="logo-text" *fuseIfOnDom [@animate]="{value:'*',params:{delay:'100ms',x:'-25px'}}">Bookings</span>
     </div>
 
     <!-- <div class="account" fxLayout="column" *fuseIfOnDom [@animate]="{value:'*',params:{delay:'300ms'}}">
@@ -29,31 +29,31 @@
         class="mat-accent add-todo-button"
         (click)="newTodo()"
         aria-label="ADD TASK">
-            Add Task
+            Add Booking
         </button>
         </div>
-    <div class="p-24">
+    <!-- <div class="p-24">
         <button mat-raised-button fxFlex
         class="mat-accent add-todo-button"
         (click)="openMultiTakUploadDialog()"
         aria-label="ADD TASK">
         Upload Multiple Task
         </button>
-    </div>
+    </div> -->
     <mat-card class="filter-color">
-    <div class="filter">Filters</div>
-    <div class="nav-item all">
-        <a class="nav-link" matRipple (click)="clearAllFilter()" [ngClass]="{'active':filterBy ==='ALL'}">
-    <span class="al">All</span>
-    <mat-icon class="nav-link-icon menu">view_headline</mat-icon>
-        </a>
-    </div>
-    <div class="nav-item repeat">
-        <a class="nav-link" matRipple (click)="filterByRepetition()" [ngClass]="{'active':taskRepetition}">
-    <span class="rep">Repetitive</span>
-    <mat-icon class="nav-link-icon sche">schedule</mat-icon>
-        </a>        
-    </div>
+        <div class="filter">Filters</div>
+        <div class="nav-item all">
+            <a class="nav-link" matRipple (click)="clearAllFilter()" [ngClass]="{'active':filterBy ==='ALL'}">
+        <span class="al">All</span>
+        <mat-icon class="nav-link-icon menu">view_headline</mat-icon>
+            </a>
+        </div>
+        <!-- <div class="nav-item repeat">
+            <a class="nav-link" matRipple (click)="filterByRepetition()" [ngClass]="{'active':taskRepetition}">
+        <span class="rep">Repetitive</span>
+        <mat-icon class="nav-link-icon sche">schedule</mat-icon>
+            </a>        
+        </div> -->
     <!-- <mat-card class="from-to-date-padding"> -->
         <div class="margin-set-of-date">
             <label class="">
@@ -68,22 +68,24 @@
         <!-- </mat-card>
          -->
         <mat-form-field  class="width-of-filters margin-top-for-status">
-        <mat-select class="nav-link" placeholder="Status" [(ngModel)]="selectedStatus" (ngModelChange)="onFilterChange('STATUS')" [ngClass]="{'active':filterByStatus}">
-            <mat-option  [value]="null">All</mat-option>
-            <mat-option *ngFor="let status of statuses" [value]="status.key">
-            {{status.value}}
-            </mat-option>
+            <mat-select class="nav-link" placeholder="Status" [(ngModel)]="selectedStatus" (ngModelChange)="onFilterChange('STATUS')" [ngClass]="{'active':filterByStatus}">
+                <mat-option  [value]="null">All</mat-option>
+                <mat-option *ngFor="let status of statuses" [value]="status.key">
+                {{status.value}}
+                </mat-option>
             </mat-select>
         </mat-form-field>
-        <mat-form-field  class="width-of-filters">
+
+        <!-- <mat-form-field  class="width-of-filters">
             <mat-select class="nav-link" placeholder="Priority" [(ngModel)]="selectedPriority" (ngModelChange)="onFilterChange('PRIORITY')" [ngClass]="{'active':filterByPriority}">
                 <mat-option  [value]="null">All</mat-option>
                 <mat-option *ngFor="let priority of priorities" [value]="priority.key">
                 {{priority.value}}
                 </mat-option>
             </mat-select>
-            </mat-form-field>
-        </mat-card>
+        </mat-form-field> -->
+        
+    </mat-card>
         
 
 

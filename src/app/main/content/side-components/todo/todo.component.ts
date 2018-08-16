@@ -41,6 +41,7 @@ export class FuseTodoComponent implements OnInit, OnDestroy
     //onCurrentTodoChanged: Subscription;
 
     onCurrentTaskChanged: Subscription;
+    onCurrentBookingChanged: Subscription;
 
     onTaskAdded         :  Subscription
     onTaskChangedSubscription :Subscription;
@@ -67,7 +68,7 @@ export class FuseTodoComponent implements OnInit, OnDestroy
             value=>{
                 if(value){
                     this.todoService.getAllManagerUserTask();
-                    this.deSelectCurrentTask();
+                    this.deSelectCurrentBooking();
                 }
             }
         )
@@ -117,8 +118,8 @@ export class FuseTodoComponent implements OnInit, OnDestroy
         //             }
         //         });
 
-        this.onCurrentTaskChanged =
-            this.todoService.onCurrentTaskChanged
+        this.onCurrentBookingChanged =
+            this.todoService.onCurrentBookingChanged
                 .subscribe(([currentTask,formType])=>{
                     if(!currentTask){
                         this.currentTask = null;
@@ -160,8 +161,8 @@ export class FuseTodoComponent implements OnInit, OnDestroy
         
     }
 
-    deSelectCurrentTask(){
-        this.todoService.onCurrentTaskChanged.next([null, null]);
+    deSelectCurrentBooking(){
+        this.todoService.onCurrentBookingChanged.next([null,null]);
     }
 
     deSelectCurrentTodo()

@@ -29,7 +29,7 @@
 
                     <div class="search" flex fxLayout="row" fxLayoutAlign="start center">
                         <mat-icon>search</mat-icon>
-                        <input [formControl]="searchInput" placeholder="Search for Task" fxFlex>
+                        <input [formControl]="searchInput" placeholder="Search for Bookings" fxFlex>
                     </div>
                 </div>
 
@@ -43,7 +43,7 @@
                 <div class="toolbar px-24 py-8">
 
                     <div class="todo-selection" fxFlex="row" fxLayoutAlign="end center">
-                        <h3>Tasks</h3>
+                        <h3>Booking</h3>
                         <!-- <mat-checkbox (click)="toggleSelectAll()" [checked]="hasSelectedTodos"
                                       [indeterminate]="isIndeterminate"></mat-checkbox> -->
 
@@ -94,7 +94,7 @@
                     </div>
 
                     <div *ngIf="currentTask" fxHide.gt-lg>
-                        <button mat-icon-button (click)="deSelectCurrentTask()">
+                        <button mat-icon-button (click)="deSelectCurrentBooking()">
                             <mat-icon>arrow_back</mat-icon>
                         </button>
                     </div>

@@ -14,9 +14,9 @@
             </button>
 
             <div class="logo" fxLayout="row" fxLayoutAlign="start center">
-                <!-- <mat-icon class="logo-icon mr-16" *fuseIfOnDom [@animate]="{value:'*',params:{delay:'50ms',scale:'0.2'}}">account_box</mat-icon> -->
-                <img class="image-logo-resize" [src]= "outletService.getOutletImage()">
-                <span class="logo-text h1" *fuseIfOnDom [@animate]="{value:'*',params:{delay:'100ms',x:'-25px'}}">Outlets</span>
+                <mat-icon class="logo-icon mr-16" *fuseIfOnDom [@animate]="{value:'*',params:{delay:'50ms',scale:'0.2'}}">account_box</mat-icon>
+                <!-- <img class="image-logo-resize" [src]= "outletService.getOutletImage()"> -->
+                <span class="logo-text h1" *fuseIfOnDom [@animate]="{value:'*',params:{delay:'100ms',x:'-25px'}}">Customer</span>
             </div>
 
         </div>
@@ -29,7 +29,7 @@
             </label>
             <mat-form-field mat-no-float class="m-0" floatPlaceholder="never">
                 <!-- <input matInput #searchParam (keyup.enter)="searchOutletsByKeyword(searchParam.value)" id="search" placeholder="Search for Outlets"> -->
-                <input matInput [formControl]="searchInput" id="search" placeholder="Search for Outlets">
+                <input matInput [formControl]="searchInput" id="search" placeholder="Search for Customers">
             </mat-form-field>
             <button (click)="onCSVUpload()" mat-fab  matTooltip="Upload Outlet CSV"><mat-icon>file_upload</mat-icon></button>
         </div>
@@ -74,6 +74,6 @@
 <!-- ADD CONTACT BUTTON -->
 <button mat-fab class="mat-accent-bg" id="add-contact-button" (click)="newOutlet()" aria-label="add user"
         *fuseIfOnDom [@animate]="{value:'*', params:{delay:'300ms',scale:'.2'}}">
-    <mat-icon>store</mat-icon>
+    <mat-icon>person_add</mat-icon>
 </button>
 <!-- / ADD CONTACT BUTTON -->

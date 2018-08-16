@@ -181,6 +181,47 @@ export class Task{
     constructor(task?){}
 }
 
+export class Booking{
+  id:number;
+  description:string;
+  priority:PRIORITY;
+  status:STATUSES;
+  createdBy:number;
+  createdOn:any;
+  pickUpDate:any;
+  customerId:number;
+  bookingType:string;
+  pickUpAddress:any;
+  dropAddress:any;
+  moduleId:number;
+  createdByMobile:number;
+  createdByName:number;
+  parentTask:string;
+  currentAssignee:number;
+  currentAssigneeMobile:number;
+  currentAssigneeName:string;
+  updatedOn:any;
+  updatedByMobile:number;
+  updatedByName:string;
+  completedOn:any;
+  outletId:number;
+  outletName:string;
+  outletAddress:string;
+  updatedBy:number;
+  teamId:number;
+  taskType:TASK_TYPE;
+  schedularType:string;
+  taskSchedule:TaskSchedule;
+  taskOnCompletionInfo:TaskOnCompletionInfo;
+  comments:TaskActivity[];
+  isWatcher:boolean;
+  uploadImage:boolean;
+  taskImageList:TaskImage[];
+
+  uploadSignature:boolean;
+  constructor(booking?){}
+}
+
 export class TaskActivity{
   id:number;
   userId:number;

@@ -109,9 +109,9 @@ export class FuseNavigationModel implements FuseNavigationModelInterface
                     // },
                     {
                         'id'        : 'outletNew',
-                        'title'     : 'Outlets',
+                        'title'     : 'Customers',
                         'type'      : 'item',
-                        'icon'      : 'store',
+                        'icon'      : 'account_box',
                         'url'       : '/xyloop/outlet-new'
                     }
                     // ,
@@ -125,7 +125,7 @@ export class FuseNavigationModel implements FuseNavigationModelInterface
                     ,
                     {
                         'id'        : 'task-new',
-                        'title'     : 'Tasks',
+                        'title'     : 'Booking',
                         'type'      : 'item',
                         'icon'      : 'assignment',
                         'url'       : '/xyloop/task-new'

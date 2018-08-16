@@ -25,6 +25,9 @@ export class InnerTaskService
 
     moduleList:Module[];
     onTaskChanged: BehaviorSubject<any> = new BehaviorSubject({});
+
+    onBookingChanged:BehaviorSubject<any> = new BehaviorSubject(null);
+
     onModuleListChange:BehaviorSubject<any> = new BehaviorSubject({});
     onOutletListChanged: BehaviorSubject<{}> = new BehaviorSubject(null);
 
@@ -32,7 +35,7 @@ export class InnerTaskService
     onTaskAdded : BehaviorSubject<{}> = new BehaviorSubject(null);
 
     onSelectedOutletChanged:BehaviorSubject<any> = new BehaviorSubject(null);
-    onSelectedUserChanged  :BehaviorSubject<any> = new BehaviorSubject(null);
+    onSelectedCustomerChanged  :BehaviorSubject<any> = new BehaviorSubject(null);
 
     taskSaveURL             = "tasks/task/saveTask";
     taskByIdURL             = "tasks/task/getTaskById";
@@ -40,6 +43,7 @@ export class InnerTaskService
     allTasksOfManager       = "tasks/task/getTaskByDate";
     updateTaskURL           = "tasks/task/updateTask";
     approvedOutletOfManager = "accounts/outlet/managerId";
+    _userEndPoints                  = "accounts/user";
 
     approvedUserOfManager   = "accounts/user/child";
 
@@ -72,17 +76,18 @@ export class InnerTaskService
         //this.getModules();
         this.getUsers();
         this.getAllOutlets();
-        if(this.routeParams.id==='new'){
-            this.onTaskChanged.next(false);
-        }
-        else{
-          this.httpRestClient.getData(this.taskByIdURL+"/"+this.routeParams.id).subscribe(
-                httpResponse=>{
-                  this.task=httpResponse;
-                  this.onTaskChanged.next(httpResponse);
-                }
-          );
-        }
+
+      if(this.routeParams.id==='new'){
+          this.onBookingChanged.next(false);
+      }
+      else{
+        this.httpRestClient.getData(this.taskByIdURL+"/"+this.routeParams.id).subscribe(
+            httpResponse=>{
+                this.task=httpResponse;
+                this.onBookingChanged.next(httpResponse);
+            }
+        );
+      }
     }
 
     getUsers(){
@@ -124,7 +129,7 @@ export class InnerTaskService
 
     getOutletsObservable(searchParams?:string){
 
-      let params=new HttpParams().set("size",""+30);
+      let params=new HttpParams().set("size",""+50);
       params = this.getSearchParameter(searchParams,params);
       let managerId = this.commonService.getManagerId();
       return this.httpRestClient.search(this.approvedOutletOfManager+"/"+managerId,params).map(res=>{
@@ -137,7 +142,7 @@ export class InnerTaskService
     }
 
     getUserObservable(searchParameter:string){
-      let params = new HttpParams();
+      let params=new HttpParams().set("size",""+50);
       if(searchParameter){
         params = this.getSearchParameter(searchParameter,params);
       }
@@ -150,6 +155,33 @@ export class InnerTaskService
       });
       
     }
+
+    // getUsers(currentPage?:number,pageSize?:number,searchParams?:string){
+    //   let managerId :number= this.commonService.getManagerId();
+    //   currentPage = this.commonService.getCurrentPage(currentPage);
+    //   pageSize    = this.commonService.getPageSize(pageSize);
+    //   if(searchParams==undefined){
+    //     searchParams="";
+    //   }
+    //   let httpParams:HttpParams=new HttpParams()
+    //                   .set("size",pageSize.toString())
+    //                   .set("page",currentPage.toString())
+    //                   .set("search",searchParams)
+    //                   .set("status",APPROVEDOUTLET);
+    //    this.httpClientService.search(this._userEndPoints+"/"+managerId+"/employees",httpParams).subscribe(
+    //      httpResponse=>{
+    //        this.users=httpResponse.content;
+    //        this.onUsersChanged.next(httpResponse.content);
+    //        this.onUserSearchChanged.next(httpResponse);
+    //        this.onFilterChanged.next(APPROVEDOUTLET)
+    //        this.filterBy= APPROVEDOUTLET;
+    //      },
+    //      error=>{
+    //        console.log(" Error occured");
+    //      }
+    //    );
+    // }
+
 
     getOutletById(outletId:number){
       if(outletId!=null &&outletId != undefined){
@@ -168,7 +200,7 @@ export class InnerTaskService
         this.httpRestClient.getData(this._getUserIdBy+id.toString()).subscribe(
           (response:any)=>{
             if(response){
-              this.onSelectedUserChanged.next(response);
+              this.onSelectedCustomerChanged.next(response);
             }
           }
         )
@@ -248,6 +280,8 @@ export class InnerTaskService
         this.saveOrUpdateTaskVar.taskSchedule.startDate = <any>this.commonService.convertDateTimeLocalToGMT(true,null);
       }
   }
+
+
   dateTimeCheckInTask(){
     if(this.saveOrUpdateTaskVar.taskSchedule){
       if(this.saveOrUpdateTaskVar.taskSchedule.frequencyType!=null && this.saveOrUpdateTaskVar.taskSchedule.frequencyType !=undefined){

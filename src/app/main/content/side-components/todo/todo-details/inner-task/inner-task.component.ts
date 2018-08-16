@@ -1,3 +1,4 @@
+import { Booking } from './../../todo.model';
 import { OutletSearch } from './../../../outlets-new/outlet-new.model';
 import { Observable } from 'rxjs/Observable';
 import { CommonService } from '../../../../../../core/services/common.service';
@@ -32,6 +33,7 @@ import { TodoService } from '../../todo.service';
 export class InnerTaskComponent implements OnInit, OnDestroy, OnChanges,AfterViewInit,AfterViewChecked
 {
     @Input() task:Task;
+    @Input() booking:Booking;
 
     onTaskChanged           :Subscription;
     onOutletListChanged     :Subscription;
@@ -40,12 +42,16 @@ export class InnerTaskComponent implements OnInit, OnDestroy, OnChanges,AfterVie
 
     onSelectedOutletChanged :Subscription;
     onSelectedUserChanged   :Subscription;
+    onSelectedCustomerChanged :Subscription;
+
+    onBookingChanged        :Subscription;
 
     selectedOutlet:OutletSearch;
     selectedUser: any;
 
     pageType: string;
     taskForm: FormGroup;
+    bookingForm:FormGroup;
 
     filteredOutlets : Observable<OutletSearch[]>;
     filteredUsers   : Observable<any[]>
@@ -59,6 +65,7 @@ export class InnerTaskComponent implements OnInit, OnDestroy, OnChanges,AfterVie
     
     moduleList:Module[];
     shedularRepetition :string[]=["One Time","Repetitive"];
+    bookingStatus:string[] = ['SCHEDULED','ONTHEWAY','INPROGRESS','COMPLETED'];
 
     taskCompleteOptions:any[] = [{key:false,value:"No"},{key:true,value:"Yes"}];
 
@@ -101,14 +108,10 @@ export class InnerTaskComponent implements OnInit, OnDestroy, OnChanges,AfterVie
 
     ngOnChanges(changes: SimpleChanges) {
       for (let propName in changes) {  
-        if(propName=="task"){
-          this.task = changes[propName].currentValue;
-          if(this.task != undefined){
-            this.task.dueDate = new Date(this.task.dueDate);
-            this.multiSeletedDates = [];
-            if(this.task.id !=null && this.task.id != undefined){
-              this.parseTask(this.task);
-            }
+        if(propName=="booking"){
+          this.booking = changes[propName].currentValue;
+          if(this.booking != undefined){
+            this.booking.pickUpDate = new Date(this.booking.pickUpDate);
           }
           this.selectedOutlet = null;
         }
@@ -167,7 +170,6 @@ export class InnerTaskComponent implements OnInit, OnDestroy, OnChanges,AfterVie
             
           }
         );
-
         this.onTaskTypeChanged = this.todoService.onTaskTypeChanged.subscribe(
           value=>{
             if(value){
@@ -176,20 +178,17 @@ export class InnerTaskComponent implements OnInit, OnDestroy, OnChanges,AfterVie
           }
         );
 
-        this.onSelectedUserChanged = this.innerTaskService.onSelectedUserChanged.subscribe(
+        this.onSelectedCustomerChanged = this.innerTaskService.onSelectedCustomerChanged.subscribe(
           (response)=>{
             if(response){
               this.selectedUser = response;
             }
           }
         )
-
         
         this.filteredOutlets = this.innerTaskService.getOutletsObservable("");
 
         this.filteredUsers   = this.innerTaskService.getUserObservable("");
-
-
 
         this.onOutletListChanged=this.innerTaskService.onOutletListChanged.subscribe(
           (response:any)=>{
@@ -203,15 +202,25 @@ export class InnerTaskComponent implements OnInit, OnDestroy, OnChanges,AfterVie
         );
 
 
-        this.taskForm.get("outletId").valueChanges.subscribe(
-            (value:any)=>{
-              if(typeof value == 'string'){  
-                if(value){
-                  this.filteredOutlets = this.innerTaskService.getOutletsObservable(value);
-                }
+        // this.taskForm.get("outletId").valueChanges.subscribe(
+        //     (value:any)=>{
+        //       if(typeof value == 'string'){  
+        //         if(value){
+        //           this.filteredOutlets = this.innerTaskService.getOutletsObservable(value);
+        //         }
+        //       }
+        //     }
+        // );
+
+        this.bookingForm.get("customerId").valueChanges.subscribe(
+          (value:any)=>{
+            if(typeof value === 'string'){  
+              if(value){
+                this.filteredOutlets = this.innerTaskService.getUserObservable(value);
               }
             }
-        );
+          }
+      );
 
         this.onSelectedOutletChanged = this.innerTaskService.onSelectedOutletChanged.subscribe(
           value=>{
@@ -247,7 +256,34 @@ export class InnerTaskComponent implements OnInit, OnDestroy, OnChanges,AfterVie
                         this.task.uploadSignature = this.taskCompleteOptions[0];
                     }                    
                 });
-    }
+          
+                this.onBookingChanged =
+                this.innerTaskService.onBookingChanged
+                    .subscribe(booking => {
+    
+                        if ( booking )
+                        {
+                            this.booking = booking;
+                            this.pageType = 'edit';
+                            this.booking.uploadImage = this.task.uploadImage == null || this.task.uploadImage == false? this.taskCompleteOptions[0] :this.taskCompleteOptions[1];
+                            this.booking.uploadSignature = this.task.uploadImage == null || this.task.uploadImage == false? this.taskCompleteOptions[0] :this.taskCompleteOptions[1];
+                        }
+                        else
+                        {
+                            this.pageType = 'new';
+                            this.booking = new Booking();
+                            // this.booking.taskSchedule=new TaskSchedule();
+                            this.booking.pickUpDate = new Date();
+                            this.booking.uploadImage = this.taskCompleteOptions[0];
+                            this.booking.uploadSignature = this.taskCompleteOptions[0];
+                        }                    
+                    });      
+
+
+        }
+
+
+
     createTaskForm(){
       return this.formBuilder.group({
         name          : [this.task.name],
@@ -260,9 +296,20 @@ export class InnerTaskComponent implements OnInit, OnDestroy, OnChanges,AfterVie
         schedularType : [this.task.schedularType]
       });
     }
+    createBookingForm(){
+      return this.formBuilder.group({
+        description   : [this.booking.description],
+        priority      : [this.booking.priority],
+        status        : [this.bookingStatus[0]],
+        assineeId     : [this.booking.currentAssignee],
+        taskType      : [this.booking.taskType],
+        customerId    : [this.booking.customerId],
+      });
+    }
 
     initBasicFunctions(){
-      this.taskForm = this.createTaskForm();
+      //this.taskForm = this.createTaskForm();
+      this.bookingForm = this.createBookingForm();
       this.innerTaskService.getUsers();
       this.innerTaskService.getAllOutlets();
       this.minDueDate = new Date();      
@@ -450,10 +497,10 @@ export class InnerTaskComponent implements OnInit, OnDestroy, OnChanges,AfterVie
 
     ngOnDestroy()
     {
-      if(this.onTaskChanged != undefined){
-        this.onTaskChanged.unsubscribe();
+      if(this.onBookingChanged != undefined){
+        this.onBookingChanged.unsubscribe();
       }
-        this.onSelectedOutletChanged.unsubscribe(); 
+        this.onSelectedCustomerChanged.unsubscribe(); 
         this.onUserListChanged.unsubscribe();
         this.onOutletListChanged.unsubscribe();
         this.onTaskTypeChanged.unsubscribe();

@@ -196,6 +196,7 @@ export class FuseTodoMainSidenavComponent implements OnInit, OnDestroy
                
         //     });
         // });
-        this.todoService.onNewTodoClicked.next('');
+        //this.todoService.onNewTodoClicked.next('');
+        this.todoService.onNewBookingClicked.next('');
     }
 }

@@ -18,13 +18,13 @@
             </div>
 
             <div class="todo-content">
-            <task-new-create-edit [task]="task"></task-new-create-edit>
+            <task-new-create-edit [booking]="booking"></task-new-create-edit>
             </div>
         </div>
     </mat-tab>   
     <mat-tab label="Task Comments">
         <div class="height-width-hunderd-percent">
-            <xyloop-chat-view class="height-width-hunderd-percent" [comments]="task.taskActivity"></xyloop-chat-view>
+            <xyloop-chat-view class="height-width-hunderd-percent" [comments]="booking.comments"></xyloop-chat-view>
         </div>
     </mat-tab>     
     <mat-tab label="Task Completion Images" [disabled]="!taskCompletionHasImages">

@@ -1,4 +1,4 @@
-import { TaskImageClass, COMPLETION } from './../todo.model';
+import { TaskImageClass, COMPLETION, Booking } from './../todo.model';
 import { IMAGE_END_POINT } from './../../../../../core/security/global';
 import { CommonService } from '../../../../../core/services/common.service';
 import { Router } from '@angular/router';
@@ -25,7 +25,7 @@ import {InnerTaskComponent} from './inner-task/inner-task.component';
 export class FuseTodoDetailsComponent implements OnInit, OnDestroy, AfterViewInit
 {
 
-    task:Task = new Task();
+    booking:Booking = new Booking();
     
     todo: Todo;
     tags: any[];
@@ -43,9 +43,11 @@ export class FuseTodoDetailsComponent implements OnInit, OnDestroy, AfterViewIni
 
     onFormChange: any;
    // onCurrentTodoChanged: Subscription;
-    onCurrentTaskChanged: Subscription;
+    //onCurrentTaskChanged: Subscription;
+    onCurrentBookingChanged:Subscription;
     //onTagsChanged: Subscription;
-    onNewTodoClicked: Subscription;
+    //onNewTodoClicked: Subscription;
+    onNewBookingClicked:Subscription;
     onTaskCreation    : Subscription;
     onUserListChanged:Subscription;
     onOutletListChanged:Subscription;
@@ -112,14 +114,13 @@ export class FuseTodoDetailsComponent implements OnInit, OnDestroy, AfterViewIni
             }
           )
 
-        this.onCurrentTaskChanged = this.todoService.onCurrentTaskChanged
-                .subscribe(([task,formType])=>{
-                    if(task && formType === 'edit'){
+        this.onCurrentBookingChanged = this.todoService.onCurrentBookingChanged
+                .subscribe(([booking,formType])=>{
+                    if(booking && formType === 'edit'){
                         this.formType = 'edit';
-
-                        this.task = task;
+                        this.booking = booking;
                         this.buttonLabel= "Update";
-                        this.parseTaskImageList(this.task);
+                        this.parseTaskImageList(this.booking);
                 }
         });
 
@@ -135,16 +136,15 @@ export class FuseTodoDetailsComponent implements OnInit, OnDestroy, AfterViewIni
             }
         );
 
-        this.onNewTodoClicked =
-            this.todoService.onNewTodoClicked
+        this.onNewBookingClicked =
+            this.todoService.onNewBookingClicked
                 .subscribe(() => {
                     this.multipleTaskForm = this.getBaseForm();
                     this.formItems = null;
-                    this.task   =   new Task();
-                    this.task.taskSchedule = new TaskSchedule();
+                    this.booking   =   new Booking();
                     this.buttonLabel= "Create";
                     this.formType = 'new';
-                    this.todoService.onCurrentTaskChanged.next([this.task, 'new']);
+                    this.todoService.onCurrentBookingChanged.next([this.booking, 'new']);
                 });
     }
 
@@ -154,7 +154,7 @@ export class FuseTodoDetailsComponent implements OnInit, OnDestroy, AfterViewIni
         });    
     }
 
-    parseTaskImageList(task:Task){
+    parseTaskImageList(task:Booking){
         this.taskCompletionImages = [];
         this.taskSignatureImages  = [];
         if(task){
@@ -301,12 +301,12 @@ export class FuseTodoDetailsComponent implements OnInit, OnDestroy, AfterViewIni
         //
       // this.onCurrentTodoChanged.unsubscribe();
         this.multipleTaskForm = null;
-        this.onCurrentTaskChanged.unsubscribe();
+        this.onCurrentBookingChanged.unsubscribe();
         this.onTaskCreation.unsubscribe();
         this.onUserListChanged.unsubscribe();
         this.onOutletListChanged.unsubscribe();
-        if(this.onNewTodoClicked){
-            this.onNewTodoClicked.unsubscribe();
+        if(this.onNewBookingClicked){
+            this.onNewBookingClicked.unsubscribe();
         }
         //
         // this.onNewTodoClicked.unsubscribe();

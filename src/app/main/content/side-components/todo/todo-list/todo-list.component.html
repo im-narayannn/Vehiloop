@@ -5,7 +5,6 @@
 
   <fuse-todo-list-item class="todo-list-item has-handle"
                        *ngFor="let task of taskList.content" [task]="task"
-                       ngxDraggable
                        [model]="task"
                        (click)="readTask(task.id)"
                        [ngClass]="{'current-todo':task?.id == currentTodo?.id}"

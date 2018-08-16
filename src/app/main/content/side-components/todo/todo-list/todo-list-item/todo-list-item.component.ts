@@ -1,3 +1,4 @@
+import { Booking } from './../../todo.model';
 import { PRIORITY } from '../../todo.model';
 import { Component, HostBinding, Input, OnDestroy, OnInit, ViewEncapsulation } from '@angular/core';
 import { Todo, STATUSES } from '../../todo.model';
@@ -18,6 +19,8 @@ export class FuseTodoListItemComponent implements OnInit, OnDestroy
 {
 
     @Input() task: Task;
+
+    @Input() booking: Booking;
 
 
     @Input() todo: Todo;

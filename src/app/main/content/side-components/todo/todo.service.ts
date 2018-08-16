@@ -52,11 +52,14 @@ export class TodoService implements Resolve<any>
 
 
     onCurrentTaskChanged: BehaviorSubject<any> = new BehaviorSubject([]);
+    onCurrentBookingChanged:BehaviorSubject<any> = new BehaviorSubject([]);
 
     onFiltersChanged: BehaviorSubject<any> = new BehaviorSubject([]);
     onTagsChanged: BehaviorSubject<any> = new BehaviorSubject([]);
     onSearchTextChanged: BehaviorSubject<any> = new BehaviorSubject('');
+   
     onNewTodoClicked: Subject<any> = new Subject();
+    onNewBookingClicked: Subject<any> = new Subject();
 
     onSortByDueDateChanged: BehaviorSubject<any> = new BehaviorSubject([]);
     onSortByCreatedDateChanged: BehaviorSubject<any> = new BehaviorSubject([]);
@@ -525,7 +528,8 @@ export class TodoService implements Resolve<any>
             (httpResponse:Task)=>{
                 if(httpResponse){
                     this.innerTaskService.getOutletById(httpResponse.outletId);
-                    this.onCurrentTaskChanged.next([httpResponse,'edit']);
+                    //this.onCurrentTaskChanged.next([httpResponse,'edit']);
+                    this.onCurrentBookingChanged.next([httpResponse,'edit']);
                 }
             }
         );

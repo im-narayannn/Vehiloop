@@ -1,3 +1,4 @@
+import { CommonService } from './../../../../../core/services/common.service';
 import { DropDown, Address, City, Country, State } from '../outlet-new.model';
 import { Component, Inject, ViewEncapsulation, OnInit ,ViewChild, AfterViewInit,ChangeDetectorRef, OnDestroy} from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
@@ -76,6 +77,7 @@ export class OutletFormDialogComponent implements AfterViewInit , OnInit, OnDest
         @Inject(MAT_DIALOG_DATA) private data: any,
         private changeDetection: ChangeDetectorRef,
         private outletService: OutletNewService,
+        public commonService: CommonService 
     )
     {
         this.filterBy = outletService.filterBy;
@@ -83,14 +85,14 @@ export class OutletFormDialogComponent implements AfterViewInit , OnInit, OnDest
         this.outletService.getUsersList();
         if ( this.action === 'new' )
         {
-            this.dialogTitle = 'New Outlet';
+            this.dialogTitle = 'New Customer';
             this.isEdit =false;
             this.outletSearch = new OutletSearch();
             this.initializeAddress(this.outletSearch);
         }
         else
         {
-          this.dialogTitle = 'Edit Outlet';
+          this.dialogTitle = 'Edit Customer';
           //this.editUser(data.user);
           this.isEdit=true;
 
