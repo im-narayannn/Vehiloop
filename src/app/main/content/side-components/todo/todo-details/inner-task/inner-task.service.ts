@@ -1,3 +1,4 @@
+import { Booking } from './../../todo.model';
 import { OutletSearch } from './../../../outlets-new/outlet-new.model';
 import { customDateFormatPipe } from '../../../../../../core/pipes/customDateFormatPipe';
 import { CommonService } from '../../../../../../core/services/common.service';
@@ -17,8 +18,8 @@ import { DatePipe } from '@angular/common';
 export class InnerTaskService
 {
     routeParams: any;
-    task: Task= new Task();
-    saveOrUpdateTaskVar: Task = new Task();
+    booking: Booking= new Booking();
+    saveOrUpdateTaskVar: Booking = new Booking();
 
     users:User[]=[];
     outlets:Outlet[] = [];
@@ -83,7 +84,7 @@ export class InnerTaskService
       else{
         this.httpRestClient.getData(this.taskByIdURL+"/"+this.routeParams.id).subscribe(
             httpResponse=>{
-                this.task=httpResponse;
+                this.booking=httpResponse;
                 this.onBookingChanged.next(httpResponse);
             }
         );
@@ -120,12 +121,14 @@ export class InnerTaskService
 
     getSearchParameter(searchParams:string,params:HttpParams){
       if(searchParams!=undefined){
-        if(searchParams.trim()!=""){
+        if(searchParams.trim() != ""){
           params = params.append("searchParameter",searchParams);
         }
       }
       return params;
     }
+
+
 
     getOutletsObservable(searchParams?:string){
 
@@ -141,13 +144,22 @@ export class InnerTaskService
       });
     }
 
+    getCustomerSearchParams(searchParams:string,params:HttpParams){
+      if(searchParams!=undefined){
+        if(searchParams.trim() != ""){
+          params = params.append("search",searchParams);
+        }
+      }
+      return params;
+    }
+
     getUserObservable(searchParameter:string){
       let params=new HttpParams().set("size",""+50);
       if(searchParameter){
-        params = this.getSearchParameter(searchParameter,params);
+        params = this.getCustomerSearchParams(searchParameter,params);
       }
       let managerId = this.commonService.getManagerId();
-      return this.httpRestClient.search(this.approvedOutletOfManager+"/"+managerId,params).map(res=>{
+      return this.httpRestClient.search(this._userEndPoints+"/"+managerId+"/employees",params).map(res=>{
         if(res){
           this.getUserById(res.currentAssignee);
           return res.content;
@@ -289,14 +301,14 @@ export class InnerTaskService
         this.checkDate();
       }
     }
-    if(this.saveOrUpdateTaskVar.dueDate!=null && this.saveOrUpdateTaskVar.dueDate!=undefined){
-      this.saveOrUpdateTaskVar.dueDate = <any> this.commonService.convertDateTimeLocalToGMT(null,null,this.saveOrUpdateTaskVar.dueDate);
+    if(this.saveOrUpdateTaskVar.pickUpDate!=null && this.saveOrUpdateTaskVar.pickUpDate!=undefined){
+      this.saveOrUpdateTaskVar.pickUpDate = <any> this.commonService.convertDateTimeLocalToGMT(null,null,this.saveOrUpdateTaskVar.pickUpDate);
     }
   }
 
-    parseBaseTask(task:Task){
+    parseBaseTask(task:Booking){
       let user:any=this.sessionHelper.get("username");
-      this.saveOrUpdateTaskVar = new Task();
+      this.saveOrUpdateTaskVar = new Booking();
       this.saveOrUpdateTaskVar = JSON.parse(JSON.stringify(task));
       if(task.id==null || task.id == undefined){
         this.saveOrUpdateTaskVar.createdBy=user.userId;
@@ -331,9 +343,9 @@ export class InnerTaskService
     }
 
 
-    processTaskInService(task:Task,selectedDays:Day[])
+    processTaskInService(booking:Booking,selectedDays:Day[])
     {
-      this.parseBaseTask(task);
+      this.parseBaseTask(booking);
       this.selectedDays=selectedDays;
       this.dateTimeCheckInTask();
       this.saveOrUpdateTask();

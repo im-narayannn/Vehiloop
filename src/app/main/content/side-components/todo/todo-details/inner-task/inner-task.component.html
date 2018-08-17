@@ -2,10 +2,16 @@
 <form name="taskForm" [formGroup]="bookingForm" class="product w-100-p" fxLayout="column" >
 
                             <mat-form-field class="field-width-33-Percent">
-                              <input matInput placeholder=" Showing only first 50 Customers. Please search for more..." aria-label="State" [(ngModel)]="selectedOutlet" [matAutocomplete]="auto" formControlName="customerId">
+                              <input matInput placeholder=" Showing only first 50 Customers. Please search for more..." aria-label="State" [(ngModel)]="selectedUser" [matAutocomplete]="auto" formControlName="customerId">
                               <mat-autocomplete #auto="matAutocomplete" [displayWith]="displayFn" >
-                                <mat-option *ngFor="let outlet of filteredOutlets | async" [value]="outlet" (select)="checkValue(outlet)" >
-                                  <span>{{outlet.name}}</span>
+                                <mat-option (click)="onAddNewCustomer()"><mat-icon>person_add</mat-icon> Add new Customer</mat-option>
+                                <mat-option *ngFor="let user of filteredUsers | async" [value]="outlet" (select)="checkValue(user)" >
+                                  <span *ngIf="user">
+                                    <span *ngIf="user.accountDetail">
+                                      <span *ngIf="user else noUserFound">{{user.accountDetail.firstName}} {{user.accountDetail.lastName}}</span>
+                                    </span>
+                                  </span>
+                                  <ng-template #noUserFound>No User Found</ng-template>
                                 </mat-option>
                               </mat-autocomplete>
                             </mat-form-field>
