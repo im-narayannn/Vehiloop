@@ -36,7 +36,7 @@
     </ng-container>
 
     <!-- Email Column -->
-    <ng-container cdkColumnDef="city">
+    <!-- <ng-container cdkColumnDef="city">
         <mat-header-cell *cdkHeaderCellDef fxHide fxShow.gt-sm>City</mat-header-cell>
         <mat-cell *cdkCellDef="let outlet" fxHide fxShow.gt-sm>
             <span *ngIf="outlet.address">
@@ -45,14 +45,14 @@
                 </p>
             </span>
         </mat-cell>
-    </ng-container>
+    </ng-container> -->
 
     <!-- Phone Column -->
-    <ng-container cdkColumnDef="contact">
-        <mat-header-cell *cdkHeaderCellDef fxHide fxShow.gt-md>Contact No.</mat-header-cell>
+    <ng-container cdkColumnDef="mobile">
+        <mat-header-cell *cdkHeaderCellDef fxHide fxShow.gt-md>Mobile No.</mat-header-cell>
         <mat-cell *cdkCellDef="let outlet" fxHide fxShow.gt-md>
             <p class="phone text-truncate">
-                {{outlet.contactNumber}}
+                {{outlet.mobile}}
             </p>
         </mat-cell>
     </ng-container>
@@ -68,13 +68,13 @@
     </ng-container> -->
 
     <!-- Company Column -->
-    <ng-container cdkColumnDef="agent">
-        <mat-header-cell *cdkHeaderCellDef fxHide fxShow.gt-lg>Agent</mat-header-cell>
-        <mat-cell *cdkCellDef="let contact" fxHide fxShow.gt-lg>
-            <!-- <p class="company text-truncate">
-                {{contact.company}}
-            </p> -->
-            Still PENDING field
+    <ng-container cdkColumnDef="email">
+        <mat-header-cell *cdkHeaderCellDef fxHide fxShow.gt-lg>Email</mat-header-cell>
+        <mat-cell *cdkCellDef="let outlet" fxHide fxShow.gt-lg>
+            Email Checked
+            <p class="text-truncate">
+                {{outlet.email}}
+            </p>
         </mat-cell>
     </ng-container>
 
@@ -114,8 +114,8 @@
              [@animate]="{value:'*',params:{y:'100%'}}">
     </mat-row>
 </mat-table>
-<mat-paginator [length]="outletList.totalElements"
-              [pageSize]="outletList.size"
+<mat-paginator [length]="customerList.totalElements"
+              [pageSize]="customerList.size"
               [pageIndex]="pageIndex"
               [pageSizeOptions]="[5, 10, 25, 100]" (page)="pageChanged($event)" [showFirstLastButtons]="true">
 </mat-paginator>

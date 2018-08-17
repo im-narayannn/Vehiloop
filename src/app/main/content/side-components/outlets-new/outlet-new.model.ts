@@ -148,6 +148,19 @@ export class UserSearch extends Pagination{
   };
 }
 
+export class Customer{
+  id:number;
+  name:string;
+  mobile:number;
+  email:string;
+  constructor(){}
+}
+
+export class CustomerList extends Pagination{
+  content:Customer[];
+  constructor(){super();}
+}
+
 export class AccountDetails{
   id:number;
   firstName:string;

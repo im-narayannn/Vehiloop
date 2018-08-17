@@ -56,6 +56,8 @@ export class Todo
 }
 
 
+export const taskCompleteOptions = [{key:false,value:"No"},{key:true,value:"Yes"}];
+
 export class Pagination{
   first:boolean;
   last:boolean;
@@ -219,7 +221,30 @@ export class Booking{
   taskImageList:TaskImage[];
 
   uploadSignature:boolean;
-  constructor(booking?){}
+  constructor(booking?:Booking){
+      this.pickUpAddress  = new PickAndDropAddress();
+      this.dropAddress = new PickAndDropAddress();
+      this.pickUpDate     = new Date();
+      this.uploadImage    = taskCompleteOptions[0].key;
+      this.uploadSignature= taskCompleteOptions[0].key; 
+  }
+}
+
+export class Customer{
+  id:number;
+  name:string;
+  email:string;
+  mobile:string;
+}
+
+export class  PickAndDropAddress{
+  id:number;
+  completeAddress:string;
+  latitude:number;
+  longitude:number;
+
+  constructor(){};
+
 }
 
 export class TaskActivity{

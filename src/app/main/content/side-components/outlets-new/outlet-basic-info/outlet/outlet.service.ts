@@ -1,3 +1,4 @@
+import { Customer } from './../../outlet-new.model';
 
 import { CommonService, COMMON_ERROR_MESSAGE } from '../../../../../../core/services/common.service';
 import { Country, State, City} from '../../outlet-new.model';
@@ -19,6 +20,7 @@ export class OutletService implements Resolve<any> , OnDestroy
     routeParams: any;
     outlet: OutletSearch;
     onOutletChanged: BehaviorSubject<any> = new BehaviorSubject({});
+    onCustomerChanged: BehaviorSubject<any> = new BehaviorSubject(null);
     onOutletListChanged: BehaviorSubject<any> = new BehaviorSubject({});
 
     onCountriesChanged: BehaviorSubject<Country[]> = new BehaviorSubject([]);
@@ -34,6 +36,8 @@ export class OutletService implements Resolve<any> , OnDestroy
     findOutletByIdURL="accounts/outlet/find";
     saveOutletURL="accounts/outlet/save/new"//?by=99";
     updateOutletURL="accounts/outlet/update/0";
+    saveCustomerEndPoints = "http://192.168.1.13:8765/api/vehiloop-accounts/controller/customer/manager/saveCustomer";
+
     constructor(
         private http: HttpClient,
         private httpRestClient:HttpRestClientService,
@@ -117,33 +121,33 @@ export class OutletService implements Resolve<any> , OnDestroy
       }
     }
 
-      saveOrUpdateOutlet(data:OutletSearch){
+      saveOrUpdateOutlet(data:Customer){
+        let headers = this.httpRestClient.setAuthHeaders(this.saveCustomerEndPoints);
         if(data.id==null || data.id == undefined){
-          let managerId = this.getManagerId();
-          let httpParam:HttpParams = new HttpParams().set("by",""+managerId).set("isManager",""+true);
-          this.httpRestClient.postData(this.saveOutletURL,data,httpParam).subscribe(
-                httpResponse=>{
-                  this.setOutletIdInLocalhost(httpResponse);
-                  this.savedOutletIdChanged.next(httpResponse);
-                  this.onOutletChanged.next(true);
-                  this.httpRestClient.showMessage(" Outlet saved Successfully.");
-                },
-                error=>{
-                  this.httpRestClient.showMessage(COMMON_ERROR_MESSAGE);
-                  this.onOutletChanged.next(false);
-                  this.sessionHelper.removeBykey("outletId");
-                }
-          );
+          this.http.post(this.saveCustomerEndPoints,data,{headers:headers,withCredentials:true}).subscribe(
+            response=>{
+              if(response){
+                  this.savedOutletIdChanged.next(response);
+                  this.onCustomerChanged.next(true);
+                  this.httpRestClient.showMessage(" Customer saved Successfully.");
+              }
+            },
+            error=>{
+              this.httpRestClient.showMessage(COMMON_ERROR_MESSAGE);
+              this.onCustomerChanged.next(false);
+              this.sessionHelper.removeBykey("outletId");
+            }
+          )
         }
         else{
-            this.httpRestClient.updateData(this.updateOutletURL,data).subscribe(
+            this.http.put(this.updateOutletURL,data).subscribe(
                   httpResponse=>{
                     this.setOutletIdInLocalhost(httpResponse);
-                    this.onOutletChanged.next(true);
+                    this.onCustomerChanged.next(true);
                     this.httpRestClient.showMessage("Outlet Updated Successfully");
                   },
                   error=>{
-                    this.onOutletChanged.next(false);
+                    this.onCustomerChanged.next(false);
                     this.sessionHelper.removeBykey("outletId");
                     this.httpRestClient.showMessage(COMMON_ERROR_MESSAGE);
                   }
@@ -164,8 +168,8 @@ export class OutletService implements Resolve<any> , OnDestroy
     }
 
     ngOnDestroy(){
-      if(this.onOutletChanged){
-        this.onOutletChanged.unsubscribe();
+      if(this.onCustomerChanged){
+        this.onCustomerChanged.unsubscribe();
       }
       if(this.onOutletListChanged){
         this.onOutletListChanged.unsubscribe();

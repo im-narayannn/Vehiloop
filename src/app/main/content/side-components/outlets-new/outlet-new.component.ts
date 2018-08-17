@@ -57,8 +57,8 @@ export class OutletNewComponent implements OnInit, OnDestroy
                 {
                     return;
                 }
-            });
-        }
+        });
+    }
 
     ngOnInit()
     {

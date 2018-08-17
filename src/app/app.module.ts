@@ -14,6 +14,7 @@ import { FuseNavigationService } from './core/components/navigation/navigation.s
 import { TranslateModule } from '@ngx-translate/core';
 
 
+
 import {LocalStorageModule} from 'angular-2-local-storage';
 
 import {AuthenticationGuard,AuthorizationGaurd } from './core/security/auth.guard';
@@ -36,11 +37,12 @@ import {PagesModule} from './main/content/side-components/pages/pages.module';
 import { HashLocationStrategy, LocationStrategy } from '@angular/common';
 
 
+
 @NgModule({
     declarations: [
         AppComponent,
         HasAllPermissionsDirective,
-        HasAnyPermissionsDirective
+        HasAnyPermissionsDirective,
     ],
     imports     : [
 

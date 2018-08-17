@@ -1,3 +1,4 @@
+import { CustomerList } from './../outlet-new.model';
 import { APPROVEDOUTLET, UNASSIGNEDOUTLET } from './../../../../../core/services/common.service';
 import { Component, OnDestroy, OnInit, TemplateRef, ViewChild, ViewEncapsulation, AfterViewInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
@@ -26,17 +27,23 @@ export class OutletNewListComponent implements OnInit, OnDestroy, AfterViewInit
     @ViewChild(MatPaginator) matPaginator:MatPaginator;
 
     outletSearch: OutletSearch[];
-    outletList:OutletList=new OutletList();
+    customerList:CustomerList=new CustomerList();
+
+
+
 
     user: any;
     dataSource: FilesDataSource | null;
-    displayedColumns = ['checkbox', 'avatar', 'name', 'city', 'contact','agent','buttons'];
+    displayedColumns = ['checkbox', 'avatar', 'name', 'mobile','email','buttons'];
     selectedUsers: any[];
     checkboxes: {};
 
     onOutletsChangedSubscription: Subscription;
     onSelectedOutletsChangedSubscription: Subscription;
     onOutletListChanged:Subscription;
+
+    onCustomersChangedSubscription:Subscription;
+    onCustomerListChanged:Subscription;
 
     onOutletChangedSubscription : Subscription;
     onFilterChanged:Subscription;
@@ -60,7 +67,7 @@ export class OutletNewListComponent implements OnInit, OnDestroy, AfterViewInit
 
     getOutletDataById(id:number){
       this.editStarted=true;
-      this.outletService.getOutletData(id);
+     // this.outletService.getOutletData(id);
     }
 
     ngOnInit()
@@ -72,8 +79,8 @@ export class OutletNewListComponent implements OnInit, OnDestroy, AfterViewInit
               }
             }
           );
-          this.onOutletsChangedSubscription =
-              this.outletService.onOutletsChanged.subscribe(userSearch => {
+          this.onCustomersChangedSubscription =
+              this.outletService.onCustomersChanged.subscribe(userSearch => {
               if(userSearch){
                   //this.userSearch = userSearch;
                   this.outletSearch      = userSearch
@@ -83,9 +90,9 @@ export class OutletNewListComponent implements OnInit, OnDestroy, AfterViewInit
                   });
               }
           });
-          this.onOutletListChanged =
-             this.outletService.onOutletListChanged.subscribe(outletList =>{
-                  this.outletList = outletList;
+          this.onCustomerListChanged =
+             this.outletService.onCustomerListChanged.subscribe(customerList =>{
+                  this.customerList = customerList;
           });
           this.onSelectedOutletsChangedSubscription =
               this.outletService.onSelectedOutletsChanged.subscribe(selectedUsers => {
@@ -134,9 +141,9 @@ export class OutletNewListComponent implements OnInit, OnDestroy, AfterViewInit
 
     ngOnDestroy()
     {
-        this.onOutletsChangedSubscription.unsubscribe();
+        this.onCustomersChangedSubscription.unsubscribe();
         this.onSelectedOutletsChangedSubscription.unsubscribe();
-        this.onOutletListChanged.unsubscribe();
+        this.onCustomerListChanged.unsubscribe();
         this.onOutletChangedSubscription.unsubscribe();
         if(this.onFilterChanged){
             this.onFilterChanged.unsubscribe();
@@ -265,7 +272,7 @@ export class FilesDataSource extends DataSource<any>
     /** Connect function called by the table to retrieve one stream containing the data to render. */
     connect(): Observable<OutletSearch[]>
     {
-        return this.outletService.onOutletsChanged;
+        return this.outletService.onCustomersChanged;
     }
 
     disconnect()

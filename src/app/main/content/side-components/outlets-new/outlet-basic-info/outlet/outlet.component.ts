@@ -1,3 +1,4 @@
+import { Customer } from './../../outlet-new.model';
 import { LeafletChooseLocationDialog } from './../../../../../../core/components/leaflet-choose-location-dialog/leaflet-outlet-dialog.component';
 
 import { Component,Input,Output, EventEmitter,OnDestroy,SimpleChanges,OnInit, ViewEncapsulation, AfterViewInit,ViewChild, OnChanges} from '@angular/core';
@@ -10,7 +11,7 @@ import 'rxjs/add/operator/debounceTime';
 import 'rxjs/add/operator/distinctUntilChanged';
 import 'rxjs/add/observable/fromEvent';
 import { Subscription } from 'rxjs/Subscription';
-import { FormBuilder, FormGroup } from '@angular/forms';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MatSnackBar } from '@angular/material';
 import { Location } from '@angular/common';
 import {Outlet,Address,City,State,Country,OutletSearch} from '../../outlet-new.model';
@@ -27,7 +28,7 @@ export class OutletComponent implements OnInit,  AfterViewInit,OnChanges,OnDestr
 {
     
     pageType: string;
-    outletForm: FormGroup;
+    customerForm: FormGroup;
     outletList:Outlet[];
 
     countries:Country[] =[];
@@ -39,12 +40,14 @@ export class OutletComponent implements OnInit,  AfterViewInit,OnChanges,OnDestr
     
     // @ViewChild('data') outletAddressComponent:OutletAddressComponent;
     @Output() basicOutletValid: EventEmitter<boolean> = new EventEmitter();
-    @Input('basicOutlet') outletSearch:OutletSearch;
+    @Input('customer') customer:Customer;
+    
 
     outletFormErrors: any;
 
     onOutletListChanged: Subscription;
-    onOutletChanged: Subscription;
+    onCustomerChanged: Subscription;
+
 
     onCountriesChanged: Subscription;
     onStatesChanged: Subscription;
@@ -55,24 +58,24 @@ export class OutletComponent implements OnInit,  AfterViewInit,OnChanges,OnDestr
     ngOnChanges(changes: SimpleChanges){
       for (let propName in changes) {
         let change = changes[propName];
-        if(propName=='outletSearch'){
-          this.outletSearch=change.currentValue;
-          this.initializeAddress();
+        if(propName=='customer'){
+          this.customer=change.currentValue;
+         // this.initializeAddress();
         }
       }
     }
-    initializeAddress(){
-        if(this.outletSearch.address == null || this.outletSearch.address ==undefined){
-            this.outletSearch.address = new Address();
-            this.outletSearch.address.city = new City();
-            this.outletSearch.address.country = new Country();
-            this.outletSearch.address.state = new State();    
-        }
-        if(this.outletSearch.address.city == null){
-            this.outletSearch.address.city = new City();
-        }
-        this.outletForm = this.createOutletForm();
-    }
+    // initializeAddress(){
+    //     if(this.outletSearch.address == null || this.outletSearch.address ==undefined){
+    //         this.outletSearch.address = new Address();
+    //         this.outletSearch.address.city = new City();
+    //         this.outletSearch.address.country = new Country();
+    //         this.outletSearch.address.state = new State();    
+    //     }
+    //     if(this.outletSearch.address.city == null){
+    //         this.outletSearch.address.city = new City();
+    //     }
+    //     this.customerForm = this.createOutletForm();
+    // }
 
 
     constructor(
@@ -91,41 +94,41 @@ export class OutletComponent implements OnInit,  AfterViewInit,OnChanges,OnDestr
     {
         // Subscribe to update product on changes
 
-        this.outletForm = this.createOutletForm();
+        this.customerForm = this.createOutletForm();
 
-        this.onCountriesChanged = this.outletService.onCountriesChanged.subscribe(
-            (value:Country[])=>{
-                if(value.length>0){
-                    this.countries = value;
-                    this.countries.forEach(value=>{
-                        if(value.name.trim().toLowerCase() == 'india'){
-                            this.outletSearch.address.country = value;
-                        }
-                    })
+        // this.onCountriesChanged = this.outletService.onCountriesChanged.subscribe(
+        //     (value:Country[])=>{
+        //         if(value.length>0){
+        //             this.countries = value;
+        //             this.countries.forEach(value=>{
+        //                 if(value.name.trim().toLowerCase() == 'india'){
+        //                     this.outletSearch.address.country = value;
+        //                 }
+        //             })
                     
-                }
-            }    
-        );
+        //         }
+        //     }    
+        // );
 
         
 
         
-        this.onStatesChanged = this.outletService.onStatesChanged.subscribe(
-            (value:State[])=>{
-                if(value.length>0){
-                    this.states = value;
-                    this.states.forEach(value=>{
-                        if(this.outletSearch.address.state){
-                            if(value.id == this.outletSearch.address.state.id){
-                                this.outletSearch.address.state = value;
-                                console.log(value.id);
-                                console.log(this.outletSearch.address.state.id);
-                            }
-                        }
-                    });
-                }
-            }    
-        );
+        // this.onStatesChanged = this.outletService.onStatesChanged.subscribe(
+        //     (value:State[])=>{
+        //         if(value.length>0){
+        //             this.states = value;
+        //             this.states.forEach(value=>{
+        //                 if(this.outletSearch.address.state){
+        //                     if(value.id == this.outletSearch.address.state.id){
+        //                         this.outletSearch.address.state = value;
+        //                         console.log(value.id);
+        //                         console.log(this.outletSearch.address.state.id);
+        //                     }
+        //                 }
+        //             });
+        //         }
+        //     }    
+        // );
         
         this.onCitiesChanged = this.outletService.onCitiesChanged.subscribe(
             (value:City[])=>{
@@ -135,8 +138,8 @@ export class OutletComponent implements OnInit,  AfterViewInit,OnChanges,OnDestr
             }    
         );
 
-        this.outletForm.valueChanges.subscribe(() => {
-            if(this.outletForm.valid){
+        this.customerForm.valueChanges.subscribe(() => {
+            if(this.customerForm.valid){
               this.basicOutletValid.emit(true);
             }
             else{
@@ -145,8 +148,8 @@ export class OutletComponent implements OnInit,  AfterViewInit,OnChanges,OnDestr
         });
 
 
-        this.onOutletChanged =
-            this.outletService.onOutletChanged
+        this.onCustomerChanged =
+            this.outletService.onCustomerChanged
                 .subscribe(outlet => {
 
                     if ( outlet )
@@ -196,23 +199,23 @@ export class OutletComponent implements OnInit,  AfterViewInit,OnChanges,OnDestr
             width: '62%',
             height:'80%'
           });
-        dialogRef.afterClosed().subscribe(result => {
-            if(result){
-                this.outletSearch.latitude = result.lat;
-                this.outletSearch.longitude = result.lng;
-                this.userChoosedLocation = this.outletSearch.latitude+','+this.outletSearch.longitude;
-            }
-           console.log(`Dialog result: ${result}`); // Pizza!
-        });
+        // dialogRef.afterClosed().subscribe(result => {
+        //     // if(result){
+        //     //     this.outletSearch.latitude = result.lat;
+        //     //     this.outletSearch.longitude = result.lng;
+        //     //     this.userChoosedLocation = this.outletSearch.latitude+','+this.outletSearch.longitude;
+        //     // }
+        //    console.log(`Dialog result: ${result}`); // Pizza!
+        // });
                   
     }
 
     saveOrUpdateOutlet(){
-      this.outletService.saveOrUpdateOutlet(this.outletSearch);
+      this.outletService.saveOrUpdateOutlet(this.customer);
     }
 
     ngOnDestroy(){
-        this.onOutletChanged.unsubscribe();
+        this.onCustomerChanged.unsubscribe();
         if(this.onCountriesChanged){
             this.onCountriesChanged.unsubscribe();
         }
@@ -221,15 +224,9 @@ export class OutletComponent implements OnInit,  AfterViewInit,OnChanges,OnDestr
     createOutletForm()
     {
         return this.formBuilder.group({
-            contactNumber            : [this.outletSearch.contactNumber],
-            contactPerson            : [this.outletSearch.contactPerson],
-            contactPersonDesignation : [this.outletSearch.contactPersonDesignation],
-            outletName               : [this.outletSearch.name],
-            category                 : [this.outletSearch.category],
-            expectedBusiness         : [this.outletSearch.expectedBusiness],
-            addressDetail            : [this.outletSearch.addressDetail],
-
-            // agents            : [this.outlet.agents]
+            mobile                   : [this.customer.mobile],
+            name                     : [this.customer.name],
+            email                    : [this.customer.email]
         });
     }
 
@@ -245,7 +242,7 @@ export class OutletComponent implements OnInit,  AfterViewInit,OnChanges,OnDestr
     //         .then(() => {
     //
     //             // Trigger the subscription with new data
-    //             this.outletService.onOutletChanged.next(data);
+    //             this.outletService.onCustomerChanged.next(data);
     //
     //             // Show the success message
     //             this.snackBar.open('Outlet saved', 'OK', {

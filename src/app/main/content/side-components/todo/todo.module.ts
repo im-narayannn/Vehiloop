@@ -1,3 +1,8 @@
+import { OutletService } from './../outlets-new/outlet-basic-info/outlet/outlet.service';
+import { OutletNewService } from './../outlets-new/outlet-new.service';
+import { OutletCreateModule } from './../../../../core/components/create-customer-module/create-customer-module';
+import { OutletFormDialogComponent } from './../outlets-new/outlet-form/outlet-form.component';
+
 import { ChatViewComponent } from './todo-details/chat-view/chat-view.component';
 import { MultiTaskUploadComponent } from './sidenavs/main/multiple-task-upload/mutil-task-upload.component';
 import { NgModule , CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
@@ -9,8 +14,6 @@ import { FuseTodoMainSidenavComponent } from './sidenavs/main/main-sidenav.compo
 import { FuseTodoListItemComponent } from './todo-list/todo-list-item/todo-list-item.component';
 import { FuseTodoListComponent } from './todo-list/todo-list.component';
 import { FuseTodoDetailsComponent } from './todo-details/todo-details.component';
-import {HttpRestClientService} from '../../../../core/security/http-client.service';
-import {SessionHelperService} from '../../../../core/security/session-helper.service';
 import {InnerTaskComponent} from './todo-details/inner-task/inner-task.component';
 import {InnerTaskService} from './todo-details/inner-task/inner-task.service';
 import {DpDatePickerModule} from 'ng2-date-picker';
@@ -38,7 +41,8 @@ const routes: Routes = [
         OwlNativeDateTimeModule,
         MaterialModule,
         AutoCompleteModule,
-        GalleriaModule
+        GalleriaModule,
+        OutletCreateModule
     ],
     declarations: [
         FuseTodoComponent,
@@ -48,14 +52,15 @@ const routes: Routes = [
         FuseTodoDetailsComponent,
         InnerTaskComponent,
         MultiTaskUploadComponent,
-        ChatViewComponent
+        ChatViewComponent,
+        
     ],
 
     schemas: [ CUSTOM_ELEMENTS_SCHEMA ],
     providers   : [
-        TodoService,InnerTaskService
+        TodoService,InnerTaskService,OutletNewService,OutletService
     ],
-    entryComponents : [MultiTaskUploadComponent]
+    entryComponents : [MultiTaskUploadComponent,OutletFormDialogComponent]
 })
 export class FuseTodoModule
 {

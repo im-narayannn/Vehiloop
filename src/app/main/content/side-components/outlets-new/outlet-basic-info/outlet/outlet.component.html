@@ -1,168 +1,39 @@
 
 
-                <form name="outletForm" [formGroup]="outletForm" class="product w-100-p" fxLayout="column" fxFlex>
+                <form name="customerForm" [formGroup]="customerForm" class="product w-100-p" fxLayout="column" fxFlex>
                             <div class="tab-content">
 
                                 <mat-form-field class="w-100-p">
                                     <input matInput
                                            name="name"
-                                           formControlName="outletName"
-                                           placeholder="Outlet Name"
+                                           formControlName="name"
+                                           placeholder="Customer Name"
                                            required
-                                           [(ngModel)]="outletSearch.name"
+                                           [(ngModel)]="customer.name"
                                            >
                                 </mat-form-field>
 
                                 <mat-form-field class="w-100-p">
                                     <input matInput
-                                              name="contactPerson"
-                                              formControlName="contactPerson"
-                                              placeholder="Contact Person"
-                                              [(ngModel)]="outletSearch.contactPerson"
+                                              name="mobile" lengthOfString="10" appOnlyNumber=true type="number"
+                                              formControlName="mobile"
+                                              placeholder="Mobile Number"
+                                              [(ngModel)]="customer.mobile"
+                                              required
                                               >
                                 </mat-form-field>
 
 
                                 <mat-form-field class="w-100-p">
-                                    <input matInput lengthOfString="10" appOnlyNumber=true type="number"
-                                              name="contact"
-                                              formControlName="contactNumber"
-                                              placeholder="Contact No."
-                                              [(ngModel)]="outletSearch.contactNumber"
-                                              requried
+                                    <input matInput 
+                                              name="email"
+                                              placeholder="Email"
+                                              [(ngModel)]="customer.email"
+                                              formControlName="email"
                                               >
                                 </mat-form-field>
 
-                                <mat-form-field class="w-100-p">
-                                    <input matInput
-                                              name="managerName"
-                                              formControlName="contactPersonDesignation"
-                                              placeholder="Contact Person Designation"
-                                              [(ngModel)]="outletSearch.contactPersonDesignation"
-
-                                              >
-                                </mat-form-field>
-
-
-                                <mat-form-field class="w-100-p">
-                                    <input matInput
-                                              name="category"
-                                              formControlName="category"
-                                              placeholder="Category"
-                                              [(ngModel)]="outletSearch.category"
-                                              >
-                                </mat-form-field>
-
-                                <mat-form-field class="w-100-p">
-                                    <input matInput
-                                              name="expectedBusiness"
-                                              formControlName="expectedBusiness"
-                                              placeholder="Expected Business"
-                                              [(ngModel)]="outletSearch.expectedBusiness">
-                                </mat-form-field>
-
-
-                                <mat-form-field class="w-100-p">
-                                        <input matInput
-                                                  name="aadharNumber"
-                                                  placeholder="Aadhar Number"
-                                                  [(ngModel)]="outletSearch.aadharNumber"
-                                                  [ngModelOptions]="{standalone: true}"
-                                                  >
-                                </mat-form-field>
-                                <mat-form-field class="w-100-p">
-                                        <input matInput
-                                                  name="panNumber"
-                                                  placeholder="Pan Number"
-                                                  [(ngModel)]="outletSearch.panNumber"
-                                                  [ngModelOptions]="{standalone: true}"
-                                                  >
-                                </mat-form-field>
-                                <mat-form-field class="w-100-p">
-                                        <input matInput
-                                                  name="gstNumber"
-                                                  placeholder="GST Number"
-                                                  [(ngModel)]="outletSearch.gstNumber"
-                                                  [ngModelOptions]="{standalone: true}"
-                                                  >
-                                </mat-form-field>
-
-                                <button mat-icon-button color="accent" (click)="onSetUserLocation()">
-                                        Select User Location  <mat-icon aria-label="Example icon-button with a heart icon">location_on</mat-icon>
-                                </button>
-
-                                <mat-form-field class="w-100-p">
-                                        <input matInput
-                                                  name="userLocation"
-                                                  [ngModel]="userChoosedLocation"
-                                                  placeholder="Set User Location" [disabled]="true"
-                                                  [ngModelOptions]="{standalone: true}">
-                                </mat-form-field>
-
-                                <mat-form-field class="w-100-p">
-                                        <input matInput
-                                                  name="addressLine1"
-                                                  placeholder="Address Line 1"
-                                                  [(ngModel)]="outletSearch.address.addressLine1"
-                                                  [ngModelOptions]="{standalone: true}"
-                                                  >
-                                </mat-form-field>
-
-                                <mat-form-field class="w-100-p">
-                                        <input matInput
-                                                  name="Address Line 2"
-                                                  placeholder="Address Line 2"
-                                                  [(ngModel)]="outletSearch.address.addressLine2"
-                                                  [ngModelOptions]="{standalone: true}"
-                                                  >
-                                </mat-form-field>
-
-                                <mat-form-field class="w-100-p">
-                                        <input matInput
-                                                  name="pincode"
-                                                  placeholder="Pincode"
-                                                  [(ngModel)]="outletSearch.address.pincode"
-                                                  [ngModelOptions]="{standalone: true}"
-                                                  >
-                                </mat-form-field>
-
-                                
-
-                                <mat-form-field class="w-100-p">
-                                        <mat-select [disabled]="true" name="country" [ngModelOptions]="{standalone: true}"
-                                        placeholder="Select Country"  [(ngModel)]="outletSearch.address.country">
-                                          <mat-option *ngFor="let country of countries" [value]="country">
-                                            {{country.name}}
-                                          </mat-option>
-                                        </mat-select>
-                                </mat-form-field>
-
-                                <mat-form-field class="w-100-p">
-                                        <mat-select  name="state" [ngModelOptions]="{standalone: true}"
-                                        placeholder="Select State" [(ngModel)]="outletSearch.address.state" (change)="getCityByStateId(outletSearch.address.state)">
-                                          <mat-option *ngFor="let state of states" [value]="state">
-                                            {{state.name}}
-                                          </mat-option>
-                                        </mat-select>
-                                </mat-form-field>
-
-                                <!-- <mat-form-field class="w-100-p">
-                                        <mat-select name="city"
-                                                    placeholder="Select City" [ngModelOptions]="{standalone: true}"
-                                                    [(ngModel)]="outletSearch.address.city">
-                                          <mat-option *ngFor="let city of cities" [value]="city.name">
-                                            {{city.name}}
-                                          </mat-option>
-                                        </mat-select>
-                                </mat-form-field> -->
-                                <mat-form-field class="w-100-p">
-                                        <input matInput
-                                                  name="city"
-                                                  placeholder="Enter City"
-                                                  [(ngModel)]="outletSearch.address.city.name"
-                                                  [ngModelOptions]="{standalone: true}"
-                                                  >
-                                </mat-form-field>
+                              
 
                                 
 

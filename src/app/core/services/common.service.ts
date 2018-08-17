@@ -278,13 +278,16 @@ export class CommonService{
       return value;
     }
 
-    getUserImage(value:User):string{
+    getUserImage(value:any):string{
       let imagePath:string  = DEFAULT_USER_IMAGE_PATH;
-      if(value.accountDetail){
-        if(!this.isNullOrUndefined(value.accountDetail.imagePath)){
-          imagePath = this.downloadImagePath+value.accountDetail.imagePath;
+      if(value){
+        if(value.accountDetail){
+          if(!this.isNullOrUndefined(value.accountDetail.imagePath)){
+            imagePath = this.downloadImagePath+value.accountDetail.imagePath;
+          }
         }
       }
+      
       return imagePath;
   }
 

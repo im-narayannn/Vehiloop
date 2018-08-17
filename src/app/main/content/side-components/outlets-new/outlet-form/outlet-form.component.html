@@ -10,7 +10,7 @@
         </mat-toolbar-row>
 
         <mat-toolbar-row class="toolbar-bottom py-8 py-sm-16 toolbar-image" fxLayout="column" fxLayoutAlign="center center">
-            <img [src]="commonService.getUserImage(outletSearch)" class=" avatar contact-avatar huge"/>
+            <img [src]="commonService.getUserImage(customer)" class=" avatar contact-avatar huge"/>
                  <!-- <mat-icon class="logo-icon mr-16" *fuseIfOnDom [@animate]="{value:'*',params:{delay:'50ms',scale:'0.2'}}">account_box</mat-icon> -->
                  <!-- [alt]="contact.name" -->
             <!-- <div class="contact-name">{{contact.name}}</div> -->
@@ -20,9 +20,9 @@
             <div *ngIf= "selectedTabIndex == 0">
                     <button mat-raised-button color="primary" (click)="createOrUpdateOutlet()" [disabled]="!outletFormValid">Next</button>
             </div>  
-            <div *ngIf= "selectedTabIndex == 1">
+            <!-- <div *ngIf= "selectedTabIndex == 1">
                     <button mat-raised-button color="primary" (click)="outletUserMapping()">Save</button>
-            </div>   
+            </div>    -->
         </mat-toolbar-row>
     </mat-toolbar>
 
@@ -30,7 +30,7 @@
       <mat-horizontal-stepper #stepper="matHorizontalStepper" (selectionChange)="check($event)">
         <mat-step [completed]="firstFormCompleted"  [optional]="false" >
             <ng-template matStepLabel matTooltip="Outlet Details">Details</ng-template>
-            <outlet-new-basic-info [basicOutlet]="outletSearch" (basicOutletValid)="isBasicOutletFormValid=$event;basciOutletDetailCheck($event)"></outlet-new-basic-info>
+            <outlet-new-basic-info [customer]="customer" (basicOutletValid)="isBasicOutletFormValid=$event;basciOutletDetailCheck($event)"></outlet-new-basic-info>
             
         </mat-step>
         <!-- <mat-step [completed]="secondFormCompleted"   [optional]="false" fxLayout="column">

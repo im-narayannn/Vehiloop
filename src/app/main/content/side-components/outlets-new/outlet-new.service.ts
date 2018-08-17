@@ -41,6 +41,8 @@ export class OutletNewService implements Resolve<any>,OnInit,OnDestroy
     _getCompanyIdEndPoints          = "accounts/companyAddress"//?uId=210"
     _getUnassignedOutlets           = "accounts/outlet/abandoned"//?cId=23"
     _deleteOutlets                  = "accounts/outlet/removeOutletList"//?outletIdList=34";
+
+    _getAllCustomers                = "http://192.168.1.13:8765/api/vehiloop-accounts/controller/customer/manager/getAllCustomers";
     
      outlets:OutletSearch[]=new Array<OutletSearch>();
 
@@ -48,6 +50,10 @@ export class OutletNewService implements Resolve<any>,OnInit,OnDestroy
 
     onOutletListChanged       : BehaviorSubject<any> = new BehaviorSubject([]);
     onOutletsChanged          : BehaviorSubject<any> = new BehaviorSubject(null);
+
+    onCustomerListChanged       : BehaviorSubject<any> = new BehaviorSubject([]);
+    onCustomersChanged          : BehaviorSubject<any> = new BehaviorSubject(null);
+    
     onSelectedOutletsChanged  : BehaviorSubject<any> = new BehaviorSubject([]);
     onSearchTextChanged       : Subject<any> = new Subject();
     onFilterChanged           : Subject<any> = new Subject();
@@ -96,12 +102,15 @@ export class OutletNewService implements Resolve<any>,OnInit,OnDestroy
      * @param {RouterStateSnapshot} state
      * @returns {Observable<any> | Promise<any> | any}
      */
-    resolve(route: ActivatedRouteSnapshot, state: RouterStateSnapshot): Observable<any> | Promise<any> | any
+    resolve(route: ActivatedRouteSnapshot, 
+            state: RouterStateSnapshot
+            ): Observable<any> | Promise<any> | any
     {
 
         // this.getUsers(null,null,"");
         this.getManager();
-        this.getOutlets(null,null);
+        //this.getOutlets(null,null);
+        this.getCustomers();
         this.onUploadCSVChanged.next(false);
         this.getCompanyId();
     }
@@ -127,6 +136,26 @@ export class OutletNewService implements Resolve<any>,OnInit,OnDestroy
         }
       )
 
+    }
+
+    getCustomers(){
+      this.http.get(this._getAllCustomers).subscribe(
+        (httpResponse:any)=>{
+          if(httpResponse.content){
+            this.outlets = httpResponse.content;
+            this.onCustomerListChanged.next(httpResponse);
+            this.onCustomersChanged.next(httpResponse.content);
+            // if(outletType == undefined || outletType == APPROVED){
+            //   this.filterBy = APPROVED;
+            //   this.onFilterChanged.next(APPROVED);
+            // }
+            // else{
+            //   this.filterBy = outletType;
+            //   this.onFilterChanged.next(outletType);
+            // }
+          }
+        }
+      );
     }
 
     getCompanyId(){
@@ -277,7 +306,6 @@ export class OutletNewService implements Resolve<any>,OnInit,OnDestroy
                 this.outlets = httpResponse.content;
                 this.onOutletListChanged.next(httpResponse);
                 this.onOutletsChanged.next(httpResponse.content);
-                this.onMovetoFirstPage.next(moveToFirstPage);
                 if(outletType == undefined || outletType == APPROVED){
                   this.filterBy = APPROVED;
                   this.onFilterChanged.next(APPROVED);

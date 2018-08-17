@@ -1,3 +1,4 @@
+import { Customer } from './../../todo/todo.model';
 import { CommonService } from './../../../../../core/services/common.service';
 import { DropDown, Address, City, Country, State } from '../outlet-new.model';
 import { Component, Inject, ViewEncapsulation, OnInit ,ViewChild, AfterViewInit,ChangeDetectorRef, OnDestroy} from '@angular/core';
@@ -39,7 +40,7 @@ export class OutletFormDialogComponent implements AfterViewInit , OnInit, OnDest
 
     account:Account=new Account();
     editUserVar:User=new User();
-    outletSearch:OutletSearch= new OutletSearch();
+    customer:Customer= new Customer();
     outletFormValid:boolean = false;
     filterBy:string="APPROVED";
 
@@ -87,8 +88,8 @@ export class OutletFormDialogComponent implements AfterViewInit , OnInit, OnDest
         {
             this.dialogTitle = 'New Customer';
             this.isEdit =false;
-            this.outletSearch = new OutletSearch();
-            this.initializeAddress(this.outletSearch);
+            this.customer = new Customer();
+            //this.initializeAddress(this.customer);
         }
         else
         {
@@ -97,21 +98,21 @@ export class OutletFormDialogComponent implements AfterViewInit , OnInit, OnDest
           this.isEdit=true;
 
           this.editUserVar=data.user;
-          this.outletSearch= data.outlet;
-          if(data.outlet.address == null || data.outlet.address == undefined){
-            this.initializeAddress(data.outlet);
-          }
+          this.customer= data.outlet;
+          // if(data.outlet.address == null || data.outlet.address == undefined){
+          //   this.initializeAddress(data.outlet);
+          // }
           // this.contact = data.contact;
           //  this.contact = new Contact({});
         }
     }
 
-    initializeAddress(outletSearch:OutletSearch){
-      this.outletSearch.address = new Address();
-      this.outletSearch.address.city = new City();
-      this.outletSearch.address.state = new State();
-      this.outletSearch.address.country  = new Country();
-    }
+    // initializeAddress(outletSearch:OutletSearch){
+    //   this.outletSearch.address = new Address();
+    //   this.outletSearch.address.city = new City();
+    //   this.outletSearch.address.state = new State();
+    //   this.outletSearch.address.country  = new Country();
+    // }
 
     ngOnInit(){
 
@@ -131,11 +132,13 @@ export class OutletFormDialogComponent implements AfterViewInit , OnInit, OnDest
           }
         }
       );
+      
       this.dialogRef.afterClosed().subscribe(
         ()=>{
           this.selectedTabIndex = 0;
           this.firstFormCompleted = false;
       });
+
       this.afterOutletUserMapping = this.outletService.afterOutletUserMapping.subscribe(
         response=>{
           if(response==true){
@@ -229,10 +232,8 @@ export class OutletFormDialogComponent implements AfterViewInit , OnInit, OnDest
       if(this.isBasicOutletFormStarted){
         if(this.isBasicOutletFormValid){
           this.firstFormCompleted = true;
-          this.changeDetection.detectChanges();
-          this.selectedDropdownUsers = [];
-          this.matStepper.next();
-          this.outletService.getOutlets(null,null);
+          this.dialogRef.close();
+          this.outletService.getCustomers();
         }
         else{
           console.log(value);

@@ -1,3 +1,4 @@
+import { OutletCreateModule } from './../../../../core/components/create-customer-module/create-customer-module';
 
 import { CustomLeafletModule } from '../../../../core/components/leaflet-component/leaflet-map.module';
 import { XyFileUploadModule } from '../../file-uploader/file-uloader.module';
@@ -42,7 +43,8 @@ const routes: Routes = [
         AccountFormModule,
         AngularMultiSelectModule,
         XyFileUploadModule,
-        CustomLeafletModule
+        CustomLeafletModule,
+        OutletCreateModule
         // Location API AIzaSyBHKlw3xl89o47STmTgjk9-XYza9yAk-K0
     ],
     declarations   : [
@@ -50,15 +52,13 @@ const routes: Routes = [
         OutletNewListComponent,
         OutletsSelectedBarComponent,
         OutletMainSidenavComponent,
-        OutletFormDialogComponent,
-        OutletComponent,
         LeafletChooseLocationDialog
     ],
     providers      : [
         OutletNewService,OutletService
     ],
     schemas: [ CUSTOM_ELEMENTS_SCHEMA ],
-    entryComponents: [OutletFormDialogComponent,LeafletChooseLocationDialog]
+    entryComponents: [LeafletChooseLocationDialog,OutletFormDialogComponent]
 })
 export class OutletsNewModule
 {
