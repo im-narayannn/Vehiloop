@@ -2,7 +2,7 @@
 //export var API_END_POINT="http://192.168.1.12:9092/api/";
 //export var API_END_POINT="http://35.231.29.251:8765/api/";
 //export var API_END_POINT="http://prod.xyloop.com:8765/api/";
-export const API_END_POINT = "http://test.xyloop.com:8765/api/";
+export const API_END_POINT = "http://150.241.245.68:8765/api/";
 //export var API_END_POINT="http://localhost:8765/api/";
 //export var API_END_POINT="http://35.231.29.251:9092/api/";
 
